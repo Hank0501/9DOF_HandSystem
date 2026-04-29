@@ -1,0 +1,34 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from robot_interfaces/action/ExecuteHandGesture.action
+// generated code does not contain a copyright notice
+
+
+module robot_interfaces {
+  module action {
+    @verbatim (language="comment", text=
+      "Goal")
+    struct ExecuteHandGesture_Goal {
+      @verbatim (language="comment", text=
+        "\"HOME\", \"FULLY_OPEN\", \"PRE_GRASP\"?, \"RELEASE\"")
+      string target_pose_name;
+    };
+    module ExecuteHandGesture_Result_Constants {
+      const uint8 SUCCESS = 0;
+      const uint8 STALLED = 1;
+      @verbatim (language="comment", text=
+        "目前狀態無法做此動作?")
+      const uint8 COMMAND_REJECTED = 2;
+      const uint8 CANCELLED = 3;
+    };
+    @verbatim (language="comment", text=
+      "Result")
+    struct ExecuteHandGesture_Result {
+      uint8 error_code;
+    };
+    @verbatim (language="comment", text=
+      "Feedback")
+    struct ExecuteHandGesture_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

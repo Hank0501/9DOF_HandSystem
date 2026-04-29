@@ -1,21 +1,10 @@
-import rclpy
 import threading
 import time
-from rclpy.node import Node
-from rclpy.action import ActionServer, CancelResponse, GoalResponse
-from rclpy.callback_groups import ReentrantCallbackGroup
-from rclpy.executors import MultiThreadedExecutor
 from enum import Enum, auto
-from dataclasses import dataclass, field
-from typing import Optional
-import struct
+from dataclasses import dataclass
 
-# Action / Message imports (假設已定義好)
-from robot_interfaces.action import GraspObject, ExecuteHandGesture
-from sensor_msgs.msg import JointState  # 替換成你實際的sensor msg type
 from geometry_msgs.msg import Pose
-from robot_hand import RobotHand, FingerID, FingerMode, JointID
-import asyncio
+from robot_hand.hand_driver import RobotHand, FingerID, JointID
 
 
 # ─────────────────────────────────────────────
@@ -139,6 +128,7 @@ class ReachingTask(BaseTask):
         self.command_code = command_code
         self.traj_cmd = REACHING_TRAJ_TABLE.get(command_code)
         self.fingers_list = finger_list
+        self.logger.debug("ReachingTask initialized")
 
     # ── Phase 1: 位置移動 ─────────────────────
 
@@ -165,13 +155,6 @@ class ReachingTask(BaseTask):
         """回傳是否所有目標手指軌跡完成"""
         return self.hand.is_all_traj_done(self.fingers_list)
 
-    # def transition_to_force(self):
-    #     for fid in self.grasp_fingers_list:
-    #         self.hand.set_finger_mode(fid, FingerMode.FORCE)
-    #     with self._lock:
-    #         self.state = TaskState.FORCE_CTRL
-    #         self.force_ctrl_active = True
-
 
 # ─────────────────────────────────────────────
 #  GraspingTask
@@ -194,40 +177,36 @@ class GraspingTask(BaseTask):
         self.error_code = False
         self.grasp_success = False
         self.tcp_offset = Pose()
+        self.logger.debug("GraspingTask initialized")
+
+    def set_force_ctrl_active(self, value: bool):
+        with self._lock:
+            self.force_ctrl_active = value
+
+    def get_force_ctrl_active(self) -> bool:
+        with self._lock:
+            return self.force_ctrl_active
 
     def compute_and_send_force(self, sensor_data=None):
         """
         由 force timer 定期呼叫。
         即使 GraspObj action 已返回，只要 force_ctrl_active=True 就繼續執行。
         """
-        if not self.force_ctrl_active:
-            return
-        for fid in self.finger_list:
-            fs = self.hand.get_finger_state(fid)
-            # TODO: 依據 fs.force_feedback 與 sensor_data 計算最佳力量
-            # 這裡簡單維持 hold_effort
-            target_force = self._calc_target_force(fid, fs, sensor_data)
-            self.hand.set_wrench_f(fid, target_force, 0.0, 0.0)
-            if self.logger:
-                self.logger.debug(f"Set force for {fid}: {target_force}")
+        with self._lock:
+            if not self.force_ctrl_active:
+                return
+            # for fid in self.finger_list:
+            #     fs = self.hand.get_finger_state(fid)
+            #     # TODO: 依據 fs.force_feedback 與 sensor_data 計算最佳力量
+            #     # 這裡簡單維持 hold_effort
+            #     target_force = self._calc_target_force(fid, fs, sensor_data)
+            #     self.hand.set_wrench_f(fid, target_force, 0.0, 0.0)
+            #     if self.logger:
+            #         self.logger.debug(f"Set force for {fid}: {target_force}")
 
-    def _calc_target_force(self, fid: FingerID, fs, sensor_data) -> float:
-        # Placeholder：限制在 hold_effort 內
-        return min(self.hold_effort, getattr(fs, "force_feedback", 0.0) + 0.5)
-
-    def evaluate_grasp(self, sensor_data) -> bool:
-        """
-        利用 sensor_topic 資料判斷是否夾取成功。
-        回傳 True = 成功，False = 失敗（stalled / empty）
-        """
-        if sensor_data is None:
-            return False
-        # TODO: 實作你的感測器判斷邏輯
-        # 範例：檢查接觸力是否超過閾值
-        contact_ok = True  # sensor_data.contact_force > THRESHOLD
-        if not contact_ok:
-            self.error_code = GraspObject.Result.EMPTY_GRASP
-        return contact_ok
+    # def _calc_target_force(self, fid: FingerID, fs, sensor_data) -> float:
+    #     # Placeholder：限制在 hold_effort 內
+    #     return min(self.hold_effort, getattr(fs, "force_feedback", 0.0) + 0.5)
 
 
 # ─────────────────────────────────────────────

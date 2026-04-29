@@ -1,0 +1,33 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from robot_interfaces/srv/ThumbSensorSetting.srv
+// generated code does not contain a copyright notice
+
+
+module robot_interfaces {
+  module srv {
+    module ThumbSensorSetting_Request_Constants {
+      @verbatim (language="comment", text=
+        "閒置")
+      const uint8 IDLE = 0;
+      @verbatim (language="comment", text=
+        "棋盤")
+      const uint8 MARKER_ONLY = 2;
+      @verbatim (language="comment", text=
+        "透明影像")
+      const uint8 TRANSPARNET_ONLY = 3;
+      @verbatim (language="comment", text=
+        "切換")
+      const uint8 FUSION = 4;
+    };
+    @verbatim (language="comment", text=
+      "request")
+    struct ThumbSensorSetting_Request {
+      uint8 sensor_mode;
+    };
+    @verbatim (language="comment", text=
+      "response")
+    struct ThumbSensorSetting_Response {
+      boolean success;
+    };
+  };
+};

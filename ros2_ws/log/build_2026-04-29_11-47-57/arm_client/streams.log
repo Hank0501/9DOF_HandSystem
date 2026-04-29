@@ -1,0 +1,25 @@
+[3.836s] Invoking command in '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/arm_client build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/install.log --single-version-externally-managed install_data
+[5.131s] running egg_info
+[5.134s] writing ../../build/arm_client/arm_client.egg-info/PKG-INFO
+[5.137s] writing dependency_links to ../../build/arm_client/arm_client.egg-info/dependency_links.txt
+[5.138s] writing entry points to ../../build/arm_client/arm_client.egg-info/entry_points.txt
+[5.139s] writing requirements to ../../build/arm_client/arm_client.egg-info/requires.txt
+[5.139s] writing top-level names to ../../build/arm_client/arm_client.egg-info/top_level.txt
+[5.148s] reading manifest file '../../build/arm_client/arm_client.egg-info/SOURCES.txt'
+[5.150s] adding license file 'LICENSE'
+[5.152s] writing manifest file '../../build/arm_client/arm_client.egg-info/SOURCES.txt'
+[5.153s] running build
+[5.154s] running build_py
+[5.155s] copying arm_client/client_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/build/lib/arm_client
+[5.156s] running install
+[5.158s] running install_lib
+[5.161s] copying /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/build/lib/arm_client/client_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages/arm_client
+[5.165s] byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages/arm_client/client_node.py to client_node.cpython-310.pyc
+[5.170s] running install_data
+[5.172s] running install_egg_info
+[5.183s] removing '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages/arm_client-0.0.0-py3.10.egg-info' (and everything under it)
+[5.184s] Copying ../../build/arm_client/arm_client.egg-info to /home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages/arm_client-0.0.0-py3.10.egg-info
+[5.190s] running install_scripts
+[5.270s] Installing client script to /home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/arm_client
+[5.272s] writing list of installed files to '/home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/install.log'
+[5.395s] Invoked command in '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client' returned '0': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/arm_client build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/install.log --single-version-externally-managed install_data

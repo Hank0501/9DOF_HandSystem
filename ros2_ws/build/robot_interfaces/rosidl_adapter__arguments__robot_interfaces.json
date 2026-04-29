@@ -1,0 +1,10 @@
+{
+  "package_name": "robot_interfaces",
+  "non_idl_tuples": [
+    "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces:msg/ThumbSensorInfo.msg",
+    "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces:msg/Gravity.msg",
+    "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces:srv/ThumbSensorSetting.srv",
+    "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces:action/GraspObject.action",
+    "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces:action/ExecuteHandGesture.action"
+  ]
+}

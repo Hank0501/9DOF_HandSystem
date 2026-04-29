@@ -1,14 +1,16 @@
-float64 tf_SensC_x
-float64 tf_SensC_y
-float64 tf_SensC_z
-float64 tf_SensC_roll
-float64 tf_SensC_pitch
-float64 tf_SensC_yaw
+bool[6] wrench_basis
 
-float64 tf_BC_x
-float64 tf_BC_y
-float64 tf_BC_z
-float64 tf_BC_roll
-float64 tf_BC_pitch
-float64 tf_BC_yaw
+float64 tf_sensc_x
+float64 tf_sensc_y
+float64 tf_sensc_z
+float64 tf_sensc_roll
+float64 tf_sensc_pitch
+float64 tf_sensc_yaw
+
+float64 tf_bc_x
+float64 tf_bc_y
+float64 tf_bc_z
+float64 tf_bc_roll
+float64 tf_bc_pitch
+float64 tf_bc_yaw
 
