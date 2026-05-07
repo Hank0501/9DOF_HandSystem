@@ -3,7 +3,7 @@
 ## HandControl Node
 1. ~~Safely Function to Acquire Shared-variables~~
 2. CAN Read Loop
-3. gravity callback
+3. gravity callback or 其他
 4. ~~Sensor Callback~~
 5. Force Timer
 6. GraspObj Action
@@ -15,6 +15,7 @@
         - 主流程 phase 2 : 
         - 主流程 回傳結果 : 
 7. HnadGesture Action
+8. 接頭對PALM座標 使用 TF2?
 
 ## RobotHand class
 1. CAN 原始讀寫
@@ -26,7 +27,8 @@
 3. 控制命令, 方便call的
 
 ## GraspTask
-
+- compute_and_send_force 不能寫死有哪些手指，應該要依據finger_list還有所有感測器資料去計算力量
+- 
 ## GestureTask
 
 ## 整體大架構更改

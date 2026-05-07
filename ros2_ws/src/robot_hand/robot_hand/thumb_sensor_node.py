@@ -3,6 +3,7 @@ from rclpy.node import Node
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from robot_interfaces.msg import ThumbSensorInfo
+import math
 
 
 class ThumbSensor(Node):
@@ -23,7 +24,7 @@ class ThumbSensor(Node):
 
         # ── Timer ───────────────────
         # ─────────────────────────────────────────────
-        timer_period = 4.0  # seconds
+        timer_period = 2.0  # seconds
         self.timer = self.create_timer(
             timer_period,
             self.timer_callback,
@@ -32,7 +33,13 @@ class ThumbSensor(Node):
 
     def timer_callback(self):
         msg = ThumbSensorInfo()
-        msg.wrench_basis = [True, True, True, False, False, False]
+        msg.wrench_basis = [True, True, True, True, True, True]
+        msg.tf_sensc_x = 0.0
+        msg.tf_sensc_y = 53.9
+        msg.tf_sensc_z = 3.0
+        msg.tf_sensc_roll = 0.0 * math.pi / 180.0
+        msg.tf_sensc_pitch = 0.0 * math.pi / 180.0
+        msg.tf_sensc_yaw = 0.0 * math.pi / 180.0
         self.publisher_.publish(msg)
         self.get_logger().info("Publishing wrench_basis")
 
