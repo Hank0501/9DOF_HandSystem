@@ -1,0 +1,611 @@
+[0.000000] (-) TimerEvent: {}
+[0.001850] (-) JobUnselected: {'identifier': 'arm_client'}
+[0.002014] (-) JobUnselected: {'identifier': 'robot_hand'}
+[0.002114] (robot_interfaces) JobQueued: {'identifier': 'robot_interfaces', 'dependencies': OrderedDict()}
+[0.003435] (robot_interfaces) JobStarted: {'identifier': 'robot_interfaces'}
+[0.061555] (robot_interfaces) JobProgress: {'identifier': 'robot_interfaces', 'progress': 'cmake'}
+[0.069638] (robot_interfaces) JobProgress: {'identifier': 'robot_interfaces', 'progress': 'build'}
+[0.073265] (robot_interfaces) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces', '--', '-j4', '-l4'], 'cwd': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('LANGUAGE', 'zh_TW:en'), ('USER', 'n96134653'), ('SSH_CLIENT', '192.168.137.1 61864 22'), ('LC_TIME', 'zh_TW.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/n96134653'), ('OLDPWD', '/home/n96134653'), ('SSH_TTY', '/dev/pts/5'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'zh_TW.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLCON_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'n96134653'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm'), ('XDG_SESSION_ID', '100525'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/n96134653/.local/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('PAPERSIZE', 'a4'), ('LC_ADDRESS', 'zh_TW.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:10.0'), ('LANG', 'zh_TW.UTF-8'), ('LC_TELEPHONE', 'zh_TW.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_TW.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'zh_TW.UTF-8'), ('LC_IDENTIFICATION', 'zh_TW.UTF-8'), ('PWD', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.137.1 61864 192.168.137.12 22'), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_TW.UTF-8'), ('LC_PAPER', 'zh_TW.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/opt/ros/humble')]), 'shell': False}
+[0.099424] (-) TimerEvent: {}
+[0.200378] (-) TimerEvent: {}
+[0.301263] (-) TimerEvent: {}
+[0.402560] (-) TimerEvent: {}
+[0.503445] (-) TimerEvent: {}
+[0.604342] (-) TimerEvent: {}
+[0.705290] (-) TimerEvent: {}
+[0.731487] (robot_interfaces) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.805443] (-) TimerEvent: {}
+[0.915951] (-) TimerEvent: {}
+[1.016813] (-) TimerEvent: {}
+[1.117633] (-) TimerEvent: {}
+[1.218494] (-) TimerEvent: {}
+[1.319462] (-) TimerEvent: {}
+[1.420583] (-) TimerEvent: {}
+[1.518097] (robot_interfaces) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[1.520716] (-) TimerEvent: {}
+[1.534794] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[1.554916] (robot_interfaces) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.6 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[1.620973] (-) TimerEvent: {}
+[1.721981] (-) TimerEvent: {}
+[1.822888] (-) TimerEvent: {}
+[1.843359] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[1.923234] (-) TimerEvent: {}
+[2.013535] (robot_interfaces) StdoutLine: {'line': b'-- Found geometry_msgs: 4.2.4 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[2.023471] (-) TimerEvent: {}
+[2.124442] (-) TimerEvent: {}
+[2.225266] (-) TimerEvent: {}
+[2.326284] (-) TimerEvent: {}
+[2.427202] (-) TimerEvent: {}
+[2.528140] (-) TimerEvent: {}
+[2.629178] (-) TimerEvent: {}
+[2.730090] (-) TimerEvent: {}
+[2.831929] (-) TimerEvent: {}
+[2.932967] (-) TimerEvent: {}
+[3.033729] (-) TimerEvent: {}
+[3.134615] (-) TimerEvent: {}
+[3.236562] (-) TimerEvent: {}
+[3.338433] (-) TimerEvent: {}
+[3.440651] (-) TimerEvent: {}
+[3.541465] (-) TimerEvent: {}
+[3.642192] (-) TimerEvent: {}
+[3.743345] (-) TimerEvent: {}
+[3.844290] (-) TimerEvent: {}
+[3.945116] (-) TimerEvent: {}
+[4.046415] (-) TimerEvent: {}
+[4.147316] (-) TimerEvent: {}
+[4.217535] (robot_interfaces) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[4.247611] (-) TimerEvent: {}
+[4.348645] (-) TimerEvent: {}
+[4.449441] (-) TimerEvent: {}
+[4.550239] (-) TimerEvent: {}
+[4.651982] (-) TimerEvent: {}
+[4.753747] (-) TimerEvent: {}
+[4.854906] (-) TimerEvent: {}
+[4.955849] (-) TimerEvent: {}
+[5.056849] (-) TimerEvent: {}
+[5.158044] (-) TimerEvent: {}
+[5.259439] (-) TimerEvent: {}
+[5.360370] (-) TimerEvent: {}
+[5.461157] (-) TimerEvent: {}
+[5.562116] (-) TimerEvent: {}
+[5.624490] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[5.662355] (-) TimerEvent: {}
+[5.763338] (-) TimerEvent: {}
+[5.864317] (-) TimerEvent: {}
+[5.968036] (-) TimerEvent: {}
+[6.068928] (-) TimerEvent: {}
+[6.169710] (-) TimerEvent: {}
+[6.270582] (-) TimerEvent: {}
+[6.371334] (-) TimerEvent: {}
+[6.472266] (-) TimerEvent: {}
+[6.573663] (-) TimerEvent: {}
+[6.679642] (-) TimerEvent: {}
+[6.780579] (-) TimerEvent: {}
+[6.881445] (-) TimerEvent: {}
+[6.982493] (-) TimerEvent: {}
+[7.083374] (-) TimerEvent: {}
+[7.184284] (-) TimerEvent: {}
+[7.285132] (-) TimerEvent: {}
+[7.386048] (-) TimerEvent: {}
+[7.486874] (-) TimerEvent: {}
+[7.588465] (-) TimerEvent: {}
+[7.599924] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[7.688640] (-) TimerEvent: {}
+[7.735909] (robot_interfaces) StdoutLine: {'line': b'-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)\n'}
+[7.788778] (-) TimerEvent: {}
+[7.875828] (robot_interfaces) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[7.878088] (robot_interfaces) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10\n'}
+[7.878871] (robot_interfaces) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so\n'}
+[7.888976] (-) TimerEvent: {}
+[7.989800] (-) TimerEvent: {}
+[8.090726] (-) TimerEvent: {}
+[8.094436] (robot_interfaces) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.11 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[8.190898] (-) TimerEvent: {}
+[8.222973] (robot_interfaces) StdoutLine: {'line': b"-- Added test 'lint_cmake' to check CMake code style\n"}
+[8.244805] (robot_interfaces) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[8.272864] (robot_interfaces) StdoutLine: {'line': b'-- Configuring done\n'}
+[8.291096] (-) TimerEvent: {}
+[8.392245] (-) TimerEvent: {}
+[8.492999] (-) TimerEvent: {}
+[8.593900] (-) TimerEvent: {}
+[8.694707] (-) TimerEvent: {}
+[8.732576] (robot_interfaces) StdoutLine: {'line': b'-- Generating done\n'}
+[8.797894] (-) TimerEvent: {}
+[8.832014] (robot_interfaces) StdoutLine: {'line': b'-- Build files have been written to: /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces\n'}
+[8.898089] (-) TimerEvent: {}
+[9.003636] (-) TimerEvent: {}
+[9.034031] (robot_interfaces) StdoutLine: {'line': b'[  1%] \x1b[34m\x1b[1mGenerating C code for ROS interfaces\x1b[0m\n'}
+[9.104080] (-) TimerEvent: {}
+[9.152784] (robot_interfaces) StdoutLine: {'line': b'[  3%] \x1b[34m\x1b[1mGenerating C++ code for ROS interfaces\x1b[0m\n'}
+[9.204628] (-) TimerEvent: {}
+[9.306939] (-) TimerEvent: {}
+[9.407985] (-) TimerEvent: {}
+[9.447485] (robot_interfaces) StdoutLine: {'line': b'[  3%] Built target ament_cmake_python_copy_robot_interfaces\n'}
+[9.508433] (-) TimerEvent: {}
+[9.611247] (-) TimerEvent: {}
+[9.714179] (-) TimerEvent: {}
+[9.816780] (-) TimerEvent: {}
+[9.919454] (-) TimerEvent: {}
+[10.038319] (-) TimerEvent: {}
+[10.140747] (-) TimerEvent: {}
+[10.242225] (-) TimerEvent: {}
+[10.343650] (-) TimerEvent: {}
+[10.445082] (-) TimerEvent: {}
+[10.547251] (-) TimerEvent: {}
+[10.648621] (-) TimerEvent: {}
+[10.749701] (-) TimerEvent: {}
+[10.851094] (-) TimerEvent: {}
+[10.952994] (-) TimerEvent: {}
+[11.053814] (-) TimerEvent: {}
+[11.154757] (-) TimerEvent: {}
+[11.256037] (-) TimerEvent: {}
+[11.357093] (-) TimerEvent: {}
+[11.459095] (-) TimerEvent: {}
+[11.560452] (-) TimerEvent: {}
+[11.661769] (-) TimerEvent: {}
+[11.762722] (-) TimerEvent: {}
+[11.863639] (-) TimerEvent: {}
+[11.958201] (robot_interfaces) StdoutLine: {'line': b'running egg_info\n'}
+[11.963914] (robot_interfaces) StdoutLine: {'line': b'writing robot_interfaces.egg-info/PKG-INFO\n'}
+[11.966505] (-) TimerEvent: {}
+[11.970986] (robot_interfaces) StdoutLine: {'line': b'writing dependency_links to robot_interfaces.egg-info/dependency_links.txt\n'}
+[11.976023] (robot_interfaces) StdoutLine: {'line': b'writing top-level names to robot_interfaces.egg-info/top_level.txt\n'}
+[11.990889] (robot_interfaces) StdoutLine: {'line': b"reading manifest file 'robot_interfaces.egg-info/SOURCES.txt'\n"}
+[12.066680] (-) TimerEvent: {}
+[12.088771] (robot_interfaces) StdoutLine: {'line': b"writing manifest file 'robot_interfaces.egg-info/SOURCES.txt'\n"}
+[12.167245] (-) TimerEvent: {}
+[12.268394] (-) TimerEvent: {}
+[12.296920] (robot_interfaces) StdoutLine: {'line': b'[  3%] Built target ament_cmake_python_build_robot_interfaces_egg\n'}
+[12.368586] (-) TimerEvent: {}
+[12.469840] (-) TimerEvent: {}
+[12.570605] (-) TimerEvent: {}
+[12.671323] (-) TimerEvent: {}
+[12.777580] (-) TimerEvent: {}
+[12.885594] (-) TimerEvent: {}
+[12.986460] (-) TimerEvent: {}
+[13.088350] (-) TimerEvent: {}
+[13.189113] (-) TimerEvent: {}
+[13.289974] (-) TimerEvent: {}
+[13.391863] (-) TimerEvent: {}
+[13.504413] (-) TimerEvent: {}
+[13.607081] (-) TimerEvent: {}
+[13.707857] (-) TimerEvent: {}
+[13.812456] (-) TimerEvent: {}
+[13.920399] (-) TimerEvent: {}
+[14.024388] (-) TimerEvent: {}
+[14.130987] (-) TimerEvent: {}
+[14.231803] (-) TimerEvent: {}
+[14.333774] (-) TimerEvent: {}
+[14.435844] (-) TimerEvent: {}
+[14.538623] (-) TimerEvent: {}
+[14.639373] (-) TimerEvent: {}
+[14.743431] (-) TimerEvent: {}
+[14.844346] (-) TimerEvent: {}
+[14.948414] (-) TimerEvent: {}
+[15.052444] (-) TimerEvent: {}
+[15.153352] (-) TimerEvent: {}
+[15.256470] (-) TimerEvent: {}
+[15.358138] (-) TimerEvent: {}
+[15.468387] (-) TimerEvent: {}
+[15.570607] (-) TimerEvent: {}
+[15.673004] (-) TimerEvent: {}
+[15.770282] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_generator_c\x1b[0m\n'}
+[15.777706] (-) TimerEvent: {}
+[15.880407] (-) TimerEvent: {}
+[15.974739] (robot_interfaces) StdoutLine: {'line': b'[  4%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/gravity__functions.c.o\x1b[0m\n'}
+[15.982402] (-) TimerEvent: {}
+[15.998655] (robot_interfaces) StdoutLine: {'line': b'[  6%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/thumb_sensor_info__functions.c.o\x1b[0m\n'}
+[16.029407] (robot_interfaces) StdoutLine: {'line': b'[  7%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/thumb_sensor_setting__functions.c.o\x1b[0m\n'}
+[16.082639] (-) TimerEvent: {}
+[16.183667] (-) TimerEvent: {}
+[16.284764] (-) TimerEvent: {}
+[16.329964] (robot_interfaces) StdoutLine: {'line': b'[  7%] Built target robot_interfaces__cpp\n'}
+[16.385005] (-) TimerEvent: {}
+[16.396171] (robot_interfaces) StdoutLine: {'line': b'[  9%] \x1b[34m\x1b[1mGenerating C++ type support dispatch for ROS interfaces\x1b[0m\n'}
+[16.485239] (-) TimerEvent: {}
+[16.586331] (-) TimerEvent: {}
+[16.687348] (-) TimerEvent: {}
+[16.788698] (-) TimerEvent: {}
+[16.889939] (-) TimerEvent: {}
+[16.996932] (-) TimerEvent: {}
+[17.098062] (-) TimerEvent: {}
+[17.202080] (-) TimerEvent: {}
+[17.304426] (-) TimerEvent: {}
+[17.406627] (-) TimerEvent: {}
+[17.492006] (robot_interfaces) StdoutLine: {'line': b'[ 11%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/grasp_object__functions.c.o\x1b[0m\n'}
+[17.503396] (robot_interfaces) StdoutLine: {'line': b'[ 12%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/execute_hand_gesture__functions.c.o\x1b[0m\n'}
+[17.506667] (-) TimerEvent: {}
+[17.608425] (-) TimerEvent: {}
+[17.622078] (robot_interfaces) StdoutLine: {'line': b'[ 14%] \x1b[34m\x1b[1mGenerating C++ type support for eProsima Fast-RTPS\x1b[0m\n'}
+[17.712410] (-) TimerEvent: {}
+[17.814446] (-) TimerEvent: {}
+[17.920528] (-) TimerEvent: {}
+[18.028592] (-) TimerEvent: {}
+[18.136489] (-) TimerEvent: {}
+[18.244500] (-) TimerEvent: {}
+[18.348390] (-) TimerEvent: {}
+[18.452471] (-) TimerEvent: {}
+[18.553429] (-) TimerEvent: {}
+[18.654531] (-) TimerEvent: {}
+[18.756312] (-) TimerEvent: {}
+[18.846338] (robot_interfaces) StdoutLine: {'line': b'[ 15%] \x1b[34m\x1b[1mGenerating C++ introspection for ROS interfaces\x1b[0m\n'}
+[18.856533] (-) TimerEvent: {}
+[18.958160] (-) TimerEvent: {}
+[19.064395] (-) TimerEvent: {}
+[19.137765] (robot_interfaces) StdoutLine: {'line': b'[ 17%] \x1b[32m\x1b[1mLinking C shared library librobot_interfaces__rosidl_generator_c.so\x1b[0m\n'}
+[19.164658] (-) TimerEvent: {}
+[19.266057] (-) TimerEvent: {}
+[19.367016] (-) TimerEvent: {}
+[19.468234] (-) TimerEvent: {}
+[19.569190] (-) TimerEvent: {}
+[19.604050] (robot_interfaces) StdoutLine: {'line': b'[ 17%] Built target robot_interfaces__rosidl_generator_c\n'}
+[19.669391] (-) TimerEvent: {}
+[19.675456] (robot_interfaces) StdoutLine: {'line': b'[ 19%] \x1b[34m\x1b[1mGenerating C type support for eProsima Fast-RTPS\x1b[0m\n'}
+[19.769533] (-) TimerEvent: {}
+[19.870676] (-) TimerEvent: {}
+[19.972684] (-) TimerEvent: {}
+[20.084431] (-) TimerEvent: {}
+[20.186421] (-) TimerEvent: {}
+[20.288341] (-) TimerEvent: {}
+[20.390523] (-) TimerEvent: {}
+[20.492625] (-) TimerEvent: {}
+[20.594853] (-) TimerEvent: {}
+[20.696098] (-) TimerEvent: {}
+[20.804431] (-) TimerEvent: {}
+[20.905823] (-) TimerEvent: {}
+[21.007377] (-) TimerEvent: {}
+[21.110674] (-) TimerEvent: {}
+[21.213376] (-) TimerEvent: {}
+[21.318219] (-) TimerEvent: {}
+[21.426992] (-) TimerEvent: {}
+[21.543788] (-) TimerEvent: {}
+[21.644656] (-) TimerEvent: {}
+[21.747969] (-) TimerEvent: {}
+[21.849523] (-) TimerEvent: {}
+[21.872751] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_cpp\x1b[0m\n'}
+[21.954843] (-) TimerEvent: {}
+[22.056002] (-) TimerEvent: {}
+[22.159774] (-) TimerEvent: {}
+[22.226180] (robot_interfaces) StdoutLine: {'line': b'[ 20%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/thumb_sensor_info__type_support.cpp.o\x1b[0m\n'}
+[22.260035] (-) TimerEvent: {}
+[22.361497] (-) TimerEvent: {}
+[22.462592] (-) TimerEvent: {}
+[22.564058] (-) TimerEvent: {}
+[22.665466] (-) TimerEvent: {}
+[22.778160] (-) TimerEvent: {}
+[22.880605] (-) TimerEvent: {}
+[22.981672] (-) TimerEvent: {}
+[23.082978] (-) TimerEvent: {}
+[23.184942] (-) TimerEvent: {}
+[23.291015] (-) TimerEvent: {}
+[23.393155] (-) TimerEvent: {}
+[23.493972] (-) TimerEvent: {}
+[23.595113] (-) TimerEvent: {}
+[23.695811] (-) TimerEvent: {}
+[23.800735] (-) TimerEvent: {}
+[23.901811] (-) TimerEvent: {}
+[24.003030] (-) TimerEvent: {}
+[24.116447] (-) TimerEvent: {}
+[24.220436] (-) TimerEvent: {}
+[24.328537] (-) TimerEvent: {}
+[24.436457] (-) TimerEvent: {}
+[24.538138] (-) TimerEvent: {}
+[24.640332] (-) TimerEvent: {}
+[24.745777] (-) TimerEvent: {}
+[24.848330] (-) TimerEvent: {}
+[24.949754] (-) TimerEvent: {}
+[25.050755] (-) TimerEvent: {}
+[25.151688] (-) TimerEvent: {}
+[25.252915] (-) TimerEvent: {}
+[25.353763] (-) TimerEvent: {}
+[25.455407] (-) TimerEvent: {}
+[25.469597] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_introspection_cpp\x1b[0m\n'}
+[25.555608] (-) TimerEvent: {}
+[25.563075] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_fastrtps_cpp\x1b[0m\n'}
+[25.655849] (-) TimerEvent: {}
+[25.699842] (robot_interfaces) StdoutLine: {'line': b'[ 22%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/thumb_sensor_info__type_support.cpp.o\x1b[0m\n'}
+[25.739159] (robot_interfaces) StdoutLine: {'line': b'[ 23%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/thumb_sensor_info__type_support.cpp.o\x1b[0m\n'}
+[25.756159] (-) TimerEvent: {}
+[25.859627] (-) TimerEvent: {}
+[25.978442] (-) TimerEvent: {}
+[26.079832] (-) TimerEvent: {}
+[26.180991] (-) TimerEvent: {}
+[26.282076] (-) TimerEvent: {}
+[26.370363] (robot_interfaces) StdoutLine: {'line': b'[ 25%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/gravity__type_support.cpp.o\x1b[0m\n'}
+[26.382294] (-) TimerEvent: {}
+[26.487722] (-) TimerEvent: {}
+[26.492184] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_fastrtps_c\x1b[0m\n'}
+[26.587935] (-) TimerEvent: {}
+[26.699443] (-) TimerEvent: {}
+[26.740743] (robot_interfaces) StdoutLine: {'line': b'[ 26%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/thumb_sensor_info__type_support_c.cpp.o\x1b[0m\n'}
+[26.799666] (-) TimerEvent: {}
+[26.902372] (-) TimerEvent: {}
+[27.006142] (-) TimerEvent: {}
+[27.109747] (-) TimerEvent: {}
+[27.211239] (-) TimerEvent: {}
+[27.313274] (-) TimerEvent: {}
+[27.424435] (-) TimerEvent: {}
+[27.525948] (-) TimerEvent: {}
+[27.629275] (-) TimerEvent: {}
+[27.734538] (-) TimerEvent: {}
+[27.838403] (-) TimerEvent: {}
+[27.941848] (-) TimerEvent: {}
+[28.045315] (-) TimerEvent: {}
+[28.153482] (-) TimerEvent: {}
+[28.281334] (-) TimerEvent: {}
+[28.396558] (-) TimerEvent: {}
+[28.527284] (-) TimerEvent: {}
+[28.632551] (-) TimerEvent: {}
+[28.734888] (-) TimerEvent: {}
+[28.837084] (-) TimerEvent: {}
+[28.937989] (-) TimerEvent: {}
+[29.040452] (-) TimerEvent: {}
+[29.145992] (-) TimerEvent: {}
+[29.210469] (robot_interfaces) StdoutLine: {'line': b'[ 28%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/thumb_sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[29.246245] (-) TimerEvent: {}
+[29.327638] (robot_interfaces) StdoutLine: {'line': b'[ 30%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/gravity__type_support.cpp.o\x1b[0m\n'}
+[29.346550] (-) TimerEvent: {}
+[29.453254] (-) TimerEvent: {}
+[29.555414] (-) TimerEvent: {}
+[29.642810] (robot_interfaces) StdoutLine: {'line': b'[ 31%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/gravity__type_support_c.cpp.o\x1b[0m\n'}
+[29.660394] (-) TimerEvent: {}
+[29.764486] (-) TimerEvent: {}
+[29.796290] (robot_interfaces) StdoutLine: {'line': b'[ 33%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/gravity__type_support.cpp.o\x1b[0m\n'}
+[29.865201] (-) TimerEvent: {}
+[29.966505] (-) TimerEvent: {}
+[30.077241] (-) TimerEvent: {}
+[30.178421] (-) TimerEvent: {}
+[30.282426] (-) TimerEvent: {}
+[30.384662] (-) TimerEvent: {}
+[30.486346] (-) TimerEvent: {}
+[30.590536] (-) TimerEvent: {}
+[30.692028] (-) TimerEvent: {}
+[30.793489] (-) TimerEvent: {}
+[30.895802] (-) TimerEvent: {}
+[31.015536] (-) TimerEvent: {}
+[31.116433] (-) TimerEvent: {}
+[31.217450] (-) TimerEvent: {}
+[31.332922] (-) TimerEvent: {}
+[31.434856] (-) TimerEvent: {}
+[31.538032] (-) TimerEvent: {}
+[31.640383] (-) TimerEvent: {}
+[31.742641] (-) TimerEvent: {}
+[31.845233] (-) TimerEvent: {}
+[31.955264] (-) TimerEvent: {}
+[32.056756] (-) TimerEvent: {}
+[32.158965] (-) TimerEvent: {}
+[32.261182] (-) TimerEvent: {}
+[32.367384] (-) TimerEvent: {}
+[32.469702] (-) TimerEvent: {}
+[32.570939] (-) TimerEvent: {}
+[32.673183] (-) TimerEvent: {}
+[32.777146] (-) TimerEvent: {}
+[32.878219] (-) TimerEvent: {}
+[32.995662] (-) TimerEvent: {}
+[33.053249] (robot_interfaces) StdoutLine: {'line': b'[ 34%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[33.096012] (-) TimerEvent: {}
+[33.198575] (-) TimerEvent: {}
+[33.299542] (-) TimerEvent: {}
+[33.407628] (robot_interfaces) StdoutLine: {'line': b'[ 36%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/thumb_sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[33.410778] (-) TimerEvent: {}
+[33.516430] (-) TimerEvent: {}
+[33.522492] (robot_interfaces) StdoutLine: {'line': b'[ 38%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/thumb_sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[33.532648] (robot_interfaces) StdoutLine: {'line': b'[ 39%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/thumb_sensor_setting__type_support_c.cpp.o\x1b[0m\n'}
+[33.618135] (-) TimerEvent: {}
+[33.732409] (-) TimerEvent: {}
+[33.833781] (-) TimerEvent: {}
+[33.935327] (-) TimerEvent: {}
+[34.037681] (-) TimerEvent: {}
+[34.139833] (-) TimerEvent: {}
+[34.242220] (-) TimerEvent: {}
+[34.344659] (-) TimerEvent: {}
+[34.447364] (-) TimerEvent: {}
+[34.556985] (-) TimerEvent: {}
+[34.661721] (-) TimerEvent: {}
+[34.764161] (-) TimerEvent: {}
+[34.865672] (-) TimerEvent: {}
+[34.967199] (-) TimerEvent: {}
+[35.068802] (-) TimerEvent: {}
+[35.171316] (-) TimerEvent: {}
+[35.274245] (-) TimerEvent: {}
+[35.396825] (-) TimerEvent: {}
+[35.505684] (-) TimerEvent: {}
+[35.606920] (-) TimerEvent: {}
+[35.709653] (-) TimerEvent: {}
+[35.811281] (-) TimerEvent: {}
+[35.914988] (-) TimerEvent: {}
+[36.036080] (-) TimerEvent: {}
+[36.139962] (-) TimerEvent: {}
+[36.244382] (-) TimerEvent: {}
+[36.345685] (-) TimerEvent: {}
+[36.449347] (-) TimerEvent: {}
+[36.558626] (-) TimerEvent: {}
+[36.595389] (robot_interfaces) StdoutLine: {'line': b'[ 41%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[36.603110] (robot_interfaces) StdoutLine: {'line': b'[ 42%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/grasp_object__type_support_c.cpp.o\x1b[0m\n'}
+[36.658967] (-) TimerEvent: {}
+[36.762630] (-) TimerEvent: {}
+[36.865919] (-) TimerEvent: {}
+[36.968675] (-) TimerEvent: {}
+[37.070885] (-) TimerEvent: {}
+[37.173456] (-) TimerEvent: {}
+[37.275944] (-) TimerEvent: {}
+[37.378605] (-) TimerEvent: {}
+[37.481273] (-) TimerEvent: {}
+[37.583527] (-) TimerEvent: {}
+[37.690640] (-) TimerEvent: {}
+[37.791635] (-) TimerEvent: {}
+[37.904483] (-) TimerEvent: {}
+[37.947889] (robot_interfaces) StdoutLine: {'line': b'[ 44%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[38.006282] (-) TimerEvent: {}
+[38.108449] (-) TimerEvent: {}
+[38.216499] (-) TimerEvent: {}
+[38.318121] (-) TimerEvent: {}
+[38.428014] (-) TimerEvent: {}
+[38.529319] (-) TimerEvent: {}
+[38.556923] (robot_interfaces) StdoutLine: {'line': b'[ 46%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[38.629563] (-) TimerEvent: {}
+[38.730879] (-) TimerEvent: {}
+[38.832307] (-) TimerEvent: {}
+[38.936552] (-) TimerEvent: {}
+[39.048096] (-) TimerEvent: {}
+[39.151005] (-) TimerEvent: {}
+[39.260775] (-) TimerEvent: {}
+[39.362089] (-) TimerEvent: {}
+[39.472469] (-) TimerEvent: {}
+[39.577719] (-) TimerEvent: {}
+[39.679254] (-) TimerEvent: {}
+[39.781700] (-) TimerEvent: {}
+[39.885173] (-) TimerEvent: {}
+[39.988624] (-) TimerEvent: {}
+[40.097317] (-) TimerEvent: {}
+[40.198635] (-) TimerEvent: {}
+[40.301001] (-) TimerEvent: {}
+[40.403756] (-) TimerEvent: {}
+[40.505969] (-) TimerEvent: {}
+[40.608634] (-) TimerEvent: {}
+[40.711575] (-) TimerEvent: {}
+[40.814848] (-) TimerEvent: {}
+[40.917498] (-) TimerEvent: {}
+[41.039294] (-) TimerEvent: {}
+[41.141818] (-) TimerEvent: {}
+[41.244143] (-) TimerEvent: {}
+[41.347191] (-) TimerEvent: {}
+[41.454919] (-) TimerEvent: {}
+[41.483158] (robot_interfaces) StdoutLine: {'line': b'[ 47%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/execute_hand_gesture__type_support_c.cpp.o\x1b[0m\n'}
+[41.555204] (-) TimerEvent: {}
+[41.657222] (-) TimerEvent: {}
+[41.759036] (-) TimerEvent: {}
+[41.860952] (-) TimerEvent: {}
+[41.962916] (-) TimerEvent: {}
+[42.024468] (robot_interfaces) StdoutLine: {'line': b'[ 49%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[42.063272] (-) TimerEvent: {}
+[42.165813] (-) TimerEvent: {}
+[42.274753] (-) TimerEvent: {}
+[42.392534] (-) TimerEvent: {}
+[42.496457] (-) TimerEvent: {}
+[42.600420] (-) TimerEvent: {}
+[42.704430] (-) TimerEvent: {}
+[42.812439] (-) TimerEvent: {}
+[42.916689] (-) TimerEvent: {}
+[43.021368] (-) TimerEvent: {}
+[43.122737] (-) TimerEvent: {}
+[43.225426] (-) TimerEvent: {}
+[43.326586] (-) TimerEvent: {}
+[43.428587] (-) TimerEvent: {}
+[43.466442] (robot_interfaces) StdoutLine: {'line': b'[ 50%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_cpp.so\x1b[0m\n'}
+[43.533398] (-) TimerEvent: {}
+[43.644095] (-) TimerEvent: {}
+[43.746154] (-) TimerEvent: {}
+[43.797163] (robot_interfaces) StdoutLine: {'line': b'[ 52%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[43.849968] (-) TimerEvent: {}
+[43.954712] (robot_interfaces) StdoutLine: {'line': b'[ 52%] Built target robot_interfaces__rosidl_typesupport_cpp\n'}
+[43.955439] (-) TimerEvent: {}
+[44.065681] (-) TimerEvent: {}
+[44.166701] (-) TimerEvent: {}
+[44.273969] (-) TimerEvent: {}
+[44.380468] (-) TimerEvent: {}
+[44.488493] (-) TimerEvent: {}
+[44.592481] (-) TimerEvent: {}
+[44.694696] (-) TimerEvent: {}
+[44.795590] (-) TimerEvent: {}
+[44.897263] (-) TimerEvent: {}
+[44.998785] (-) TimerEvent: {}
+[45.101157] (-) TimerEvent: {}
+[45.203991] (-) TimerEvent: {}
+[45.306486] (-) TimerEvent: {}
+[45.409122] (-) TimerEvent: {}
+[45.511632] (-) TimerEvent: {}
+[45.613910] (robot_interfaces) StdoutLine: {'line': b'[ 53%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_fastrtps_c.so\x1b[0m\n'}
+[45.617851] (-) TimerEvent: {}
+[45.720021] (-) TimerEvent: {}
+[45.822614] (-) TimerEvent: {}
+[45.926222] (-) TimerEvent: {}
+[46.029750] (-) TimerEvent: {}
+[46.118099] (robot_interfaces) StdoutLine: {'line': b'[ 53%] Built target robot_interfaces__rosidl_typesupport_fastrtps_c\n'}
+[46.129971] (-) TimerEvent: {}
+[46.236402] (-) TimerEvent: {}
+[46.344406] (-) TimerEvent: {}
+[46.448400] (-) TimerEvent: {}
+[46.554599] (-) TimerEvent: {}
+[46.660500] (-) TimerEvent: {}
+[46.764728] (-) TimerEvent: {}
+[46.865683] (-) TimerEvent: {}
+[46.966671] (-) TimerEvent: {}
+[47.070309] (-) TimerEvent: {}
+[47.171220] (-) TimerEvent: {}
+[47.272173] (-) TimerEvent: {}
+[47.373669] (-) TimerEvent: {}
+[47.399152] (robot_interfaces) StdoutLine: {'line': b'[ 55%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_introspection_cpp.so\x1b[0m\n'}
+[47.476600] (-) TimerEvent: {}
+[47.588600] (-) TimerEvent: {}
+[47.696516] (-) TimerEvent: {}
+[47.797944] (-) TimerEvent: {}
+[47.844807] (robot_interfaces) StdoutLine: {'line': b'[ 55%] Built target robot_interfaces__rosidl_typesupport_introspection_cpp\n'}
+[47.860788] (robot_interfaces) StdoutLine: {'line': b'[ 57%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so\x1b[0m\n'}
+[47.898245] (-) TimerEvent: {}
+[47.999393] (-) TimerEvent: {}
+[48.102457] (-) TimerEvent: {}
+[48.203567] (-) TimerEvent: {}
+[48.258750] (robot_interfaces) StdoutLine: {'line': b'[ 57%] Built target robot_interfaces__rosidl_typesupport_fastrtps_cpp\n'}
+[48.303835] (-) TimerEvent: {}
+[48.311845] (robot_interfaces) StdoutLine: {'line': b'[ 58%] \x1b[34m\x1b[1mGenerating C type support dispatch for ROS interfaces\x1b[0m\n'}
+[48.404075] (-) TimerEvent: {}
+[48.505100] (-) TimerEvent: {}
+[48.606293] (-) TimerEvent: {}
+[48.694285] (robot_interfaces) StderrLine: {'line': b'Traceback (most recent call last):\n'}
+[48.695001] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 918, in _get_parser\n'}
+[48.697811] (robot_interfaces) StderrLine: {'line': b'    return _get_parser.cache\n'}
+[48.698603] (robot_interfaces) StderrLine: {'line': b"AttributeError: 'function' object has no attribute 'cache'\n"}
+[48.698967] (robot_interfaces) StderrLine: {'line': b'\n'}
+[48.699325] (robot_interfaces) StderrLine: {'line': b'During handling of the above exception, another exception occurred:\n'}
+[48.699713] (robot_interfaces) StderrLine: {'line': b'\n'}
+[48.700082] (robot_interfaces) StderrLine: {'line': b'Traceback (most recent call last):\n'}
+[48.700628] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c", line 28, in <module>\n'}
+[48.703356] (robot_interfaces) StderrLine: {'line': b'    sys.exit(main())\n'}
+[48.704002] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c", line 24, in main\n'}
+[48.704594] (robot_interfaces) StderrLine: {'line': b'    generate_c(args.generator_arguments_file, args.typesupports)\n'}
+[48.705074] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_typesupport_c/__init__.py", line 28, in generate_c\n'}
+[48.705482] (robot_interfaces) StderrLine: {'line': b'    return generate_files(\n'}
+[48.705886] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_cmake/__init__.py", line 74, in generate_files\n'}
+[48.706377] (-) TimerEvent: {}
+[48.707473] (robot_interfaces) StderrLine: {'line': b'    idl_file = parse_idl_file(locator)\n'}
+[48.708349] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_parser/parser.py", line 64, in parse_idl_file\n'}
+[48.709195] (robot_interfaces) StderrLine: {'line': b'    content = parse_idl_string(string, png_file=png_file)\n'}
+[48.709607] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_parser/parser.py", line 72, in parse_idl_string\n'}
+[48.710014] (robot_interfaces) StderrLine: {'line': b'    tree = get_ast_from_idl_string(idl_string)\n'}
+[48.710492] (robot_interfaces) StderrLine: {'line': b'  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_parser/parser.py", line 88, in get_ast_from_idl_string\n'}
+[48.711092] (robot_interfaces) StderrLine: {'line': b"    _parser = Lark(grammar, start='specification', maybe_placeholders=False)\n"}
+[48.711568] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/lark.py", line 333, in __init__\n'}
+[48.711912] (robot_interfaces) StderrLine: {'line': b'    self.grammar, used_files = load_grammar(grammar, self.source_path, self.options.import_paths, self.options.keep_all_tokens)\n'}
+[48.712354] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 1408, in load_grammar\n'}
+[48.712978] (robot_interfaces) StderrLine: {'line': b'    builder.load_grammar(grammar, source)\n'}
+[48.713333] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 1233, in load_grammar\n'}
+[48.713733] (robot_interfaces) StderrLine: {'line': b'    tree = _parse_grammar(grammar_text, grammar_name)\n'}
+[48.714380] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 961, in _parse_grammar\n'}
+[48.715154] (robot_interfaces) StderrLine: {'line': b"    tree = _get_parser().parse(text + '\\n', start)\n"}
+[48.715521] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 933, in _get_parser\n'}
+[48.720278] (robot_interfaces) StderrLine: {'line': b'    _get_parser.cache = ParsingFrontend(lexer_conf, parser_conf, None)\n'}
+[48.722170] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parser_frontends.py", line 57, in __init__\n'}
+[48.723912] (robot_interfaces) StderrLine: {'line': b'    self.parser = create_parser(lexer_conf, parser_conf, options)\n'}
+[48.725708] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parser_frontends.py", line 154, in create_lalr_parser\n'}
+[48.726976] (robot_interfaces) StderrLine: {'line': b'    return cls(parser_conf, debug=debug)\n'}
+[48.728489] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_parser.py", line 19, in __init__\n'}
+[48.729976] (robot_interfaces) StderrLine: {'line': b'    analysis.compute_lalr()\n'}
+[48.730766] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_analysis.py", line 300, in compute_lalr\n'}
+[48.731840] (robot_interfaces) StderrLine: {'line': b'    self.compute_lr0_states()\n'}
+[48.732904] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_analysis.py", line 171, in compute_lr0_states\n'}
+[48.733424] (robot_interfaces) StderrLine: {'line': b'    for _ in bfs(self.lr0_start_states.values(), step):\n'}
+[48.734183] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/utils.py", line 271, in bfs\n'}
+[48.736118] (robot_interfaces) StderrLine: {'line': b'    for next_node in expand(node):\n'}
+[48.737077] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_analysis.py", line 163, in step\n'}
+[48.737884] (robot_interfaces) StderrLine: {'line': b'    new_state = LR0ItemSet(kernel, closure)\n'}
+[48.739105] (robot_interfaces) StderrLine: {'line': b'  File "/usr/lib/python3/dist-packages/lark/parsers/grammar_analysis.py", line 48, in __init__\n'}
+[48.740952] (robot_interfaces) StderrLine: {'line': b'    self.lookaheads = defaultdict(set)\n'}
+[48.745982] (robot_interfaces) StderrLine: {'line': b'KeyboardInterrupt\n'}
+[48.785701] (robot_interfaces) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make:151: rosidl_typesupport_c/robot_interfaces/msg/thumb_sensor_info__type_support.cpp] Interrupt\n'}
+[48.787543] (robot_interfaces) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:290: CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/all] Interrupt\n'}
+[48.791559] (robot_interfaces) StderrLine: {'line': b'gmake: *** [Makefile:146: all] Interrupt\n'}
+[48.795182] (robot_interfaces) CommandEnded: {'returncode': -2}
+[48.806754] (-) TimerEvent: {}
+[48.886461] (robot_interfaces) JobEnded: {'identifier': 'robot_interfaces', 'rc': 'SIGINT'}
+[48.898814] (-) EventReactorShutdown: {}

@@ -1,0 +1,97 @@
+[0.000000] (-) TimerEvent: {}
+[0.001762] (-) JobUnselected: {'identifier': 'arm_client'}
+[0.002430] (-) JobUnselected: {'identifier': 'robot_interfaces'}
+[0.003004] (robot_hand) JobQueued: {'identifier': 'robot_hand', 'dependencies': OrderedDict([('robot_interfaces', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces')])}
+[0.003231] (robot_hand) JobStarted: {'identifier': 'robot_hand'}
+[0.098898] (-) TimerEvent: {}
+[0.199645] (-) TimerEvent: {}
+[0.300403] (-) TimerEvent: {}
+[0.401287] (-) TimerEvent: {}
+[0.502128] (-) TimerEvent: {}
+[0.603074] (-) TimerEvent: {}
+[0.703917] (-) TimerEvent: {}
+[0.804777] (-) TimerEvent: {}
+[0.905635] (-) TimerEvent: {}
+[1.006895] (-) TimerEvent: {}
+[1.107725] (-) TimerEvent: {}
+[1.208463] (-) TimerEvent: {}
+[1.309425] (-) TimerEvent: {}
+[1.410372] (-) TimerEvent: {}
+[1.511511] (-) TimerEvent: {}
+[1.612549] (-) TimerEvent: {}
+[1.715001] (-) TimerEvent: {}
+[1.816426] (-) TimerEvent: {}
+[1.917447] (-) TimerEvent: {}
+[2.018322] (-) TimerEvent: {}
+[2.119307] (-) TimerEvent: {}
+[2.220155] (-) TimerEvent: {}
+[2.321046] (-) TimerEvent: {}
+[2.421966] (-) TimerEvent: {}
+[2.522803] (-) TimerEvent: {}
+[2.623673] (-) TimerEvent: {}
+[2.724506] (-) TimerEvent: {}
+[2.825278] (-) TimerEvent: {}
+[2.926051] (-) TimerEvent: {}
+[3.026907] (-) TimerEvent: {}
+[3.127717] (-) TimerEvent: {}
+[3.228582] (-) TimerEvent: {}
+[3.329462] (-) TimerEvent: {}
+[3.430256] (-) TimerEvent: {}
+[3.531063] (-) TimerEvent: {}
+[3.631993] (-) TimerEvent: {}
+[3.732651] (-) TimerEvent: {}
+[3.833333] (-) TimerEvent: {}
+[3.934105] (-) TimerEvent: {}
+[4.034958] (-) TimerEvent: {}
+[4.135908] (-) TimerEvent: {}
+[4.236849] (-) TimerEvent: {}
+[4.338268] (-) TimerEvent: {}
+[4.430238] (robot_hand) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/robot_hand', 'build', '--build-base', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build', 'install', '--record', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/n96134653/9dof_handsystem/ros2_ws/src/robot_hand', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'LANGUAGE': 'zh_TW:en', 'USER': 'n96134653', 'SSH_CLIENT': '192.168.137.1 65075 22', 'LC_TIME': 'zh_TW.UTF-8', 'XDG_SESSION_TYPE': 'tty', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib', 'MOTD_SHOWN': 'pam', 'HOME': '/home/n96134653', 'OLDPWD': '/home/n96134653', 'SSH_TTY': '/dev/pts/6', 'ROS_PYTHON_VERSION': '3', 'LC_MONETARY': 'zh_TW.UTF-8', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLCON_PREFIX_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install', 'ROS_DISTRO': 'humble', 'LOGNAME': 'n96134653', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm', 'XDG_SESSION_ID': '147713', 'ROS_LOCALHOST_ONLY': '0', 'PATH': '/home/n96134653/.local/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'PAPERSIZE': 'a4', 'LC_ADDRESS': 'zh_TW.UTF-8', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': 'localhost:10.0', 'LANG': 'zh_TW.UTF-8', 'LC_TELEPHONE': 'zh_TW.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'AMENT_PREFIX_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/opt/ros/humble', 'SHELL': '/bin/bash', 'LC_NAME': 'zh_TW.UTF-8', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LC_MEASUREMENT': 'zh_TW.UTF-8', 'LC_IDENTIFICATION': 'zh_TW.UTF-8', 'PWD': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand', 'LC_ALL': 'en_US.UTF-8', 'SSH_CONNECTION': '192.168.137.1 65075 192.168.137.12 22', 'XDG_DATA_DIRS': '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages', 'LC_NUMERIC': 'zh_TW.UTF-8', 'LC_PAPER': 'zh_TW.UTF-8', 'COLCON': '1', 'CMAKE_PREFIX_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces'}, 'shell': False}
+[4.439000] (-) TimerEvent: {}
+[4.545989] (-) TimerEvent: {}
+[4.647824] (-) TimerEvent: {}
+[4.748783] (-) TimerEvent: {}
+[4.849574] (-) TimerEvent: {}
+[4.950561] (-) TimerEvent: {}
+[5.051729] (-) TimerEvent: {}
+[5.152476] (-) TimerEvent: {}
+[5.253345] (-) TimerEvent: {}
+[5.354194] (-) TimerEvent: {}
+[5.455014] (-) TimerEvent: {}
+[5.555870] (-) TimerEvent: {}
+[5.656733] (-) TimerEvent: {}
+[5.757641] (-) TimerEvent: {}
+[5.858489] (-) TimerEvent: {}
+[5.959490] (-) TimerEvent: {}
+[6.060422] (-) TimerEvent: {}
+[6.122195] (robot_hand) StdoutLine: {'line': b'running egg_info\n'}
+[6.126114] (robot_hand) StdoutLine: {'line': b'writing ../../build/robot_hand/robot_hand.egg-info/PKG-INFO\n'}
+[6.128015] (robot_hand) StdoutLine: {'line': b'writing dependency_links to ../../build/robot_hand/robot_hand.egg-info/dependency_links.txt\n'}
+[6.130027] (robot_hand) StdoutLine: {'line': b'writing entry points to ../../build/robot_hand/robot_hand.egg-info/entry_points.txt\n'}
+[6.131130] (robot_hand) StdoutLine: {'line': b'writing requirements to ../../build/robot_hand/robot_hand.egg-info/requires.txt\n'}
+[6.131941] (robot_hand) StdoutLine: {'line': b'writing top-level names to ../../build/robot_hand/robot_hand.egg-info/top_level.txt\n'}
+[6.142703] (robot_hand) StdoutLine: {'line': b"reading manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'\n"}
+[6.144569] (robot_hand) StdoutLine: {'line': b"adding license file 'LICENSE'\n"}
+[6.148034] (robot_hand) StdoutLine: {'line': b"writing manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'\n"}
+[6.149951] (robot_hand) StdoutLine: {'line': b'running build\n'}
+[6.150911] (robot_hand) StdoutLine: {'line': b'running build_py\n'}
+[6.152015] (robot_hand) StdoutLine: {'line': b'copying robot_hand/hand_ctrl_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand\n'}
+[6.155064] (robot_hand) StdoutLine: {'line': b'running install\n'}
+[6.156869] (robot_hand) StdoutLine: {'line': b'running install_lib\n'}
+[6.160581] (-) TimerEvent: {}
+[6.161401] (robot_hand) StdoutLine: {'line': b'copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/hand_ctrl_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand\n'}
+[6.167741] (robot_hand) StdoutLine: {'line': b'byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/hand_ctrl_node.py to hand_ctrl_node.cpython-310.pyc\n'}
+[6.193487] (robot_hand) StdoutLine: {'line': b'running install_data\n'}
+[6.198043] (robot_hand) StdoutLine: {'line': b'running install_egg_info\n'}
+[6.209945] (robot_hand) StdoutLine: {'line': b"removing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info' (and everything under it)\n"}
+[6.211761] (robot_hand) StdoutLine: {'line': b'Copying ../../build/robot_hand/robot_hand.egg-info to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info\n'}
+[6.219548] (robot_hand) StdoutLine: {'line': b'running install_scripts\n'}
+[6.260735] (-) TimerEvent: {}
+[6.315491] (robot_hand) StdoutLine: {'line': b'Installing hand_control script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand\n'}
+[6.317941] (robot_hand) StdoutLine: {'line': b'Installing thumb_sensor script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand\n'}
+[6.320076] (robot_hand) StdoutLine: {'line': b"writing list of installed files to '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log'\n"}
+[6.361039] (-) TimerEvent: {}
+[6.461615] (robot_hand) CommandEnded: {'returncode': 0}
+[6.463722] (-) TimerEvent: {}
+[6.527294] (robot_hand) JobEnded: {'identifier': 'robot_hand', 'rc': 0}
+[6.533812] (-) EventReactorShutdown: {}

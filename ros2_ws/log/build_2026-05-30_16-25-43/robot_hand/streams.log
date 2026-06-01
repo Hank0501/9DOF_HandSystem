@@ -1,0 +1,26 @@
+[4.513s] Invoking command in '/home/n96134653/9dof_handsystem/ros2_ws/src/robot_hand': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hand build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log --single-version-externally-managed install_data
+[6.009s] running egg_info
+[6.013s] writing ../../build/robot_hand/robot_hand.egg-info/PKG-INFO
+[6.021s] writing dependency_links to ../../build/robot_hand/robot_hand.egg-info/dependency_links.txt
+[6.026s] writing entry points to ../../build/robot_hand/robot_hand.egg-info/entry_points.txt
+[6.031s] writing requirements to ../../build/robot_hand/robot_hand.egg-info/requires.txt
+[6.037s] writing top-level names to ../../build/robot_hand/robot_hand.egg-info/top_level.txt
+[6.041s] reading manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'
+[6.049s] adding license file 'LICENSE'
+[6.053s] writing manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'
+[6.057s] running build
+[6.061s] running build_py
+[6.067s] copying robot_hand/hand_ctrl_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand
+[6.073s] running install
+[6.076s] running install_lib
+[6.077s] copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/hand_ctrl_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand
+[6.077s] byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/hand_ctrl_node.py to hand_ctrl_node.cpython-310.pyc
+[6.078s] running install_data
+[6.078s] running install_egg_info
+[6.079s] removing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info' (and everything under it)
+[6.081s] Copying ../../build/robot_hand/robot_hand.egg-info to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info
+[6.090s] running install_scripts
+[6.188s] Installing hand_control script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand
+[6.189s] Installing thumb_sensor script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand
+[6.192s] writing list of installed files to '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log'
+[6.343s] Invoked command in '/home/n96134653/9dof_handsystem/ros2_ws/src/robot_hand' returned '0': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hand build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log --single-version-externally-managed install_data

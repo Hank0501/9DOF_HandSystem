@@ -68,7 +68,7 @@ class CANDataResolution:
     CAN_TF_ROT_RESOLUTION = 0.02464
     CAN_GRAV_RESOLUTION = 0.001
     CAN_UNIT_BYTE_RESOLUTION = 1 / 255.0
-    CAN_RESP_FREQ_RESOLUTION = 10.0
+    CAN_RESP_FREQ_RESOLUTION = 1.0
 
 
 # ─────────────────────────────────────────────
@@ -82,7 +82,7 @@ class JointState:
     # stalled_level: List[float] = field(default_factory=list)
     # traj_progress: float = 0.0
 
-    angle: float = 0.0
+    angle: float = 0.0  # in rad
     stalled_level: float = 0.0
     traj_progress: float = 0.0
 
@@ -146,11 +146,15 @@ class RobotHand:
             for fid, count in FINGER_JOINT_COUNT.items()
         }
 
+        self.is_hand_online = False
+
         # CAN socket（linux socketcan）
         os.system("sudo ip link set can0 down")
         os.system("sudo ip link set can0 type can bitrate 1000000")
         os.system("sudo ifconfig can0 up")
         self.ch = can.interface.Bus(channel="can0", interface="socketcan")
+
+        self._send_lock = threading.Lock()  # 專門保護CAN發送
 
         # self._sock = socket.socket(socket.PF_CAN, socket.SOCK_RAW, socket.CAN_RAW)
         # self._sock.bind((can_channel,))
@@ -174,17 +178,18 @@ class RobotHand:
             return None
 
     def can_send_frame(self, can_id: int, data: list):
-        try:
-            msg = can.Message(
-                arbitration_id=can_id,
-                data=data,
-                is_extended_id=False,
-            )
-            self.ch.send(msg)
-            return True
-        except can.CanError as e:
-            self.logger.error(f"CAN send error: {e}")
-            return False
+        with self._send_lock:
+            try:
+                msg = can.Message(
+                    arbitration_id=can_id,
+                    data=data,
+                    is_extended_id=False,
+                )
+                self.ch.send(msg)
+                return True
+            except can.CanError as e:
+                self.logger.error(f"CAN send error: {e}")
+                return False
 
     # ── 狀態更新（由CAN read thread呼叫）──────
 
@@ -227,6 +232,9 @@ class RobotHand:
                 fs.max_stalled_level = max_stalled_level
                 fs.error_code = error
                 fs.resp_switch[CANID.CANID_FINGER_STATE_RESP] = True  # 收到就立起來
+                # self.logger.debug(
+                #     f"Received finger '{finger_id}' state : traj_done='{traj_done}', error_code='{error}'"
+                # )
             else:
                 self.logger.warning(
                     f"Received state for unknown finger ID: {finger_id}"
@@ -248,11 +256,11 @@ class RobotHand:
         except ValueError:
             self.logger.warning(f"Unknown joint_id: {data[1]}")
             return
+        traj_progress = data[2] * CANDataResolution.CAN_UNIT_BYTE_RESOLUTION
         angle = self._two_bytes_to_float(
-            data[2], data[3], CANDataResolution.CAN_POS_RESOLUTION
+            data[3], data[4], CANDataResolution.CAN_POS_RESOLUTION
         )
-        stalled_level = data[4] * CANDataResolution.CAN_UNIT_BYTE_RESOLUTION
-        traj_progress = data[5] * CANDataResolution.CAN_UNIT_BYTE_RESOLUTION
+        stalled_level = data[5] * CANDataResolution.CAN_UNIT_BYTE_RESOLUTION
 
         with self._lock:
             if finger_id in self.fingers:
@@ -301,7 +309,7 @@ class RobotHand:
         )
 
         pose_eular = np.array([tf_x, tf_y, tf_z, tf_yaw, tf_pitch, tf_roll])
-        self.logger.debug(f"tf_PSens of finger {finger_id} :  {pose_eular}")
+        # self.logger.debug(f"tf_PSens of finger {finger_id} :  {pose_eular}")
         T = tr.poseuler_to_hmat(pose_eular, "ZYX")
 
         with self._lock:
@@ -314,6 +322,15 @@ class RobotHand:
                 self.logger.warning(
                     f"Received tf_PSens for unknown finger ID: {finger_id}"
                 )
+
+    # ────────────── 其他 ─────────────────────
+    def set_hand_online(self, value: bool):
+        with self._lock:
+            self.is_hand_online = value
+
+    def get_hand_online(self) -> bool:
+        with self._lock:
+            return self.is_hand_online
 
     def get_finger_state(self, finger_id: FingerID) -> FingerState:
         """Thread-safe 取得手指狀態的副本"""
@@ -336,12 +353,9 @@ class RobotHand:
 
     def set_finger_mode(self, finger_id: FingerID, mode: FingerMode):
         """"""
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_FINGER_MODE,
-                data=[finger_id, mode, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_MODE,
+            data=[finger_id, mode, 0, 0, 0, 0, 0, 0],
         )
         self.logger.debug("Setting finger mode")
 
@@ -352,12 +366,9 @@ class RobotHand:
             if active:
                 trig |= 1 << int(fid)
 
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_FINGER_MODE_TRIG,
-                data=[trig, 0, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_MODE_TRIG,
+            data=[trig, 0, 0, 0, 0, 0, 0, 0],
         )
         self.logger.debug("Setting mode trigger")
 
@@ -383,12 +394,9 @@ class RobotHand:
             velocity, CANDataResolution.CAN_VEL_RESOLUTION
         )
 
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_JOINT_POS_CMD,
-                data=[finger_id, joint_id, l_time, u_time, l_pos, u_pos, l_vel, u_vel],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_JOINT_POS_CMD,
+            data=[finger_id, joint_id, l_time, u_time, l_pos, u_pos, l_vel, u_vel],
         )
         self.logger.debug("Setting position command")
 
@@ -399,12 +407,9 @@ class RobotHand:
             if active:
                 trig |= 1 << int(fid)
 
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_JOINT_POS_CMD_ENABLE,
-                data=[trig, 0, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_JOINT_POS_CMD_ENABLE,
+            data=[trig, 0, 0, 0, 0, 0, 0, 0],
         )
         self.logger.debug("Setting mode trigger")
 
@@ -432,38 +437,32 @@ class RobotHand:
         pitch_byte = self._float_to_byte(pitch, CANDataResolution.CAN_TF_ROT_RESOLUTION)
         yaw_byte = self._float_to_byte(yaw, CANDataResolution.CAN_TF_ROT_RESOLUTION)
 
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_FINGER_CONT_INFO,
-                data=[
-                    finger_id,
-                    wrench_byte,
-                    x_byte,
-                    y_byte,
-                    z_byte,
-                    roll_byte,
-                    pitch_byte,
-                    yaw_byte,
-                ],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_CONT_INFO,
+            data=[
+                finger_id,
+                wrench_byte,
+                x_byte,
+                y_byte,
+                z_byte,
+                roll_byte,
+                pitch_byte,
+                yaw_byte,
+            ],
         )
 
-        self.logger.debug("Setting contact_info")
+        # self.logger.debug("Setting contact_info")
 
     def set_wrench_f(self, finger_id: FingerID, f_x: float, f_y: float, f_z: float):
         """Force in N"""
         u_fx, l_fx = self._float_to_2bytes(f_x, CANDataResolution.CAN_FORCE_RESOLUTION)
         u_fy, l_fy = self._float_to_2bytes(f_y, CANDataResolution.CAN_FORCE_RESOLUTION)
         u_fz, l_fz = self._float_to_2bytes(f_z, CANDataResolution.CAN_FORCE_RESOLUTION)
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_FINGER_FORCE_CMD,
-                data=[finger_id, l_fx, u_fx, l_fy, u_fy, l_fz, u_fz, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_FORCE_CMD,
+            data=[finger_id, l_fx, u_fx, l_fy, u_fy, l_fz, u_fz, 0],
         )
-        self.logger.debug("Setting wrench F")
+        # self.logger.debug("Setting wrench F")
 
     def set_wrench_tau(
         self, finger_id: FingerID, tau_x: float, tau_y: float, tau_z: float
@@ -478,24 +477,21 @@ class RobotHand:
         u_tau_z, l_tau_z = self._float_to_2bytes(
             tau_z, CANDataResolution.CAN_TORQUE_RESOLUTION
         )
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_FINGER_TORQUE_CMD,
-                data=[
-                    finger_id,
-                    l_tau_x,
-                    u_tau_x,
-                    l_tau_y,
-                    u_tau_y,
-                    l_tau_z,
-                    u_tau_z,
-                    0,
-                ],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_TORQUE_CMD,
+            data=[
+                finger_id,
+                l_tau_x,
+                u_tau_x,
+                l_tau_y,
+                u_tau_y,
+                l_tau_z,
+                u_tau_z,
+                0,
+            ],
         )
 
-        self.logger.debug("Setting wrench Tau")
+        # self.logger.debug("Setting wrench Tau")
 
     def set_wrench_trigger(self, trig_dict: dict[FingerID, bool]):
         """"""
@@ -504,14 +500,11 @@ class RobotHand:
             if active:
                 trig |= 1 << int(fid)
 
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_FINGER_WRENCH_CMD_TRIG,
-                data=[trig, 0, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_WRENCH_CMD_TRIG,
+            data=[trig, 0, 0, 0, 0, 0, 0, 0],
         )
-        self.logger.debug("Setting wrench trigger")
+        # self.logger.debug("Setting wrench trigger")
 
     def set_grav_in_palm(self, grav_vec: list[float]):
         """"""
@@ -524,14 +517,11 @@ class RobotHand:
         u_gz, l_gz = self._float_to_2bytes(
             grav_vec[2], CANDataResolution.CAN_GRAV_RESOLUTION
         )
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_GRAV_IN_PALM,
-                data=[l_gx, u_gx, l_gy, u_gy, l_gz, u_gz, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_GRAV_IN_PALM,
+            data=[l_gx, u_gx, l_gy, u_gy, l_gz, u_gz, 0, 0],
         )
-        self.logger.debug("Setting gravity vector in palm")
+        # self.logger.debug("Setting gravity vector in palm")
 
     def set_stalled_param(
         self,
@@ -545,12 +535,9 @@ class RobotHand:
         pos = self._float_to_byte(pos_thrld, CANDataResolution.CAN_UNIT_BYTE_RESOLUTION)
         vel = self._float_to_byte(vel_thrld, CANDataResolution.CAN_UNIT_BYTE_RESOLUTION)
         tau = self._float_to_byte(tau_thrld, CANDataResolution.CAN_UNIT_BYTE_RESOLUTION)
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_SETTING_STALLED_PARAM,
-                data=[finger_id, t, pos, vel, tau, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_SETTING_STALLED_PARAM,
+            data=[finger_id, t, pos, vel, tau, 0, 0, 0],
         )
         self.logger.debug("Setting stalled param")
 
@@ -568,6 +555,7 @@ class RobotHand:
             for fid, active in switch_dict.items():
                 if active:
                     switch |= 1 << int(fid)
+                    self.fingers[fid].resp_switch[CANID.CANID_FINGER_STATE_RESP] = True
                 else:
                     switch &= ~(1 << int(fid))  # 清除對應 bit
                     self.fingers[fid].resp_switch[
@@ -577,12 +565,9 @@ class RobotHand:
         frequency = self._float_to_byte(
             freq, CANDataResolution.CAN_RESP_FREQ_RESOLUTION
         )
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_SETTING_RESP_FINGER_STATE,
-                data=[switch, frequency, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_SETTING_RESP_FINGER_STATE,
+            data=[switch, frequency, 0, 0, 0, 0, 0, 0],
         )
         self.logger.debug("Setting finger state resp. freq")
 
@@ -598,6 +583,7 @@ class RobotHand:
             for fid, active in switch_dict.items():
                 if active:
                     switch |= 1 << int(fid)
+                    self.fingers[fid].resp_switch[CANID.CANID_JOINT_STATE_RESP] = True
                 else:
                     switch &= ~(1 << int(fid))  # 清除對應 bit
                     self.fingers[fid].resp_switch[
@@ -607,12 +593,9 @@ class RobotHand:
         frequency = self._float_to_byte(
             freq, CANDataResolution.CAN_RESP_FREQ_RESOLUTION
         )
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_SETTING_RESP_JOINT_STATE,
-                data=[switch, frequency, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_SETTING_RESP_JOINT_STATE,
+            data=[switch, frequency, 0, 0, 0, 0, 0, 0],
         )
         self.logger.debug("Setting joint state resp. freq")
 
@@ -628,6 +611,9 @@ class RobotHand:
             for fid, active in switch_dict.items():
                 if active:
                     switch |= 1 << int(fid)
+                    self.fingers[fid].resp_switch[
+                        CANID.CANID_TF_PSENS_RESP
+                    ] = True  # 直接更新狀態
                 else:
                     switch &= ~(1 << int(fid))  # 清除對應 bit
                     self.fingers[fid].resp_switch[
@@ -637,12 +623,9 @@ class RobotHand:
         frequency = self._float_to_byte(
             freq, CANDataResolution.CAN_RESP_FREQ_RESOLUTION
         )
-        self.ch.send(
-            can.Message(
-                arbitration_id=CANID.CANID_SETTING_RESP_TFPSENS,
-                data=[switch, frequency, 0, 0, 0, 0, 0, 0],
-                is_extended_id=False,
-            )
+        self.can_send_frame(
+            can_id=CANID.CANID_SETTING_RESP_TFPSENS,
+            data=[switch, frequency, 0, 0, 0, 0, 0, 0],
         )
         self.logger.debug("Setting tf_PSens resp. freq")
 

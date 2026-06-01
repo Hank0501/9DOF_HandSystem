@@ -1,0 +1,150 @@
+[3.724s] [34mcolcon[0m [1;30mDEBUG[0m [32mCommand line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'arm_client'][0m
+[3.725s] [34mcolcon[0m [1;30mDEBUG[0m [32mParsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=4, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['arm_client'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0xffffbc541a50>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffffbc5415a0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffffbc5415a0>>, mixin_verb=('build',))[0m
+[6.662s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(colcon_meta) check parameters
+[6.663s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) check parameters
+[6.663s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) check parameters
+[6.664s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) check parameters
+[6.664s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(colcon_meta) discover
+[6.664s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) discover
+[6.665s] [34mcolcon.colcon_core.package_discovery[0m [1;30mINFO[0m Crawling recursively for packages in '/home/n96134653/9dof_handsystem/ros2_ws'
+[6.665s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['ignore', 'ignore_ament_install']
+[6.666s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ignore'
+[6.666s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ignore_ament_install'
+[6.667s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['colcon_pkg']
+[6.667s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'colcon_pkg'
+[6.667s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['colcon_meta']
+[6.668s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'colcon_meta'
+[6.668s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['ros']
+[6.668s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ros'
+[6.774s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['cmake', 'python']
+[6.775s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'cmake'
+[6.775s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'python'
+[6.775s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['python_setup_py']
+[6.776s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'python_setup_py'
+[6.778s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) by extensions ['ignore', 'ignore_ament_install']
+[6.778s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) by extension 'ignore'
+[6.779s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) ignored
+[6.780s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) by extensions ['ignore', 'ignore_ament_install']
+[6.781s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) by extension 'ignore'
+[6.782s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) ignored
+[6.785s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) by extensions ['ignore', 'ignore_ament_install']
+[6.786s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) by extension 'ignore'
+[6.786s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) ignored
+[6.788s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['ignore', 'ignore_ament_install']
+[6.789s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ignore'
+[6.789s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ignore_ament_install'
+[6.790s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['colcon_pkg']
+[6.790s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'colcon_pkg'
+[6.791s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['colcon_meta']
+[6.792s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'colcon_meta'
+[6.793s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['ros']
+[6.794s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ros'
+[6.795s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['cmake', 'python']
+[6.795s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'cmake'
+[6.795s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'python'
+[6.796s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['python_setup_py']
+[6.796s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'python_setup_py'
+[6.799s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extensions ['ignore', 'ignore_ament_install']
+[6.800s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extension 'ignore'
+[6.801s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extension 'ignore_ament_install'
+[6.804s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extensions ['colcon_pkg']
+[6.805s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extension 'colcon_pkg'
+[6.806s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extensions ['colcon_meta']
+[6.807s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extension 'colcon_meta'
+[6.808s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extensions ['ros']
+[6.808s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/arm_client) by extension 'ros'
+[6.840s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/arm_client' with type 'ros.ament_python' and name 'arm_client'[0m
+[6.843s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extensions ['ignore', 'ignore_ament_install']
+[6.843s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extension 'ignore'
+[6.844s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extension 'ignore_ament_install'
+[6.844s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extensions ['colcon_pkg']
+[6.845s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extension 'colcon_pkg'
+[6.845s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extensions ['colcon_meta']
+[6.845s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extension 'colcon_meta'
+[6.846s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extensions ['ros']
+[6.846s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_hand) by extension 'ros'
+[6.855s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/robot_hand' with type 'ros.ament_python' and name 'robot_hand'[0m
+[6.858s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extensions ['ignore', 'ignore_ament_install']
+[6.859s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extension 'ignore'
+[6.859s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extension 'ignore_ament_install'
+[6.859s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extensions ['colcon_pkg']
+[6.860s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extension 'colcon_pkg'
+[6.860s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extensions ['colcon_meta']
+[6.860s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extension 'colcon_meta'
+[6.861s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extensions ['ros']
+[6.861s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robot_interfaces) by extension 'ros'
+[6.866s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/robot_interfaces' with type 'ros.ament_cmake' and name 'robot_interfaces'[0m
+[6.867s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) using defaults
+[6.867s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) discover
+[6.868s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) using defaults
+[6.868s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) discover
+[6.868s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) using defaults
+[7.246s] [34mcolcon.colcon_core.package_selection[0m [1;30mINFO[0m Skipping not selected package 'robot_interfaces' in 'src/robot_interfaces'
+[7.247s] [34mcolcon.colcon_core.package_selection[0m [1;30mINFO[0m Skipping not selected package 'robot_hand' in 'src/robot_hand'
+[7.263s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(prefix_path) check parameters
+[7.264s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(prefix_path) discover
+[7.441s] [34mcolcon.colcon_installed_package_information.package_discovery[0m [1;30mDEBUG[0m [32mFound 3 installed packages in /home/n96134653/9dof_handsystem/ros2_ws/install[0m
+[7.463s] [34mcolcon.colcon_installed_package_information.package_discovery[0m [1;30mDEBUG[0m [32mFound 270 installed packages in /opt/ros/humble[0m
+[7.470s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(prefix_path) using defaults
+[8.034s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'cmake_args' from command line to 'None'
+[8.035s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'cmake_target' from command line to 'None'
+[8.035s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[8.036s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'cmake_clean_cache' from command line to 'False'
+[8.036s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'cmake_clean_first' from command line to 'False'
+[8.036s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'cmake_force_configure' from command line to 'False'
+[8.036s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'ament_cmake_args' from command line to 'None'
+[8.036s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'catkin_cmake_args' from command line to 'None'
+[8.036s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'arm_client' build argument 'catkin_skip_building_tests' from command line to 'False'
+[8.037s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'arm_client' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/n96134653/9dof_handsystem/ros2_ws/build/arm_client', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client', 'merge_install': False, 'path': '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client', 'symlink_install': False, 'test_result_base': None}[0m
+[8.038s] [34mcolcon.colcon_core.executor[0m [1;30mINFO[0m Executing jobs using 'parallel' executor
+[8.044s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mrun_until_complete[0m
+[8.050s] [34mcolcon.colcon_ros.task.ament_python.build[0m [1;30mINFO[0m Building ROS package in '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client' with build type 'ament_python'
+[8.054s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('arm_client', 'ament_prefix_path')
+[8.084s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[8.085s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/hook/ament_prefix_path.ps1'
+[8.103s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/hook/ament_prefix_path.dsv'
+[8.112s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/hook/ament_prefix_path.sh'
+[8.122s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[8.123s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[11.025s] [34mcolcon.colcon_core.task.python.build[0m [1;30mINFO[0m Building Python package in '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client'
+[11.027s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[11.029s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[16.582s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/arm_client build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/install.log --single-version-externally-managed install_data[0m
+[22.252s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/n96134653/9dof_handsystem/ros2_ws/src/arm_client' returned '0': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/arm_client build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/arm_client/install.log --single-version-externally-managed install_data[0m
+[22.326s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client' for CMake module files
+[22.330s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client' for CMake config files
+[22.338s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib'
+[22.339s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/bin'
+[22.339s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/pkgconfig/arm_client.pc'
+[22.341s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages'
+[22.341s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('arm_client', 'pythonpath')
+[22.342s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/hook/pythonpath.ps1'
+[22.348s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/hook/pythonpath.dsv'
+[22.353s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/hook/pythonpath.sh'
+[22.358s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/bin'
+[22.359s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(arm_client)
+[22.360s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/package.ps1'
+[22.366s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/package.dsv'
+[22.370s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/package.sh'
+[22.376s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/package.bash'
+[22.383s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/arm_client/package.zsh'
+[22.390s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/share/colcon-core/packages/arm_client)
+[22.398s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mclosing loop[0m
+[22.402s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mloop closed[0m
+[22.402s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mrun_until_complete finished with '0'[0m
+[22.403s] [34mcolcon.colcon_core.event_reactor[0m [1;30mDEBUG[0m [32mjoining thread[0m
+[22.491s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[22.492s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[22.493s] [34mcolcon.colcon_notification.desktop_notification[0m [1;30mINFO[0m Sending desktop notification using 'notify2'
+[22.542s] [34mcolcon.colcon_notification.desktop_notification.notify2[0m [1;30mDEBUG[0m [32mFailed to initialize notify2: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files[0m
+[22.543s] [34mcolcon.colcon_core.event_reactor[0m [1;30mDEBUG[0m [32mjoined thread[0m
+[22.545s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/n96134653/9dof_handsystem/ros2_ws/install/local_setup.ps1'
+[22.558s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix util module '/home/n96134653/9dof_handsystem/ros2_ws/install/_local_setup_util_ps1.py'
+[22.566s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/n96134653/9dof_handsystem/ros2_ws/install/setup.ps1'
+[22.582s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/n96134653/9dof_handsystem/ros2_ws/install/local_setup.sh'
+[22.590s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix util module '/home/n96134653/9dof_handsystem/ros2_ws/install/_local_setup_util_sh.py'
+[22.593s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/n96134653/9dof_handsystem/ros2_ws/install/setup.sh'
+[22.601s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/n96134653/9dof_handsystem/ros2_ws/install/local_setup.bash'
+[22.605s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/n96134653/9dof_handsystem/ros2_ws/install/setup.bash'
+[22.612s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/n96134653/9dof_handsystem/ros2_ws/install/local_setup.zsh'
+[22.617s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/n96134653/9dof_handsystem/ros2_ws/install/setup.zsh'

@@ -69,6 +69,12 @@ enum
   robot_interfaces__action__ExecuteHandGesture_Result__CANCELLED = 3
 };
 
+/// Constant 'UNKNOWN'.
+enum
+{
+  robot_interfaces__action__ExecuteHandGesture_Result__UNKNOWN = 4
+};
+
 /// Struct defined in action/ExecuteHandGesture in the package robot_interfaces.
 typedef struct robot_interfaces__action__ExecuteHandGesture_Result
 {

@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 918, in _get_parser
+    return _get_parser.cache
+AttributeError: 'function' object has no attribute 'cache'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c", line 28, in <module>
+    sys.exit(main())
+  File "/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c", line 24, in main
+    generate_c(args.generator_arguments_file, args.typesupports)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_typesupport_c/__init__.py", line 28, in generate_c
+    return generate_files(
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_cmake/__init__.py", line 74, in generate_files
+    idl_file = parse_idl_file(locator)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_parser/parser.py", line 64, in parse_idl_file
+    content = parse_idl_string(string, png_file=png_file)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_parser/parser.py", line 72, in parse_idl_string
+    tree = get_ast_from_idl_string(idl_string)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_parser/parser.py", line 88, in get_ast_from_idl_string
+    _parser = Lark(grammar, start='specification', maybe_placeholders=False)
+  File "/usr/lib/python3/dist-packages/lark/lark.py", line 333, in __init__
+    self.grammar, used_files = load_grammar(grammar, self.source_path, self.options.import_paths, self.options.keep_all_tokens)
+  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 1408, in load_grammar
+    builder.load_grammar(grammar, source)
+  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 1233, in load_grammar
+    tree = _parse_grammar(grammar_text, grammar_name)
+  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 961, in _parse_grammar
+    tree = _get_parser().parse(text + '\n', start)
+  File "/usr/lib/python3/dist-packages/lark/load_grammar.py", line 933, in _get_parser
+    _get_parser.cache = ParsingFrontend(lexer_conf, parser_conf, None)
+  File "/usr/lib/python3/dist-packages/lark/parser_frontends.py", line 57, in __init__
+    self.parser = create_parser(lexer_conf, parser_conf, options)
+  File "/usr/lib/python3/dist-packages/lark/parser_frontends.py", line 154, in create_lalr_parser
+    return cls(parser_conf, debug=debug)
+  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_parser.py", line 19, in __init__
+    analysis.compute_lalr()
+  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_analysis.py", line 300, in compute_lalr
+    self.compute_lr0_states()
+  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_analysis.py", line 171, in compute_lr0_states
+    for _ in bfs(self.lr0_start_states.values(), step):
+  File "/usr/lib/python3/dist-packages/lark/utils.py", line 271, in bfs
+    for next_node in expand(node):
+  File "/usr/lib/python3/dist-packages/lark/parsers/lalr_analysis.py", line 163, in step
+    new_state = LR0ItemSet(kernel, closure)
+  File "/usr/lib/python3/dist-packages/lark/parsers/grammar_analysis.py", line 48, in __init__
+    self.lookaheads = defaultdict(set)
+KeyboardInterrupt
+gmake[2]: *** [CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make:151: rosidl_typesupport_c/robot_interfaces/msg/thumb_sensor_info__type_support.cpp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:290: CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/all] Interrupt
+gmake: *** [Makefile:146: all] Interrupt

@@ -1,0 +1,327 @@
+[0.000000] (-) TimerEvent: {}
+[0.016752] (-) JobUnselected: {'identifier': 'arm_client'}
+[0.016916] (-) JobUnselected: {'identifier': 'robot_interfaces'}
+[0.017013] (robot_hand) JobQueued: {'identifier': 'robot_hand', 'dependencies': OrderedDict([('robot_interfaces', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces')])}
+[0.017128] (robot_hand) JobStarted: {'identifier': 'robot_hand'}
+[0.087537] (-) TimerEvent: {}
+[0.188363] (-) TimerEvent: {}
+[0.297134] (-) TimerEvent: {}
+[0.398634] (-) TimerEvent: {}
+[0.499453] (-) TimerEvent: {}
+[0.601219] (-) TimerEvent: {}
+[0.702222] (-) TimerEvent: {}
+[0.802958] (-) TimerEvent: {}
+[0.903960] (-) TimerEvent: {}
+[1.005052] (-) TimerEvent: {}
+[1.106824] (-) TimerEvent: {}
+[1.207665] (-) TimerEvent: {}
+[1.309286] (-) TimerEvent: {}
+[1.411117] (-) TimerEvent: {}
+[1.512265] (-) TimerEvent: {}
+[1.613458] (-) TimerEvent: {}
+[1.714273] (-) TimerEvent: {}
+[1.815873] (-) TimerEvent: {}
+[1.917067] (-) TimerEvent: {}
+[2.018990] (-) TimerEvent: {}
+[2.119732] (-) TimerEvent: {}
+[2.220564] (-) TimerEvent: {}
+[2.322603] (-) TimerEvent: {}
+[2.423565] (-) TimerEvent: {}
+[2.524519] (-) TimerEvent: {}
+[2.625430] (-) TimerEvent: {}
+[2.726254] (-) TimerEvent: {}
+[2.827099] (-) TimerEvent: {}
+[2.928117] (-) TimerEvent: {}
+[3.029127] (-) TimerEvent: {}
+[3.130228] (-) TimerEvent: {}
+[3.231873] (-) TimerEvent: {}
+[3.332785] (-) TimerEvent: {}
+[3.433856] (-) TimerEvent: {}
+[3.536064] (-) TimerEvent: {}
+[3.636845] (-) TimerEvent: {}
+[3.737523] (-) TimerEvent: {}
+[3.838257] (-) TimerEvent: {}
+[3.939005] (-) TimerEvent: {}
+[4.040069] (-) TimerEvent: {}
+[4.141145] (-) TimerEvent: {}
+[4.242202] (-) TimerEvent: {}
+[4.343150] (-) TimerEvent: {}
+[4.444071] (-) TimerEvent: {}
+[4.545109] (-) TimerEvent: {}
+[4.646599] (-) TimerEvent: {}
+[4.747579] (-) TimerEvent: {}
+[4.848463] (-) TimerEvent: {}
+[4.950660] (-) TimerEvent: {}
+[5.051557] (-) TimerEvent: {}
+[5.152535] (-) TimerEvent: {}
+[5.253451] (-) TimerEvent: {}
+[5.354239] (-) TimerEvent: {}
+[5.455068] (-) TimerEvent: {}
+[5.555967] (-) TimerEvent: {}
+[5.656888] (-) TimerEvent: {}
+[5.757861] (-) TimerEvent: {}
+[5.858767] (-) TimerEvent: {}
+[5.961356] (-) TimerEvent: {}
+[6.062375] (-) TimerEvent: {}
+[6.163201] (-) TimerEvent: {}
+[6.264036] (-) TimerEvent: {}
+[6.364902] (-) TimerEvent: {}
+[6.465927] (-) TimerEvent: {}
+[6.566759] (-) TimerEvent: {}
+[6.667514] (-) TimerEvent: {}
+[6.768397] (-) TimerEvent: {}
+[6.869439] (-) TimerEvent: {}
+[6.971017] (-) TimerEvent: {}
+[7.071720] (-) TimerEvent: {}
+[7.172763] (-) TimerEvent: {}
+[7.275984] (-) TimerEvent: {}
+[7.383225] (-) TimerEvent: {}
+[7.484060] (-) TimerEvent: {}
+[7.584956] (-) TimerEvent: {}
+[7.685892] (-) TimerEvent: {}
+[7.786726] (-) TimerEvent: {}
+[7.887637] (-) TimerEvent: {}
+[7.988420] (-) TimerEvent: {}
+[8.089147] (-) TimerEvent: {}
+[8.189904] (-) TimerEvent: {}
+[8.291066] (-) TimerEvent: {}
+[8.391786] (-) TimerEvent: {}
+[8.492699] (-) TimerEvent: {}
+[8.593669] (-) TimerEvent: {}
+[8.694531] (-) TimerEvent: {}
+[8.795363] (-) TimerEvent: {}
+[8.896168] (-) TimerEvent: {}
+[8.996923] (-) TimerEvent: {}
+[9.097694] (-) TimerEvent: {}
+[9.198769] (-) TimerEvent: {}
+[9.299635] (-) TimerEvent: {}
+[9.400486] (-) TimerEvent: {}
+[9.502147] (-) TimerEvent: {}
+[9.603087] (-) TimerEvent: {}
+[9.704528] (-) TimerEvent: {}
+[9.805354] (-) TimerEvent: {}
+[9.906435] (-) TimerEvent: {}
+[10.018014] (-) TimerEvent: {}
+[10.119163] (-) TimerEvent: {}
+[10.220372] (-) TimerEvent: {}
+[10.321650] (-) TimerEvent: {}
+[10.424041] (-) TimerEvent: {}
+[10.525692] (-) TimerEvent: {}
+[10.626697] (-) TimerEvent: {}
+[10.727829] (-) TimerEvent: {}
+[10.828813] (-) TimerEvent: {}
+[10.929863] (-) TimerEvent: {}
+[11.030890] (-) TimerEvent: {}
+[11.133203] (-) TimerEvent: {}
+[11.234123] (-) TimerEvent: {}
+[11.335084] (-) TimerEvent: {}
+[11.438584] (-) TimerEvent: {}
+[11.539500] (-) TimerEvent: {}
+[11.650642] (-) TimerEvent: {}
+[11.755267] (-) TimerEvent: {}
+[11.856129] (-) TimerEvent: {}
+[11.956908] (-) TimerEvent: {}
+[12.058181] (-) TimerEvent: {}
+[12.158967] (-) TimerEvent: {}
+[12.259804] (-) TimerEvent: {}
+[12.360668] (-) TimerEvent: {}
+[12.461525] (-) TimerEvent: {}
+[12.562628] (-) TimerEvent: {}
+[12.663772] (-) TimerEvent: {}
+[12.765164] (-) TimerEvent: {}
+[12.865969] (-) TimerEvent: {}
+[12.966995] (-) TimerEvent: {}
+[13.068061] (-) TimerEvent: {}
+[13.170095] (-) TimerEvent: {}
+[13.271326] (-) TimerEvent: {}
+[13.372332] (-) TimerEvent: {}
+[13.473907] (-) TimerEvent: {}
+[13.574901] (-) TimerEvent: {}
+[13.677088] (-) TimerEvent: {}
+[13.778112] (-) TimerEvent: {}
+[13.878913] (-) TimerEvent: {}
+[13.979951] (-) TimerEvent: {}
+[14.080905] (-) TimerEvent: {}
+[14.181750] (-) TimerEvent: {}
+[14.283349] (-) TimerEvent: {}
+[14.384554] (-) TimerEvent: {}
+[14.485718] (-) TimerEvent: {}
+[14.586634] (-) TimerEvent: {}
+[14.687632] (-) TimerEvent: {}
+[14.788848] (-) TimerEvent: {}
+[14.890107] (-) TimerEvent: {}
+[14.991717] (-) TimerEvent: {}
+[15.093300] (-) TimerEvent: {}
+[15.194569] (-) TimerEvent: {}
+[15.295400] (-) TimerEvent: {}
+[15.396487] (-) TimerEvent: {}
+[15.497597] (-) TimerEvent: {}
+[15.598871] (-) TimerEvent: {}
+[15.700046] (-) TimerEvent: {}
+[15.801128] (-) TimerEvent: {}
+[15.902526] (-) TimerEvent: {}
+[16.003611] (-) TimerEvent: {}
+[16.104594] (-) TimerEvent: {}
+[16.205396] (-) TimerEvent: {}
+[16.306612] (-) TimerEvent: {}
+[16.407860] (-) TimerEvent: {}
+[16.508758] (-) TimerEvent: {}
+[16.609563] (-) TimerEvent: {}
+[16.710486] (-) TimerEvent: {}
+[16.811635] (-) TimerEvent: {}
+[16.913232] (-) TimerEvent: {}
+[17.014587] (-) TimerEvent: {}
+[17.115723] (-) TimerEvent: {}
+[17.216922] (-) TimerEvent: {}
+[17.317798] (-) TimerEvent: {}
+[17.418617] (-) TimerEvent: {}
+[17.519520] (-) TimerEvent: {}
+[17.620550] (-) TimerEvent: {}
+[17.721464] (-) TimerEvent: {}
+[17.822474] (-) TimerEvent: {}
+[17.924026] (-) TimerEvent: {}
+[18.025337] (-) TimerEvent: {}
+[18.126503] (-) TimerEvent: {}
+[18.227650] (-) TimerEvent: {}
+[18.328809] (-) TimerEvent: {}
+[18.429938] (-) TimerEvent: {}
+[18.531365] (-) TimerEvent: {}
+[18.632977] (-) TimerEvent: {}
+[18.734375] (-) TimerEvent: {}
+[18.835602] (-) TimerEvent: {}
+[18.936563] (-) TimerEvent: {}
+[19.037832] (-) TimerEvent: {}
+[19.138835] (-) TimerEvent: {}
+[19.239950] (-) TimerEvent: {}
+[19.340799] (-) TimerEvent: {}
+[19.441605] (-) TimerEvent: {}
+[19.542632] (-) TimerEvent: {}
+[19.643994] (-) TimerEvent: {}
+[19.745359] (-) TimerEvent: {}
+[19.846919] (-) TimerEvent: {}
+[19.948294] (-) TimerEvent: {}
+[20.049647] (-) TimerEvent: {}
+[20.150500] (-) TimerEvent: {}
+[20.198893] (robot_hand) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/robot_hand', 'build', '--build-base', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build', 'install', '--record', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/n96134653/9dof_handsystem/ros2_ws/src/robot_hand', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'LANGUAGE': 'zh_TW:en', 'USER': 'n96134653', 'SSH_CLIENT': '192.168.137.1 65075 22', 'LC_TIME': 'zh_TW.UTF-8', 'XDG_SESSION_TYPE': 'tty', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib', 'MOTD_SHOWN': 'pam', 'HOME': '/home/n96134653', 'OLDPWD': '/home/n96134653', 'SSH_TTY': '/dev/pts/6', 'ROS_PYTHON_VERSION': '3', 'LC_MONETARY': 'zh_TW.UTF-8', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLCON_PREFIX_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install', 'ROS_DISTRO': 'humble', 'LOGNAME': 'n96134653', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm', 'XDG_SESSION_ID': '147713', 'ROS_LOCALHOST_ONLY': '0', 'PATH': '/home/n96134653/.local/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'PAPERSIZE': 'a4', 'LC_ADDRESS': 'zh_TW.UTF-8', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': 'localhost:10.0', 'LANG': 'zh_TW.UTF-8', 'LC_TELEPHONE': 'zh_TW.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'AMENT_PREFIX_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/opt/ros/humble', 'SHELL': '/bin/bash', 'LC_NAME': 'zh_TW.UTF-8', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LC_MEASUREMENT': 'zh_TW.UTF-8', 'LC_IDENTIFICATION': 'zh_TW.UTF-8', 'PWD': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand', 'LC_ALL': 'en_US.UTF-8', 'SSH_CONNECTION': '192.168.137.1 65075 192.168.137.12 22', 'XDG_DATA_DIRS': '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages', 'LC_NUMERIC': 'zh_TW.UTF-8', 'LC_PAPER': 'zh_TW.UTF-8', 'COLCON': '1', 'CMAKE_PREFIX_PATH': '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces'}, 'shell': False}
+[20.251732] (-) TimerEvent: {}
+[20.352867] (-) TimerEvent: {}
+[20.453906] (-) TimerEvent: {}
+[20.554802] (-) TimerEvent: {}
+[20.655862] (-) TimerEvent: {}
+[20.756799] (-) TimerEvent: {}
+[20.857760] (-) TimerEvent: {}
+[20.959301] (-) TimerEvent: {}
+[21.060368] (-) TimerEvent: {}
+[21.161615] (-) TimerEvent: {}
+[21.263316] (-) TimerEvent: {}
+[21.365470] (-) TimerEvent: {}
+[21.466565] (-) TimerEvent: {}
+[21.567464] (-) TimerEvent: {}
+[21.668349] (-) TimerEvent: {}
+[21.769114] (-) TimerEvent: {}
+[21.870251] (-) TimerEvent: {}
+[21.971399] (-) TimerEvent: {}
+[22.072357] (-) TimerEvent: {}
+[22.173336] (-) TimerEvent: {}
+[22.274263] (-) TimerEvent: {}
+[22.375237] (-) TimerEvent: {}
+[22.476213] (-) TimerEvent: {}
+[22.577120] (-) TimerEvent: {}
+[22.678042] (-) TimerEvent: {}
+[22.778944] (-) TimerEvent: {}
+[22.880394] (-) TimerEvent: {}
+[22.981789] (-) TimerEvent: {}
+[23.082864] (-) TimerEvent: {}
+[23.183805] (-) TimerEvent: {}
+[23.284898] (-) TimerEvent: {}
+[23.385752] (-) TimerEvent: {}
+[23.486773] (-) TimerEvent: {}
+[23.587766] (-) TimerEvent: {}
+[23.688718] (-) TimerEvent: {}
+[23.789822] (-) TimerEvent: {}
+[23.890853] (-) TimerEvent: {}
+[23.993232] (-) TimerEvent: {}
+[24.094130] (-) TimerEvent: {}
+[24.196317] (-) TimerEvent: {}
+[24.297189] (-) TimerEvent: {}
+[24.398293] (-) TimerEvent: {}
+[24.499300] (-) TimerEvent: {}
+[24.600280] (-) TimerEvent: {}
+[24.706343] (-) TimerEvent: {}
+[24.807127] (-) TimerEvent: {}
+[24.907947] (-) TimerEvent: {}
+[25.009663] (-) TimerEvent: {}
+[25.110818] (-) TimerEvent: {}
+[25.213311] (-) TimerEvent: {}
+[25.314067] (-) TimerEvent: {}
+[25.415632] (-) TimerEvent: {}
+[25.516555] (-) TimerEvent: {}
+[25.617286] (-) TimerEvent: {}
+[25.718133] (-) TimerEvent: {}
+[25.818939] (-) TimerEvent: {}
+[25.919736] (-) TimerEvent: {}
+[26.020574] (-) TimerEvent: {}
+[26.122253] (-) TimerEvent: {}
+[26.223237] (-) TimerEvent: {}
+[26.325521] (-) TimerEvent: {}
+[26.426547] (-) TimerEvent: {}
+[26.528373] (-) TimerEvent: {}
+[26.629509] (-) TimerEvent: {}
+[26.730260] (-) TimerEvent: {}
+[26.831041] (-) TimerEvent: {}
+[26.931805] (-) TimerEvent: {}
+[27.033072] (-) TimerEvent: {}
+[27.134481] (-) TimerEvent: {}
+[27.235856] (-) TimerEvent: {}
+[27.336661] (-) TimerEvent: {}
+[27.437344] (-) TimerEvent: {}
+[27.538132] (-) TimerEvent: {}
+[27.639004] (-) TimerEvent: {}
+[27.739732] (-) TimerEvent: {}
+[27.840698] (-) TimerEvent: {}
+[27.859421] (robot_hand) StdoutLine: {'line': b'running egg_info\n'}
+[27.871266] (robot_hand) StdoutLine: {'line': b'writing ../../build/robot_hand/robot_hand.egg-info/PKG-INFO\n'}
+[27.875976] (robot_hand) StdoutLine: {'line': b'writing dependency_links to ../../build/robot_hand/robot_hand.egg-info/dependency_links.txt\n'}
+[27.877187] (robot_hand) StdoutLine: {'line': b'writing entry points to ../../build/robot_hand/robot_hand.egg-info/entry_points.txt\n'}
+[27.878266] (robot_hand) StdoutLine: {'line': b'writing requirements to ../../build/robot_hand/robot_hand.egg-info/requires.txt\n'}
+[27.879082] (robot_hand) StdoutLine: {'line': b'writing top-level names to ../../build/robot_hand/robot_hand.egg-info/top_level.txt\n'}
+[27.893253] (robot_hand) StdoutLine: {'line': b"reading manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'\n"}
+[27.898254] (robot_hand) StdoutLine: {'line': b"adding license file 'LICENSE'\n"}
+[27.901258] (robot_hand) StdoutLine: {'line': b"writing manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'\n"}
+[27.902277] (robot_hand) StdoutLine: {'line': b'running build\n'}
+[27.902888] (robot_hand) StdoutLine: {'line': b'running build_py\n'}
+[27.903626] (robot_hand) StdoutLine: {'line': b'copying robot_hand/hand_ctrl_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand\n'}
+[27.936901] (robot_hand) StdoutLine: {'line': b'copying robot_hand/task.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand\n'}
+[27.940936] (-) TimerEvent: {}
+[27.947215] (robot_hand) StdoutLine: {'line': b'copying robot_hand/thumb_sensor_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand\n'}
+[27.955357] (robot_hand) StdoutLine: {'line': b'running install\n'}
+[27.957939] (robot_hand) StdoutLine: {'line': b'running install_lib\n'}
+[27.972041] (robot_hand) StdoutLine: {'line': b'copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/hand_ctrl_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand\n'}
+[27.985833] (robot_hand) StdoutLine: {'line': b'copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/task.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand\n'}
+[27.993236] (robot_hand) StdoutLine: {'line': b'copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor_node.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand\n'}
+[28.015776] (robot_hand) StdoutLine: {'line': b'byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/hand_ctrl_node.py to hand_ctrl_node.cpython-310.pyc\n'}
+[28.041214] (-) TimerEvent: {}
+[28.098566] (robot_hand) StdoutLine: {'line': b'byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/task.py to task.cpython-310.pyc\n'}
+[28.108122] (robot_hand) StdoutLine: {'line': b'byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor_node.py to thumb_sensor_node.cpython-310.pyc\n'}
+[28.123818] (robot_hand) StdoutLine: {'line': b'running install_data\n'}
+[28.129313] (robot_hand) StdoutLine: {'line': b'running install_egg_info\n'}
+[28.141489] (-) TimerEvent: {}
+[28.178366] (robot_hand) StdoutLine: {'line': b"removing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info' (and everything under it)\n"}
+[28.191431] (robot_hand) StdoutLine: {'line': b'Copying ../../build/robot_hand/robot_hand.egg-info to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info\n'}
+[28.204814] (robot_hand) StdoutLine: {'line': b'running install_scripts\n'}
+[28.241654] (-) TimerEvent: {}
+[28.342471] (-) TimerEvent: {}
+[28.443568] (-) TimerEvent: {}
+[28.544417] (-) TimerEvent: {}
+[28.645272] (-) TimerEvent: {}
+[28.746197] (-) TimerEvent: {}
+[28.751577] (robot_hand) StdoutLine: {'line': b'Installing hand_control script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand\n'}
+[28.753821] (robot_hand) StdoutLine: {'line': b'Installing thumb_sensor script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand\n'}
+[28.756078] (robot_hand) StdoutLine: {'line': b"writing list of installed files to '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log'\n"}
+[28.846504] (-) TimerEvent: {}
+[28.947600] (-) TimerEvent: {}
+[28.967369] (robot_hand) CommandEnded: {'returncode': 0}
+[29.047861] (-) TimerEvent: {}
+[29.152392] (-) TimerEvent: {}
+[29.224890] (robot_hand) JobEnded: {'identifier': 'robot_hand', 'rc': 0}
+[29.229606] (-) EventReactorShutdown: {}

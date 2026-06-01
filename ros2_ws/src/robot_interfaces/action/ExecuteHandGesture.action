@@ -1,5 +1,6 @@
 # Goal
-string target_pose_name   # "HOME", "FULLY_OPEN", "PRE_GRASP"?, "RELEASE"
+string target_pose_name   # "HOME", "FULLY_OPEN", "CONNECTOR_PREGRASP"?, "RELEASE"
+
 
 ---
 # Result
@@ -8,6 +9,7 @@ uint8 SUCCESS=0
 uint8 STALLED=1
 uint8 COMMAND_REJECTED=2   # 目前狀態無法做此動作?
 uint8 CANCELLED=3
+uint8 UNKNOWN=4
 
 ---
 # Feedback

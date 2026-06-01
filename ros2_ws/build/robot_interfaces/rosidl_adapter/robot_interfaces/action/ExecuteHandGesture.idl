@@ -19,6 +19,7 @@ module robot_interfaces {
         "目前狀態無法做此動作?")
       const uint8 COMMAND_REJECTED = 2;
       const uint8 CANCELLED = 3;
+      const uint8 UNKNOWN = 4;
     };
     @verbatim (language="comment", text=
       "Result")

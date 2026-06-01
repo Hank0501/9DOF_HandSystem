@@ -147,6 +147,7 @@ class Metaclass_ExecuteHandGesture_Result(type):
         'STALLED': 1,
         'COMMAND_REJECTED': 2,
         'CANCELLED': 3,
+        'UNKNOWN': 4,
     }
 
     @classmethod
@@ -179,6 +180,7 @@ class Metaclass_ExecuteHandGesture_Result(type):
             'STALLED': cls.__constants['STALLED'],
             'COMMAND_REJECTED': cls.__constants['COMMAND_REJECTED'],
             'CANCELLED': cls.__constants['CANCELLED'],
+            'UNKNOWN': cls.__constants['UNKNOWN'],
         }
 
     @property
@@ -201,6 +203,11 @@ class Metaclass_ExecuteHandGesture_Result(type):
         """Message constant 'CANCELLED'."""
         return Metaclass_ExecuteHandGesture_Result.__constants['CANCELLED']
 
+    @property
+    def UNKNOWN(self):
+        """Message constant 'UNKNOWN'."""
+        return Metaclass_ExecuteHandGesture_Result.__constants['UNKNOWN']
+
 
 class ExecuteHandGesture_Result(metaclass=Metaclass_ExecuteHandGesture_Result):
     """
@@ -211,6 +218,7 @@ class ExecuteHandGesture_Result(metaclass=Metaclass_ExecuteHandGesture_Result):
       STALLED
       COMMAND_REJECTED
       CANCELLED
+      UNKNOWN
     """
 
     __slots__ = [

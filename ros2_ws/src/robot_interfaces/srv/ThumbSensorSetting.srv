@@ -1,4 +1,4 @@
-# request
+# Request
 uint8 sensor_mode
 
 uint8 IDLE = 0 # 閒置
@@ -7,5 +7,5 @@ uint8 TRANSPARNET_ONLY = 3 # 透明影像
 uint8 FUSION = 4 # 切換
 
 ---
-# response
+# Response
 bool success

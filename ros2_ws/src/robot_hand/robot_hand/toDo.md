@@ -4,16 +4,24 @@
 1. ~~Safely Function to Acquire Shared-variables~~
 2. CAN Read Loop
 3. gravity callback or 其他
-4. ~~Sensor Callback~~
+4. Sensor Callback
+    - ~~把施密特trigger拿掉，這應該在thumb_sensor node實現~~
 5. Force Timer
+    - ~~計算並發送力量命令若出問題要主動讓機器手進入位控並讓state為FAILED~~
+    - ~~抓取期間若感測器為none也要讓機器手進入位控並讓state為FAILED~~
 6. GraspObj Action
     - _grasp_goal_cb
     - _grasp_cancel_cb
-    - _grasp_execute_cb
-        - command_code == "grasping"的early return
-        - 主流程 phase 1 : 判斷 stall_level, 決定回傳feedback與是否進到phase2
-        - 主流程 phase 2 : 
-        - 主流程 回傳結果 : 
+    - _grasp_execute_cb 
+    - _execute_reaching_phase
+        - 寫入軌跡時依該要先清除軌跡佇列內容比較安全?
+        - service 啟用感測器
+        - ~~等待軌跡完成時若goal cancel，要記得主動disable機棄手軌跡追蹤~~
+    - _execute_grasping_phase
+        - ~~等待時若goal cancel，要記得主動停止機器手力控~~
+        - ~~等待時若夾取失敗，切換機器手成位控~~
+
+
 7. HnadGesture Action
 8. 接頭對PALM座標 使用 TF2?
 
