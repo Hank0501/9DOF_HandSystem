@@ -34,10 +34,11 @@
     - get_finger_state
 3. 控制命令, 方便call的
 
-## GraspTask
-- compute_and_send_force 不能寫死有哪些手指，應該要依據finger_list還有所有感測器資料去計算力量
-- 
-## GestureTask
+## Sensor Node
+1. 管理各手指sensor
+2. 依據service指令切換sensor模式
+3. 以tf2方式新增接觸座標資訊
+
 
 ## 整體大架構更改
 - stall-level判斷

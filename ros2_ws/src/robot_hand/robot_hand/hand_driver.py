@@ -102,7 +102,7 @@ class FingerState:
     traj_done: bool = False
     max_stalled_level: float = 0.0
     error_code: int = 0
-    # tf_SensC: np.ndarray = field(default_factory=lambda: np.zeros(7))
+
     tf_PSens: np.ndarray = field(
         default_factory=lambda: np.zeros(7)
     )  # [x, y, z, qw, qx, qy, qz]

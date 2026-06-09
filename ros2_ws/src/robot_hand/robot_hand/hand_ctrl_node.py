@@ -2,17 +2,18 @@ import rclpy
 from rclpy.node import Node
 from rclpy.action import ActionServer
 from robot_interfaces.action import GraspObject, ExecuteHandGesture
-from robot_interfaces.msg import ThumbSensorInfo
-from robot_interfaces.srv import ThumbSensorSetting
+from robot_interfaces.msg import SensorInfo
+from robot_interfaces.srv import SensorSetting, CheckHand
 import threading
 import time
 import math
+import numpy as np
 from rclpy.node import Node
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from rclpy.callback_groups import ReentrantCallbackGroup
 from typing import Optional
-from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode
+from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode, CANID
 from robot_hand.task import (
     TaskState,
     JointTrajectory,
@@ -22,6 +23,24 @@ from robot_hand.task import (
     GESTURE_MOTION_TABLE,
     REACHING_MOTION_TABLE,
 )
+import tf2_ros
+from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
+from tf2_ros.buffer import Buffer
+from tf2_ros.transform_listener import TransformListener
+from geometry_msgs.msg import TransformStamped
+from dm_robotics.transformations import transformations as tr  # 四元數工具
+
+FINGER_FRAME_MAP: dict[FingerID, str] = {
+    FingerID.THUMB: "thumb_sensor",
+    FingerID.INDEX: "index_sensor",
+    FingerID.MIDDLE: "middle_sensor",
+}
+
+CONTACT_FRAME_MAP: dict[FingerID, str] = {
+    FingerID.THUMB: "thumb_contact",
+    FingerID.INDEX: "index_contact",
+    FingerID.MIDDLE: "middle_contact",
+}
 
 
 # ─────────────────────────────────────────────
@@ -38,6 +57,7 @@ class HandControl(Node):
     # CONTACT_CONFIRM_N = 3
     STALL_THRESHOLD = 0.8
     OFFLINE_TIMEOUT = 3.0
+    FINGER_FRAME_PUB_HZ = 2.0
 
     def __init__(self):
         super().__init__("hand_control")
@@ -90,7 +110,7 @@ class HandControl(Node):
         # 保護 self._sensor_data 指向誰
         self._sensor_lock = threading.Lock()
         self.create_subscription(
-            ThumbSensorInfo,  # 替換成你的 sensor msg type
+            SensorInfo,  # 替換成你的 sensor msg type
             "sensor_info",
             self._sensor_cb,
             10,
@@ -122,8 +142,17 @@ class HandControl(Node):
         # ── Service Client ────────────────────
         # ─────────────────────────────────────────────
         self._sensor_mode_client = self.create_client(
-            ThumbSensorSetting,
-            "thumb_sensor_setting",
+            SensorSetting,
+            "sensor_setting",
+            callback_group=self._cb_group,
+        )
+
+        # ── Service Server ────────────────────
+        # ─────────────────────────────────────────────
+        self._check_hand_server = self.create_service(
+            CheckHand,
+            "check_hand",
+            self._check_hand_cb,
             callback_group=self._cb_group,
         )
 
@@ -142,9 +171,30 @@ class HandControl(Node):
             callback_group=self._cb_group,
         )
 
+        # 建立 timer 定期發布手指 frame
+        self._tf_timer = self.create_timer(
+            1.0 / self.FINGER_FRAME_PUB_HZ,
+            self._publish_finger_frames_cb,
+            callback_group=self._cb_group,
+        )
+
+        # ── tf2 ───────────────────────────
+        # ─────────────────────────────────────────────
+        # TF2 Broadcaster（發布手指 frame）
+        self._tf_broadcaster = TransformBroadcaster(self)
+
+        # TF2 Static Broadcaster（發布固定安裝變換，如感測器到手掌）
+        self._static_broadcaster = StaticTransformBroadcaster(self)
+        self._publish_static_transforms()  # 只呼叫一次
+
+        # TF2 Buffer + Listener（查詢手臂關節座標）
+        self._tf_buffer = Buffer()
+        self._tf_listener = TransformListener(self._tf_buffer, self)
+
         # ── CAN Read 執行緒 ───────────────────
         # ─────────────────────────────────────────────
         self._can_running = True
+        # daemon為true, python 要退出時不會等這條執行緒做完
         self._can_thread = threading.Thread(target=self._can_read_loop, daemon=True)
         self._can_thread.start()
 
@@ -222,6 +272,7 @@ class HandControl(Node):
                     self.get_logger().error(
                         "Initiating node shutdown due to hand offline."
                     )
+                    # 拿掉
                     rclpy.shutdown()
                     return
 
@@ -232,6 +283,30 @@ class HandControl(Node):
         self._set_sensor_data(msg)
         # self.get_logger().debug("Sensor callback received")
         # self.get_logger().debug(f"{msg}")
+
+    # ─────────────────────────────────────────
+    #  Finger Frame Pub Timer Callback
+    # ─────────────────────────────────────────
+    def _publish_finger_frames_cb(self):
+        """"""
+
+        for fid in FingerID:
+            finger = self._hand.get_finger_state(fid)
+
+            if finger.resp_switch[CANID.CANID_TF_PSENS_RESP]:
+                # 只推送有開啟CANID_TF_PSENS_RESP功能的手指的 tf_PSensC
+                t = TransformStamped()
+                t.header.stamp = self.get_clock().now().to_msg()
+                t.header.frame_id = "palm"
+                t.child_frame_id = FINGER_FRAME_MAP.get(fid)
+                t.transform.translation.x = finger.tf_PSens[0]
+                t.transform.translation.y = finger.tf_PSens[1]
+                t.transform.translation.z = finger.tf_PSens[2]
+                t.transform.rotation.w = finger.tf_PSens[3]
+                t.transform.rotation.x = finger.tf_PSens[4]
+                t.transform.rotation.y = finger.tf_PSens[5]
+                t.transform.rotation.z = finger.tf_PSens[6]
+                self._tf_broadcaster.sendTransform(t)
 
     # ─────────────────────────────────────────
     #  Gravity Timer  Callback
@@ -254,18 +329,63 @@ class HandControl(Node):
             return
 
         sensor = self._get_sensor_data()
-        if sensor is None:
+        if sensor is None or not sensor.is_object_deteced:
             # publish the result and stop force control
             # 告訴手臂夾取中途失敗了
             grasping_task.stop_grasping(TaskState.FAILED)
-            self._set_sensor_mode(ThumbSensorSetting.Request.IDLE)
+            self._set_sensor_mode("IDLE")
             return
         try:
             grasping_task.compute_and_send_force(sensor)
         except Exception as e:
             self.get_logger().warn(f"force_timer_cb 發生例外，停止力量控制: {e}")
             grasping_task.stop_grasping(TaskState.FAILED)
-            self._set_sensor_mode(ThumbSensorSetting.Request.IDLE)
+            self._set_sensor_mode("IDLE")
+
+    # ─────────────────────────────────────────
+    #  CheckHand Service Callback
+    # ─────────────────────────────────────────
+    def _check_hand_cb(self, request, response):
+        """回應當前指定 task 的狀態與機器手連線情況"""
+
+        task_type = request.task_state
+        response.hand_isOnLine = self._hand.get_hand_online()
+
+        if task_type == CheckHand.Request.REACHING:
+            task = self._get_current_reaching_task()
+        elif task_type == CheckHand.Request.GRASPING:
+            task = self._get_current_grasping_task()
+        elif task_type == CheckHand.Request.GESTURE:
+            task = self._get_current_gesture_task()
+        else:
+            self.get_logger().warn(f"CheckHand: unknown task_state {task_type}")
+            response.state_result = CheckHand.Response.UNKNOWN
+            return response
+
+        if task is None:
+            # 從未建立過，視為尚未執行
+            self.get_logger().debug(
+                f"CheckHand: task type {task_type} has never been created"
+            )
+            response.state_result = CheckHand.Response.NONE
+            return response
+
+        state = task.get_state()
+
+        STATE_MAP = {
+            TaskState.IDLE: CheckHand.Response.RUNNING,
+            TaskState.POS_MOVING: CheckHand.Response.RUNNING,
+            TaskState.FORCE_CTRLING: CheckHand.Response.RUNNING,
+            TaskState.DONE: CheckHand.Response.DONE,
+            TaskState.FAILED: CheckHand.Response.FAILED,
+            TaskState.CANCELLED: CheckHand.Response.CANCELLED,
+        }
+
+        response.state_result = STATE_MAP.get(state, CheckHand.Response.NONE)
+        self.get_logger().debug(
+            f"CheckHand: task_type={task_type}, state={state} -> {response.state_result}"
+        )
+        return response
 
     # ─────────────────────────────────────────
     #  GraspObj Action
@@ -277,7 +397,7 @@ class HandControl(Node):
         self.get_logger().info(f"GraspObj goal received: {goal_request.command_code}")
 
         if (
-            goal_request.command_code != "grasping"
+            goal_request.command_code != "GRASPING"
             and goal_request.command_code not in REACHING_MOTION_TABLE
         ):
             self.get_logger().warn(
@@ -290,14 +410,14 @@ class HandControl(Node):
         cur_grasp = self._get_current_grasping_task()
 
         if (
-            goal_request.command_code != "grasping"
+            goal_request.command_code != "GRASPING"
             and (cur_reach is None or cur_reach.is_terminal())
             and (cur_grasp is None or cur_grasp.is_terminal())
             and (cur_gesture is None or cur_gesture.is_terminal())
         ):
             return GoalResponse.ACCEPT  # or return GoalResponse.ACCEPT
         elif (
-            goal_request.command_code == "grasping"
+            goal_request.command_code == "GRASPING"
             and (cur_reach is not None and cur_reach.get_state() == TaskState.DONE)
             and (
                 cur_grasp is not None
@@ -329,7 +449,7 @@ class HandControl(Node):
         self.get_logger().info(f"Executing GraspObj: {goal.command_code}")
 
         # ── command_code == "grasping" 直接跳到 grasping phase
-        if goal.command_code == "grasping":
+        if goal.command_code == "GRASPING":
             task = self._get_current_grasping_task()
             if task.get_state() == TaskState.FORCE_CTRLING:
                 return self._execute_grasping_phase(goal_handle, task)
@@ -374,7 +494,7 @@ class HandControl(Node):
             time.sleep(0.01)
             result = self._execute_grasping_phase(goal_handle, grasping_task)
             if result.error_code != GraspObject.Result.SUCCESS:
-                self._set_sensor_mode(ThumbSensorSetting.Request.IDLE)
+                self._set_sensor_mode("IDLE")
             return result
         else:
             # 理論上不發生
@@ -466,7 +586,7 @@ class HandControl(Node):
                 grasping_task.stop_grasping(
                     TaskState.DONE
                 )  # 只有收到放開指令時, grasp task才會是以Done形式結束
-                self._set_sensor_mode(ThumbSensorSetting.Request.IDLE)
+                self._set_sensor_mode("IDLE")
 
                 gesture_motion: dict[FingerID, dict[JointID, JointTrajectory]] = {}
                 for fid in grasping_task.fingers_list:
@@ -533,7 +653,7 @@ class HandControl(Node):
         # sensor_data 清空並啟用感測器
         # service 啟用感測器
         self._set_sensor_data(None)
-        self._set_sensor_mode(ThumbSensorSetting.Request.TRANSPARNET_ONLY)
+        self._set_sensor_mode(reaching_task.command_code)
 
         time.sleep(2.0)  # 此等待是為了讓有效sensor資料先抓到(測試時用)
 
@@ -549,6 +669,7 @@ class HandControl(Node):
         # 等待軌跡完成或取消
         t_start = time.time()
         while reaching_task.get_state() == TaskState.POS_MOVING:
+            # 機器手斷線的話提早返回
             if not self._hand.get_hand_online():
                 result = GraspObject.Result()
                 result.error_code = GraspObject.Result.UNKNOWN
@@ -576,7 +697,7 @@ class HandControl(Node):
             is_stalled = any(s > self.STALL_THRESHOLD for s in stall_levels)
             traj_done = self._hand.is_all_traj_done(reaching_task.fingers_list)
 
-            if sensor is not None and traj_done:
+            if sensor is not None and sensor.is_object_deteced and traj_done:
                 self.get_logger().info("Reaching task successful")
                 reaching_task.set_state(TaskState.DONE)
                 return None  # 成功，繼續往 grasping phase
@@ -622,7 +743,7 @@ class HandControl(Node):
 
         # 啟用timer計算
         sensor = self._get_sensor_data()
-        if sensor is None:
+        if sensor is None or not sensor.is_object_deteced:
             self.get_logger().info(
                 "Sensor data unavailable, action 'grasp_object' abort."
             )
@@ -777,20 +898,27 @@ class HandControl(Node):
                 goal_handle.abort()
                 return result
 
-    def _set_sensor_mode(self, mode: int) -> bool:
+    def _set_sensor_mode(self, mode: str) -> bool:
+
+        SENSOR_MODE_MAP = {
+            "IDLE": SensorSetting.Request.IDLE,
+            "CONNECTOR_A": SensorSetting.Request.CONNECTOR_A,
+            "FAN": SensorSetting.Request.FAN,
+        }
+
         if not self._sensor_mode_client.wait_for_service(timeout_sec=1.0):
-            self.get_logger().warn("ThumbSensorSetting service not available.")
+            self.get_logger().warn("SensorSetting service not available.")
             return False
 
-        req = ThumbSensorSetting.Request()
-        req.sensor_mode = mode
+        req = SensorSetting.Request()
+        req.sensor_mode = SENSOR_MODE_MAP.get(mode, SensorSetting.Request.IDLE)
         future = self._sensor_mode_client.call_async(req)
 
         timeout = 2.0
         t_start = time.time()
         while not future.done():
             if time.time() - t_start > timeout:
-                self.get_logger().warn("ThumbSensorSetting service call timeout.")
+                self.get_logger().warn("SensorSetting service call timeout.")
                 return False
             time.sleep(0.01)
 
@@ -798,8 +926,30 @@ class HandControl(Node):
             self.get_logger().debug(f"Sensor mode set to {mode}")
             return True
         else:
-            self.get_logger().warn("ThumbSensorSetting service call failed.")
+            self.get_logger().warn("SensorSetting service call failed.")
             return False
+
+    def _publish_static_transforms(self):
+        """發布固定不動的變換，只呼叫一次"""
+
+        # tf_J6Palm
+        pose_eular_J6Palm = np.array(
+            [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        )  # x, y, z, yaw, pitch, roll
+        tf_J6Palm = tr.poseuler_to_hmat(pose_eular_J6Palm, "ZYX")
+        pos, quat = tr.hmat_to_pos_quat(tf_J6Palm)
+        t = TransformStamped()
+        t.header.stamp = self.get_clock().now().to_msg()
+        t.header.frame_id = "arm_j6"
+        t.child_frame_id = "palm"
+        t.transform.translation.x = pos[0]
+        t.transform.translation.y = pos[1]
+        t.transform.translation.z = pos[2]
+        t.transform.rotation.w = quat[0]
+        t.transform.rotation.x = quat[1]
+        t.transform.rotation.y = quat[2]
+        t.transform.rotation.z = quat[3]
+        self._static_broadcaster.sendTransform(t)
 
     # ─────────────────────────────────────────
     #  shutdown func.

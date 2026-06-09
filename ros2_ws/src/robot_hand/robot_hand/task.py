@@ -6,8 +6,12 @@ from dataclasses import dataclass
 import numpy as np
 from dm_robotics.transformations import transformations as tr
 from typing import Optional
-from geometry_msgs.msg import Pose
 from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode
+from hand_ctrl_node import FINGER_FRAME_MAP, CONTACT_FRAME_MAP
+from robot_interfaces.msg import SensorInfo
+from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
+from tf2_ros.buffer import Buffer
+import rclpy
 
 
 # ─────────────────────────────────────────────
@@ -132,7 +136,7 @@ class MotionTask(BaseTask):
 # 夾取動作對應的目標角度表（依實際填入）
 # 巢狀字典
 REACHING_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] = {
-    "connector_A": {
+    "CONNECTOR_A": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
                 pos=[90.0 * math.pi / 180.0],
@@ -384,6 +388,7 @@ class GraspingTask(BaseTask):
     def __init__(
         self,
         logger,
+        tf_buffer: Buffer,
         command_code: str,
         robot_hand: RobotHand,
         fingers_list: list[FingerID],
@@ -395,9 +400,7 @@ class GraspingTask(BaseTask):
         self.fingers_list = fingers_list
         self.hold_effort = hold_effort
         self.force_ctrl_active = False
-        # self.error_code = False
-        # self.grasp_success = False
-        # self.tcp_offset = Pose()
+        self.tf_buffer = tf_buffer
         self.logger.debug("GraspingTask initialized")
 
     def set_force_ctrl_active(self, value: bool):
@@ -408,7 +411,7 @@ class GraspingTask(BaseTask):
         with self._lock:
             return self.force_ctrl_active
 
-    def compute_and_send_force(self, sensor_data=None):
+    def compute_and_send_force(self, sensor_data: SensorInfo = None):
         """
         由 force timer 定期呼叫。
         即使 GraspObj action 已返回，只要 force_ctrl_active=True 就繼續執行。
@@ -416,74 +419,140 @@ class GraspingTask(BaseTask):
         with self._lock:
             if not self.force_ctrl_active:
                 return
+        if sensor_data is None:
+            return
 
-        thumb_fs = self.hand.get_finger_state(FingerID.THUMB)
-        middle_fs = self.hand.get_finger_state(FingerID.MIDDLE)
+        # 根據手指清單提取 pose_eular_SensC
+        pose_eular_SensC: dict[FingerID, np.ndarray] = {}
+        for finger_id in self.fingers_list:
+            """"""
+            # 從 frame tree 中提取 tf_SensC
+            transform = self.tf_buffer.lookup_transform(
+                FINGER_FRAME_MAP[finger_id],
+                CONTACT_FRAME_MAP[finger_id],
+                rclpy.time.Time(),
+            )
+            # ── 平移 ──
+            tx = transform.transform.translation.x
+            ty = transform.transform.translation.y
+            tz = transform.transform.translation.z
+            # ── 旋轉（四元數）──
+            qx = transform.transform.rotation.x
+            qy = transform.transform.rotation.y
+            qz = transform.transform.rotation.z
+            qw = transform.transform.rotation.w
+            # ── 四元數轉歐拉角 ──
+            T = tr.pos_quat_to_hmat(np.array([tx, ty, tz]), np.array([qw, qx, qy, qz]))
+            pose_eular_SensC[finger_id] = tr.hmat_to_poseuler(T, "ZYX")
 
-        # from sensor
-        # note the order
-        pose_eular_ThumbSensC = np.array(
-            [
-                sensor_data.tf_sensc_x,
-                sensor_data.tf_sensc_y,
-                sensor_data.tf_sensc_z,
-                sensor_data.tf_sensc_yaw,
-                sensor_data.tf_sensc_pitch,
-                sensor_data.tf_sensc_roll,
-            ]
-        )
+        # 根據手指清單計算計算最佳力量
+        # 尚未做
+        wrench_des: dict[FingerID, np.ndarray] = {}
+        obj = None
+        with self._lock:
+            obj = self.command_code
+        if obj == "CONNECTOR_A":
+            wrench_des[FingerID.THUMB] = np.array([0.0, 0.0, 3.0, 0.0, 0.0, 0.0])
+            wrench_des[FingerID.MIDDLE] = np.array([0.0, 0.0, 3.0, 0.0, 0.0, 0.0])
 
-        thumb_tf_SensC = tr.poseuler_to_hmat(pose_eular_ThumbSensC, "ZYX")
+        WRENCH_BASIS_MAP: dict[FingerID, list[bool]] = {
+            FingerID.THUMB: sensor_data.thumb_wrench_basis,
+            FingerID.INDEX: sensor_data.index_wrench_basis,
+            FingerID.MIDDLE: sensor_data.middle_wrench_basis,
+        }
+        for finger_id in self.fingers_list:
+            self.hand.set_contact_info(
+                finger_id,
+                WRENCH_BASIS_MAP[finger_id],
+                pose_eular_SensC[finger_id][0],  # x
+                pose_eular_SensC[finger_id][1],  # y
+                pose_eular_SensC[finger_id][2],  # z
+                pose_eular_SensC[finger_id][5],  # yaw
+                pose_eular_SensC[finger_id][4],  # pitch
+                pose_eular_SensC[finger_id][3],  # roll
+            )
+            self.hand.set_wrench_f(
+                finger_id,
+                wrench_des[finger_id][0],  # fx
+                wrench_des[finger_id][1],  # fy
+                wrench_des[finger_id][2],  # fz
+            )
+            self.hand.set_wrench_tau(
+                finger_id,
+                wrench_des[finger_id][3],  # taux
+                wrench_des[finger_id][4],  # tauy
+                wrench_des[finger_id][5],  # tauz
+            )
 
-        thumb_tf_PSens = tr.pos_quat_to_hmat(
-            thumb_fs.tf_PSens[0:3], thumb_fs.tf_PSens[3:7]
-        )
+        self.hand.set_wrench_trigger({fid: True for fid in self.fingers_list})
 
-        middle_tf_PSens = tr.pos_quat_to_hmat(
-            middle_fs.tf_PSens[0:3], middle_fs.tf_PSens[3:7]
-        )
+        # thumb_fs = self.hand.get_finger_state(FingerID.THUMB)
+        # middle_fs = self.hand.get_finger_state(FingerID.MIDDLE)
 
-        middle_tf_SensP = tr.hmat_inv(middle_tf_PSens)
+        # # from sensor
+        # # note the order
+        # pose_eular_ThumbSensC = np.array(
+        #     [
+        #         sensor_data.tf_sensc_x,
+        #         sensor_data.tf_sensc_y,
+        #         sensor_data.tf_sensc_z,
+        #         sensor_data.tf_sensc_yaw,
+        #         sensor_data.tf_sensc_pitch,
+        #         sensor_data.tf_sensc_roll,
+        #     ]
+        # )
 
-        pose_eular_CthuCmid = np.array([0.0, 0.0, 2.5, 0.0, math.pi, 0.0])
-        tf_CthuCmid = tr.poseuler_to_hmat(pose_eular_CthuCmid, "ZYX")
+        # thumb_tf_SensC = tr.poseuler_to_hmat(pose_eular_ThumbSensC, "ZYX")
 
-        middle_tf_SensC = (
-            middle_tf_SensP @ thumb_tf_PSens @ thumb_tf_SensC @ tf_CthuCmid
-        )
+        # thumb_tf_PSens = tr.pos_quat_to_hmat(
+        #     thumb_fs.tf_PSens[0:3], thumb_fs.tf_PSens[3:7]
+        # )
 
-        pose_eular_MiddleSensC = tr.hmat_to_poseuler(middle_tf_SensC, "ZYX")
+        # middle_tf_PSens = tr.pos_quat_to_hmat(
+        #     middle_fs.tf_PSens[0:3], middle_fs.tf_PSens[3:7]
+        # )
 
-        # self.logger.debug(f"pose_eular_ThumbSensC : {pose_eular_ThumbSensC}")
-        # self.logger.debug(f"pose_eular_MiddleSensC : {pose_eular_MiddleSensC}")
+        # middle_tf_SensP = tr.hmat_inv(middle_tf_PSens)
 
-        self.hand.set_contact_info(
-            FingerID.THUMB,
-            [True, True, True, True, True, True],
-            pose_eular_ThumbSensC[0],
-            pose_eular_ThumbSensC[1],
-            pose_eular_ThumbSensC[2],
-            pose_eular_ThumbSensC[5],
-            pose_eular_ThumbSensC[4],
-            pose_eular_ThumbSensC[3],
-        )
+        # pose_eular_CthuCmid = np.array([0.0, 0.0, 2.5, 0.0, math.pi, 0.0])
+        # tf_CthuCmid = tr.poseuler_to_hmat(pose_eular_CthuCmid, "ZYX")
 
-        self.hand.set_contact_info(
-            FingerID.MIDDLE,
-            [True, True, True, True, True, True],
-            pose_eular_MiddleSensC[0],
-            pose_eular_MiddleSensC[1],
-            pose_eular_MiddleSensC[2],
-            pose_eular_MiddleSensC[5],
-            pose_eular_MiddleSensC[4],
-            pose_eular_MiddleSensC[3],
-        )
+        # middle_tf_SensC = (
+        #     middle_tf_SensP @ thumb_tf_PSens @ thumb_tf_SensC @ tf_CthuCmid
+        # )
 
-        self.hand.set_wrench_f(FingerID.THUMB, 0.0, 0.0, 3.0)
-        self.hand.set_wrench_f(FingerID.MIDDLE, 0.0, 0.0, 3.0)
-        self.hand.set_wrench_tau(FingerID.THUMB, 0.0, 0.0, 0.0)
-        self.hand.set_wrench_tau(FingerID.MIDDLE, 0.0, 0.0, 0.0)
-        self.hand.set_wrench_trigger({FingerID.THUMB: True, FingerID.MIDDLE: True})
+        # pose_eular_MiddleSensC = tr.hmat_to_poseuler(middle_tf_SensC, "ZYX")
+
+        # # self.logger.debug(f"pose_eular_ThumbSensC : {pose_eular_ThumbSensC}")
+        # # self.logger.debug(f"pose_eular_MiddleSensC : {pose_eular_MiddleSensC}")
+
+        # self.hand.set_contact_info(
+        #     FingerID.THUMB,
+        #     [True, True, True, True, True, True],
+        #     pose_eular_ThumbSensC[0],
+        #     pose_eular_ThumbSensC[1],
+        #     pose_eular_ThumbSensC[2],
+        #     pose_eular_ThumbSensC[5],
+        #     pose_eular_ThumbSensC[4],
+        #     pose_eular_ThumbSensC[3],
+        # )
+
+        # self.hand.set_contact_info(
+        #     FingerID.MIDDLE,
+        #     [True, True, True, True, True, True],
+        #     pose_eular_MiddleSensC[0],
+        #     pose_eular_MiddleSensC[1],
+        #     pose_eular_MiddleSensC[2],
+        #     pose_eular_MiddleSensC[5],
+        #     pose_eular_MiddleSensC[4],
+        #     pose_eular_MiddleSensC[3],
+        # )
+
+        # self.hand.set_wrench_f(FingerID.THUMB, 0.0, 0.0, 3.0)
+        # self.hand.set_wrench_f(FingerID.MIDDLE, 0.0, 0.0, 3.0)
+        # self.hand.set_wrench_tau(FingerID.THUMB, 0.0, 0.0, 0.0)
+        # self.hand.set_wrench_tau(FingerID.MIDDLE, 0.0, 0.0, 0.0)
+        # self.hand.set_wrench_trigger({FingerID.THUMB: True, FingerID.MIDDLE: True})
 
         # self.logger.debug("force cmd sent")
 
