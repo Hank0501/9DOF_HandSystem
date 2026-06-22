@@ -200,11 +200,11 @@ struct GraspObject_Result_
     1u;
   static constexpr uint8_t EMPTY_GRASP =
     2u;
-  static constexpr uint8_t UNKNOWN =
-    3u;
   static constexpr uint8_t GRASPING_INVALID =
-    4u;
+    3u;
   static constexpr uint8_t CANCELLED =
+    4u;
+  static constexpr uint8_t UNKNOWN =
     5u;
 
   // pointer types
@@ -281,17 +281,17 @@ constexpr uint8_t GraspObject_Result_<ContainerAllocator>::EMPTY_GRASP;
 #if __cplusplus < 201703L
 // static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
 template<typename ContainerAllocator>
-constexpr uint8_t GraspObject_Result_<ContainerAllocator>::UNKNOWN;
-#endif  // __cplusplus < 201703L
-#if __cplusplus < 201703L
-// static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
-template<typename ContainerAllocator>
 constexpr uint8_t GraspObject_Result_<ContainerAllocator>::GRASPING_INVALID;
 #endif  // __cplusplus < 201703L
 #if __cplusplus < 201703L
 // static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
 template<typename ContainerAllocator>
 constexpr uint8_t GraspObject_Result_<ContainerAllocator>::CANCELLED;
+#endif  // __cplusplus < 201703L
+#if __cplusplus < 201703L
+// static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
+template<typename ContainerAllocator>
+constexpr uint8_t GraspObject_Result_<ContainerAllocator>::UNKNOWN;
 #endif  // __cplusplus < 201703L
 
 }  // namespace action

@@ -69,47 +69,47 @@ include CMakeFiles/robot_interfaces__rosidl_generator_py.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o: rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o -MF CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o.d -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o -c /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o: rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o -MF CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o.d -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o -c /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c > CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.i
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c > CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.i
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.s
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.s
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o: rosidl_generator_py/robot_interfaces/msg/_gravity_s.c
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o -MF CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o.d -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o -c /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o: rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o -MF CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o.d -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o -c /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c > CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.i
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c > CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.i
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.s
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.s
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o: rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o -MF CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o.d -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o -c /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o: rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o -MF CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o.d -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o -c /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c > CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.i
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c > CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.i
 
-CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.s
+CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c -o CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.s
 
 CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_grasp_object_s.c.o: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/flags.make
 CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_grasp_object_s.c.o: rosidl_generator_py/robot_interfaces/action/_grasp_object_s.c
@@ -141,18 +141,18 @@ CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_i
 
 # Object files for target robot_interfaces__rosidl_generator_py
 robot_interfaces__rosidl_generator_py_OBJECTS = \
-"CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o" \
-"CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o" \
-"CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o" \
+"CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o" \
+"CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o" \
+"CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o" \
 "CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_grasp_object_s.c.o" \
 "CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_execute_hand_gesture_s.c.o"
 
 # External object files for target robot_interfaces__rosidl_generator_py
 robot_interfaces__rosidl_generator_py_EXTERNAL_OBJECTS =
 
-rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_thumb_sensor_info_s.c.o
-rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_gravity_s.c.o
-rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_thumb_sensor_setting_s.c.o
+rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o
+rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o
+rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o
 rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_grasp_object_s.c.o
 rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_execute_hand_gesture_s.c.o
 rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so: CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make

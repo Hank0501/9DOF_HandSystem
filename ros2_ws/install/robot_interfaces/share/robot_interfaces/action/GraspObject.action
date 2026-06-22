@@ -1,5 +1,5 @@
 # Goal
-string command_code # 夾取物體種類或持續夾取 (如: "connector_A", "fan", "grasping")
+string command_code # 夾取物體種類或持續夾取 (如: "CONNECTOR_A", "FAN", "GRASPING")
 float64 max_effort # 夾接頭和插入所需力道不同
 
 ---
@@ -8,11 +8,9 @@ uint8 error_code # 有夾到? error code
 uint8 SUCCESS=0 # 對的姿態
 uint8 STALLED=1
 uint8 EMPTY_GRASP=2
-uint8 UNKNOWN=3
-uint8 GRASPING_INVALID=4
-uint8 CANCELLED=5 # 主控端要求停止，執行層配合停止
-#geometry_msgs/Pose tcp_offset # 接頭對TCP的位置
+uint8 GRASPING_INVALID=3
+uint8 CANCELLED=4 # 主控端要求停止，執行層配合停止
+uint8 UNKNOWN=5
 
 ---
 # Feedback
-#bool stalled # 要由機器手回報錯誤result還是主控下達取消request?

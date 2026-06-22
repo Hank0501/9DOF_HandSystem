@@ -1,4 +1,3 @@
-﻿// NOLINT: This file starts with a BOM since it contain non-ASCII characters
 // generated from rosidl_generator_c/resource/idl__struct.h.em
 // with input from robot_interfaces:action/ExecuteHandGesture.idl
 // generated code does not contain a copyright notice
@@ -25,7 +24,7 @@ extern "C"
 /// Struct defined in action/ExecuteHandGesture in the package robot_interfaces.
 typedef struct robot_interfaces__action__ExecuteHandGesture_Goal
 {
-  /// "HOME", "FULLY_OPEN", "PRE_GRASP"?, "RELEASE"
+  /// "HOME", "FULLY_OPEN", "CONNECTOR_PREGRASP", "RELEASE"
   rosidl_runtime_c__String target_pose_name;
 } robot_interfaces__action__ExecuteHandGesture_Goal;
 
@@ -54,25 +53,16 @@ enum
   robot_interfaces__action__ExecuteHandGesture_Result__STALLED = 1
 };
 
-/// Constant 'COMMAND_REJECTED'.
-/**
-  * 目前狀態無法做此動作?
- */
-enum
-{
-  robot_interfaces__action__ExecuteHandGesture_Result__COMMAND_REJECTED = 2
-};
-
 /// Constant 'CANCELLED'.
 enum
 {
-  robot_interfaces__action__ExecuteHandGesture_Result__CANCELLED = 3
+  robot_interfaces__action__ExecuteHandGesture_Result__CANCELLED = 2
 };
 
 /// Constant 'UNKNOWN'.
 enum
 {
-  robot_interfaces__action__ExecuteHandGesture_Result__UNKNOWN = 4
+  robot_interfaces__action__ExecuteHandGesture_Result__UNKNOWN = 3
 };
 
 /// Struct defined in action/ExecuteHandGesture in the package robot_interfaces.

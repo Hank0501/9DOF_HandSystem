@@ -1,4 +1,4 @@
-# request
+# Request
 uint8 sensor_mode
 
 uint8 IDLE = 0 # 閒置

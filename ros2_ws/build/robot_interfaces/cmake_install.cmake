@@ -356,15 +356,15 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces/msg/ThumbSensorInfo.idl")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces/msg/SensorInfo.idl")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces/msg/Gravity.idl")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces/msg/CheckHand.idl")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces/srv/ThumbSensorSetting.idl")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces/srv/SensorSetting.idl")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -376,23 +376,23 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/ThumbSensorInfo.msg")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/SensorInfo.msg")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/Gravity.msg")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/msg" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/CheckHand.msg")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/srv/ThumbSensorSetting.srv")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/srv/SensorSetting.srv")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_cmake/srv/ThumbSensorSetting_Request.msg")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_cmake/srv/SensorSetting_Request.msg")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_cmake/srv/ThumbSensorSetting_Response.msg")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/robot_interfaces/srv" TYPE FILE FILES "/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_cmake/srv/SensorSetting_Response.msg")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)

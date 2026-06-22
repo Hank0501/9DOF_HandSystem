@@ -9,17 +9,14 @@ module robot_interfaces {
       "Goal")
     struct ExecuteHandGesture_Goal {
       @verbatim (language="comment", text=
-        "\"HOME\", \"FULLY_OPEN\", \"PRE_GRASP\"?, \"RELEASE\"")
+        "\"HOME\", \"FULLY_OPEN\", \"CONNECTOR_PREGRASP\", \"RELEASE\"")
       string target_pose_name;
     };
     module ExecuteHandGesture_Result_Constants {
       const uint8 SUCCESS = 0;
       const uint8 STALLED = 1;
-      @verbatim (language="comment", text=
-        "目前狀態無法做此動作?")
-      const uint8 COMMAND_REJECTED = 2;
-      const uint8 CANCELLED = 3;
-      const uint8 UNKNOWN = 4;
+      const uint8 CANCELLED = 2;
+      const uint8 UNKNOWN = 3;
     };
     @verbatim (language="comment", text=
       "Result")

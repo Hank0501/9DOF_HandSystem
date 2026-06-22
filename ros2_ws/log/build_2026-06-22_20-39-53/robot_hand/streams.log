@@ -1,0 +1,37 @@
+[4.503s] Invoking command in '/home/n96134653/9dof_handsystem/ros2_ws/src/robot_hand': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hand build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log --single-version-externally-managed install_data
+[6.000s] running egg_info
+[6.003s] writing ../../build/robot_hand/robot_hand.egg-info/PKG-INFO
+[6.004s] writing dependency_links to ../../build/robot_hand/robot_hand.egg-info/dependency_links.txt
+[6.006s] writing entry points to ../../build/robot_hand/robot_hand.egg-info/entry_points.txt
+[6.007s] writing requirements to ../../build/robot_hand/robot_hand.egg-info/requires.txt
+[6.009s] writing top-level names to ../../build/robot_hand/robot_hand.egg-info/top_level.txt
+[6.018s] reading manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'
+[6.019s] adding license file 'LICENSE'
+[6.022s] writing manifest file '../../build/robot_hand/robot_hand.egg-info/SOURCES.txt'
+[6.024s] running build
+[6.024s] running build_py
+[6.027s] creating /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor
+[6.027s] copying robot_hand/thumb_sensor/__init__.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor
+[6.028s] copying robot_hand/thumb_sensor/sensor_output_receiver.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor
+[6.029s] copying robot_hand/thumb_sensor/thumb_sensor_driver.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor
+[6.030s] copying robot_hand/thumb_sensor/sensor_mode_client.py -> /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor
+[6.032s] running install
+[6.033s] running install_lib
+[6.038s] creating /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor
+[6.039s] copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor/__init__.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor
+[6.040s] copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor/sensor_output_receiver.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor
+[6.040s] copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor/thumb_sensor_driver.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor
+[6.041s] copying /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build/lib/robot_hand/thumb_sensor/sensor_mode_client.py -> /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor
+[6.046s] byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor/__init__.py to __init__.cpython-310.pyc
+[6.047s] byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor/sensor_output_receiver.py to sensor_output_receiver.cpython-310.pyc
+[6.055s] byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor/thumb_sensor_driver.py to thumb_sensor_driver.cpython-310.pyc
+[6.057s] byte-compiling /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand/thumb_sensor/sensor_mode_client.py to sensor_mode_client.cpython-310.pyc
+[6.060s] running install_data
+[6.060s] running install_egg_info
+[6.071s] removing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info' (and everything under it)
+[6.073s] Copying ../../build/robot_hand/robot_hand.egg-info to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages/robot_hand-0.0.0-py3.10.egg-info
+[6.080s] running install_scripts
+[6.170s] Installing hand_control script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand
+[6.172s] Installing sensor script to /home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/robot_hand
+[6.174s] writing list of installed files to '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log'
+[6.331s] Invoked command in '/home/n96134653/9dof_handsystem/ros2_ws/src/robot_hand' returned '0': PYTHONPATH=/home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hand build --build-base /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/build install --record /home/n96134653/9dof_handsystem/ros2_ws/build/robot_hand/install.log --single-version-externally-managed install_data

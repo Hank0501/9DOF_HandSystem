@@ -105,7 +105,7 @@ class FingerState:
 
     tf_PSens: np.ndarray = field(
         default_factory=lambda: np.zeros(7)
-    )  # [x, y, z, qw, qx, qy, qz]
+    )  # [x, y, z, qw, qx, qy, qz], in mm and rad
     resp_switch: dict[CANID, bool] = field(
         default_factory=lambda: {
             CANID.CANID_FINGER_STATE_RESP: True,
@@ -308,9 +308,9 @@ class RobotHand:
             data[6], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
         )
 
-        pose_eular = np.array([tf_x, tf_y, tf_z, tf_yaw, tf_pitch, tf_roll])
+        poseular = np.array([tf_x, tf_y, tf_z, tf_yaw, tf_pitch, tf_roll])
         # self.logger.debug(f"tf_PSens of finger {finger_id} :  {pose_eular}")
-        T = tr.poseuler_to_hmat(pose_eular, "ZYX")
+        T = tr.poseuler_to_hmat(poseular, "ZYX")
 
         with self._lock:
             if finger_id in self.fingers:

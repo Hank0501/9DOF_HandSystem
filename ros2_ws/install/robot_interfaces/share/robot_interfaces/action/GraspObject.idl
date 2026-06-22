@@ -9,7 +9,7 @@ module robot_interfaces {
       "Goal")
     struct GraspObject_Goal {
       @verbatim (language="comment", text=
-        "夾取物體種類或持續夾取 (如: \"connector_A\", \"fan\", \"grasping\")")
+        "夾取物體種類或持續夾取 (如: \"CONNECTOR_A\", \"FAN\", \"GRASPING\")")
       string command_code;
 
       @verbatim (language="comment", text=
@@ -22,11 +22,11 @@ module robot_interfaces {
       const uint8 SUCCESS = 0;
       const uint8 STALLED = 1;
       const uint8 EMPTY_GRASP = 2;
-      const uint8 UNKNOWN = 3;
-      const uint8 GRASPING_INVALID = 4;
+      const uint8 GRASPING_INVALID = 3;
       @verbatim (language="comment", text=
         "主控端要求停止，執行層配合停止")
-      const uint8 CANCELLED = 5;
+      const uint8 CANCELLED = 4;
+      const uint8 UNKNOWN = 5;
     };
     @verbatim (language="comment", text=
       "Result")
@@ -36,8 +36,7 @@ module robot_interfaces {
       uint8 error_code;
     };
     @verbatim (language="comment", text=
-      " Feedback" "\n"
-      "bool stalled # 要由機器手回報錯誤result還是主控下達取消request?")
+      "Feedback")
     struct GraspObject_Feedback {
       uint8 structure_needs_at_least_one_member;
     };

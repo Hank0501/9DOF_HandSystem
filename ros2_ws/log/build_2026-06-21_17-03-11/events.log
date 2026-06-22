@@ -1,0 +1,1184 @@
+[0.000000] (-) TimerEvent: {}
+[0.001195] (-) JobUnselected: {'identifier': 'arm_client'}
+[0.002266] (-) JobUnselected: {'identifier': 'robot_hand'}
+[0.002892] (robot_interfaces) JobQueued: {'identifier': 'robot_interfaces', 'dependencies': OrderedDict()}
+[0.003485] (robot_interfaces) JobStarted: {'identifier': 'robot_interfaces'}
+[0.042781] (robot_interfaces) JobProgress: {'identifier': 'robot_interfaces', 'progress': 'cmake'}
+[0.046249] (robot_interfaces) JobProgress: {'identifier': 'robot_interfaces', 'progress': 'build'}
+[0.049456] (robot_interfaces) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces', '--', '-j4', '-l4'], 'cwd': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('LANGUAGE', 'zh_TW:en'), ('USER', 'n96134653'), ('SSH_CLIENT', '192.168.137.1 59032 22'), ('LC_TIME', 'zh_TW.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/n96134653'), ('OLDPWD', '/home/n96134653'), ('SSH_TTY', '/dev/pts/9'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'zh_TW.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLCON_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'n96134653'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm'), ('XDG_SESSION_ID', '60135'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/n96134653/.local/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('PAPERSIZE', 'a4'), ('LC_ADDRESS', 'zh_TW.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:12.0'), ('LANG', 'zh_TW.UTF-8'), ('LC_TELEPHONE', 'zh_TW.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_TW.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'zh_TW.UTF-8'), ('LC_IDENTIFICATION', 'zh_TW.UTF-8'), ('PWD', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.137.1 59032 192.168.137.12 22'), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_TW.UTF-8'), ('LC_PAPER', 'zh_TW.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/opt/ros/humble')]), 'shell': False}
+[0.099169] (-) TimerEvent: {}
+[0.174876] (robot_interfaces) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.199325] (-) TimerEvent: {}
+[0.300244] (-) TimerEvent: {}
+[0.401267] (-) TimerEvent: {}
+[0.502180] (-) TimerEvent: {}
+[0.603083] (-) TimerEvent: {}
+[0.703967] (-) TimerEvent: {}
+[0.805071] (-) TimerEvent: {}
+[0.889040] (robot_interfaces) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[0.897481] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.905229] (-) TimerEvent: {}
+[0.910758] (robot_interfaces) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.6 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[1.005456] (-) TimerEvent: {}
+[1.106411] (-) TimerEvent: {}
+[1.139372] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[1.206662] (-) TimerEvent: {}
+[1.273156] (robot_interfaces) StdoutLine: {'line': b'-- Found geometry_msgs: 4.2.4 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[1.306927] (-) TimerEvent: {}
+[1.407799] (-) TimerEvent: {}
+[1.508608] (-) TimerEvent: {}
+[1.609581] (-) TimerEvent: {}
+[1.711390] (-) TimerEvent: {}
+[1.812226] (-) TimerEvent: {}
+[1.913448] (-) TimerEvent: {}
+[2.014262] (-) TimerEvent: {}
+[2.115225] (-) TimerEvent: {}
+[2.215945] (-) TimerEvent: {}
+[2.316754] (-) TimerEvent: {}
+[2.417962] (-) TimerEvent: {}
+[2.518795] (-) TimerEvent: {}
+[2.620076] (-) TimerEvent: {}
+[2.721039] (-) TimerEvent: {}
+[2.822019] (-) TimerEvent: {}
+[2.923237] (-) TimerEvent: {}
+[3.024205] (-) TimerEvent: {}
+[3.125311] (-) TimerEvent: {}
+[3.226403] (-) TimerEvent: {}
+[3.327304] (-) TimerEvent: {}
+[3.335336] (robot_interfaces) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[3.427495] (-) TimerEvent: {}
+[3.528964] (-) TimerEvent: {}
+[3.629746] (-) TimerEvent: {}
+[3.730581] (-) TimerEvent: {}
+[3.831483] (-) TimerEvent: {}
+[3.933277] (-) TimerEvent: {}
+[4.033993] (-) TimerEvent: {}
+[4.134763] (-) TimerEvent: {}
+[4.236248] (-) TimerEvent: {}
+[4.337972] (-) TimerEvent: {}
+[4.438741] (-) TimerEvent: {}
+[4.539584] (-) TimerEvent: {}
+[4.640497] (-) TimerEvent: {}
+[4.741433] (-) TimerEvent: {}
+[4.789777] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[4.841852] (-) TimerEvent: {}
+[4.943403] (-) TimerEvent: {}
+[5.044171] (-) TimerEvent: {}
+[5.147107] (-) TimerEvent: {}
+[5.248401] (-) TimerEvent: {}
+[5.350202] (-) TimerEvent: {}
+[5.451139] (-) TimerEvent: {}
+[5.552155] (-) TimerEvent: {}
+[5.653934] (-) TimerEvent: {}
+[5.754761] (-) TimerEvent: {}
+[5.855742] (-) TimerEvent: {}
+[5.956817] (-) TimerEvent: {}
+[6.057700] (-) TimerEvent: {}
+[6.158456] (-) TimerEvent: {}
+[6.260297] (-) TimerEvent: {}
+[6.361013] (-) TimerEvent: {}
+[6.461674] (-) TimerEvent: {}
+[6.562357] (-) TimerEvent: {}
+[6.657034] (robot_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[6.662564] (-) TimerEvent: {}
+[6.763356] (-) TimerEvent: {}
+[6.798571] (robot_interfaces) StdoutLine: {'line': b'-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)\n'}
+[6.863575] (-) TimerEvent: {}
+[6.937018] (robot_interfaces) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[6.937947] (robot_interfaces) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10\n'}
+[6.938756] (robot_interfaces) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so\n'}
+[6.963802] (-) TimerEvent: {}
+[7.064647] (-) TimerEvent: {}
+[7.148665] (robot_interfaces) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.11 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[7.164948] (-) TimerEvent: {}
+[7.249952] (robot_interfaces) StdoutLine: {'line': b"-- Added test 'lint_cmake' to check CMake code style\n"}
+[7.265120] (-) TimerEvent: {}
+[7.267591] (robot_interfaces) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[7.284426] (robot_interfaces) StdoutLine: {'line': b'-- Configuring done\n'}
+[7.365312] (-) TimerEvent: {}
+[7.467073] (-) TimerEvent: {}
+[7.568055] (-) TimerEvent: {}
+[7.623861] (robot_interfaces) StdoutLine: {'line': b'-- Generating done\n'}
+[7.668246] (-) TimerEvent: {}
+[7.709359] (robot_interfaces) StdoutLine: {'line': b'-- Build files have been written to: /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces\n'}
+[7.769927] (-) TimerEvent: {}
+[7.871110] (-) TimerEvent: {}
+[7.907646] (robot_interfaces) StdoutLine: {'line': b'[  1%] \x1b[34m\x1b[1mGenerating C code for ROS interfaces\x1b[0m\n'}
+[7.980223] (-) TimerEvent: {}
+[8.046459] (robot_interfaces) StdoutLine: {'line': b'[  3%] \x1b[34m\x1b[1mGenerating C++ code for ROS interfaces\x1b[0m\n'}
+[8.081123] (-) TimerEvent: {}
+[8.182904] (-) TimerEvent: {}
+[8.286230] (-) TimerEvent: {}
+[8.385050] (robot_interfaces) StdoutLine: {'line': b'[  3%] Built target ament_cmake_python_copy_robot_interfaces\n'}
+[8.388581] (-) TimerEvent: {}
+[8.502503] (-) TimerEvent: {}
+[8.604054] (-) TimerEvent: {}
+[8.705828] (-) TimerEvent: {}
+[8.807357] (-) TimerEvent: {}
+[8.908694] (-) TimerEvent: {}
+[9.010213] (-) TimerEvent: {}
+[9.111788] (-) TimerEvent: {}
+[9.213430] (-) TimerEvent: {}
+[9.314994] (-) TimerEvent: {}
+[9.417224] (-) TimerEvent: {}
+[9.519240] (-) TimerEvent: {}
+[9.621490] (-) TimerEvent: {}
+[9.725080] (-) TimerEvent: {}
+[9.825883] (-) TimerEvent: {}
+[9.926761] (-) TimerEvent: {}
+[10.028088] (-) TimerEvent: {}
+[10.129459] (-) TimerEvent: {}
+[10.230998] (-) TimerEvent: {}
+[10.332383] (-) TimerEvent: {}
+[10.433766] (-) TimerEvent: {}
+[10.535768] (-) TimerEvent: {}
+[10.637929] (-) TimerEvent: {}
+[10.740044] (-) TimerEvent: {}
+[10.845099] (-) TimerEvent: {}
+[10.893347] (robot_interfaces) StdoutLine: {'line': b'running egg_info\n'}
+[10.898559] (robot_interfaces) StdoutLine: {'line': b'writing robot_interfaces.egg-info/PKG-INFO\n'}
+[10.904063] (robot_interfaces) StdoutLine: {'line': b'writing dependency_links to robot_interfaces.egg-info/dependency_links.txt\n'}
+[10.906722] (robot_interfaces) StdoutLine: {'line': b'writing top-level names to robot_interfaces.egg-info/top_level.txt\n'}
+[10.916921] (robot_interfaces) StdoutLine: {'line': b"reading manifest file 'robot_interfaces.egg-info/SOURCES.txt'\n"}
+[10.920189] (robot_interfaces) StdoutLine: {'line': b"writing manifest file 'robot_interfaces.egg-info/SOURCES.txt'\n"}
+[10.945358] (-) TimerEvent: {}
+[11.048315] (-) TimerEvent: {}
+[11.126450] (robot_interfaces) StdoutLine: {'line': b'[  3%] Built target ament_cmake_python_build_robot_interfaces_egg\n'}
+[11.148687] (-) TimerEvent: {}
+[11.250201] (-) TimerEvent: {}
+[11.380067] (-) TimerEvent: {}
+[11.481274] (-) TimerEvent: {}
+[11.586378] (-) TimerEvent: {}
+[11.687756] (-) TimerEvent: {}
+[11.788548] (-) TimerEvent: {}
+[11.889545] (-) TimerEvent: {}
+[11.990312] (-) TimerEvent: {}
+[12.091190] (-) TimerEvent: {}
+[12.192270] (-) TimerEvent: {}
+[12.295237] (-) TimerEvent: {}
+[12.397007] (-) TimerEvent: {}
+[12.497817] (-) TimerEvent: {}
+[12.599875] (-) TimerEvent: {}
+[12.705085] (-) TimerEvent: {}
+[12.809171] (-) TimerEvent: {}
+[12.915956] (-) TimerEvent: {}
+[13.017407] (-) TimerEvent: {}
+[13.119049] (-) TimerEvent: {}
+[13.221415] (-) TimerEvent: {}
+[13.322324] (-) TimerEvent: {}
+[13.423229] (-) TimerEvent: {}
+[13.524690] (-) TimerEvent: {}
+[13.626874] (-) TimerEvent: {}
+[13.729199] (-) TimerEvent: {}
+[13.831119] (-) TimerEvent: {}
+[13.933227] (-) TimerEvent: {}
+[14.033907] (-) TimerEvent: {}
+[14.134600] (-) TimerEvent: {}
+[14.235334] (-) TimerEvent: {}
+[14.337895] (-) TimerEvent: {}
+[14.445127] (-) TimerEvent: {}
+[14.548130] (-) TimerEvent: {}
+[14.650424] (-) TimerEvent: {}
+[14.753587] (-) TimerEvent: {}
+[14.856537] (-) TimerEvent: {}
+[14.958116] (-) TimerEvent: {}
+[15.065086] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_generator_c\x1b[0m\n'}
+[15.065805] (-) TimerEvent: {}
+[15.148400] (robot_interfaces) StdoutLine: {'line': b'[  4%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/sensor_info__functions.c.o\x1b[0m\n'}
+[15.166091] (-) TimerEvent: {}
+[15.179023] (robot_interfaces) StdoutLine: {'line': b'[  6%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/check_hand__functions.c.o\x1b[0m\n'}
+[15.266333] (-) TimerEvent: {}
+[15.275663] (robot_interfaces) StdoutLine: {'line': b'[  7%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/srv/detail/sensor_setting__functions.c.o\x1b[0m\n'}
+[15.317224] (robot_interfaces) StdoutLine: {'line': b'[  7%] Built target robot_interfaces__cpp\n'}
+[15.366641] (-) TimerEvent: {}
+[15.437625] (robot_interfaces) StdoutLine: {'line': b'[  9%] \x1b[34m\x1b[1mGenerating C++ type support dispatch for ROS interfaces\x1b[0m\n'}
+[15.467012] (-) TimerEvent: {}
+[15.569425] (-) TimerEvent: {}
+[15.586714] (robot_interfaces) StdoutLine: {'line': b'[ 11%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/execute_hand_gesture__functions.c.o\x1b[0m\n'}
+[15.605824] (robot_interfaces) StdoutLine: {'line': b'[ 12%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/grasp_object__functions.c.o\x1b[0m\n'}
+[15.677955] (-) TimerEvent: {}
+[15.778870] (-) TimerEvent: {}
+[15.822741] (robot_interfaces) StdoutLine: {'line': b'[ 14%] \x1b[34m\x1b[1mGenerating C++ type support for eProsima Fast-RTPS\x1b[0m\n'}
+[15.879156] (-) TimerEvent: {}
+[15.981519] (-) TimerEvent: {}
+[16.085780] (-) TimerEvent: {}
+[16.198074] (-) TimerEvent: {}
+[16.300951] (-) TimerEvent: {}
+[16.407362] (-) TimerEvent: {}
+[16.508631] (-) TimerEvent: {}
+[16.610266] (-) TimerEvent: {}
+[16.711872] (-) TimerEvent: {}
+[16.813332] (-) TimerEvent: {}
+[16.914155] (-) TimerEvent: {}
+[16.953383] (robot_interfaces) StdoutLine: {'line': b'[ 15%] \x1b[34m\x1b[1mGenerating C++ introspection for ROS interfaces\x1b[0m\n'}
+[17.002879] (robot_interfaces) StdoutLine: {'line': b'[ 17%] \x1b[32m\x1b[1mLinking C shared library librobot_interfaces__rosidl_generator_c.so\x1b[0m\n'}
+[17.014409] (-) TimerEvent: {}
+[17.115769] (-) TimerEvent: {}
+[17.228501] (-) TimerEvent: {}
+[17.331441] (-) TimerEvent: {}
+[17.432192] (-) TimerEvent: {}
+[17.533040] (-) TimerEvent: {}
+[17.633754] (-) TimerEvent: {}
+[17.737126] (-) TimerEvent: {}
+[17.857081] (-) TimerEvent: {}
+[17.874398] (robot_interfaces) StdoutLine: {'line': b'[ 17%] Built target robot_interfaces__rosidl_generator_c\n'}
+[17.961815] (-) TimerEvent: {}
+[18.062638] (-) TimerEvent: {}
+[18.077544] (robot_interfaces) StdoutLine: {'line': b'[ 19%] \x1b[34m\x1b[1mGenerating C type support for eProsima Fast-RTPS\x1b[0m\n'}
+[18.165069] (-) TimerEvent: {}
+[18.268656] (-) TimerEvent: {}
+[18.378054] (-) TimerEvent: {}
+[18.479585] (-) TimerEvent: {}
+[18.582353] (-) TimerEvent: {}
+[18.685198] (-) TimerEvent: {}
+[18.786089] (-) TimerEvent: {}
+[18.887634] (-) TimerEvent: {}
+[18.988374] (-) TimerEvent: {}
+[19.089750] (-) TimerEvent: {}
+[19.193483] (-) TimerEvent: {}
+[19.297067] (-) TimerEvent: {}
+[19.398389] (-) TimerEvent: {}
+[19.499859] (-) TimerEvent: {}
+[19.601298] (-) TimerEvent: {}
+[19.702168] (-) TimerEvent: {}
+[19.805132] (-) TimerEvent: {}
+[19.906370] (-) TimerEvent: {}
+[20.007306] (-) TimerEvent: {}
+[20.117052] (-) TimerEvent: {}
+[20.221075] (-) TimerEvent: {}
+[20.329071] (-) TimerEvent: {}
+[20.436140] (-) TimerEvent: {}
+[20.537169] (-) TimerEvent: {}
+[20.639480] (-) TimerEvent: {}
+[20.741465] (-) TimerEvent: {}
+[20.842686] (-) TimerEvent: {}
+[20.944075] (-) TimerEvent: {}
+[21.045601] (-) TimerEvent: {}
+[21.147688] (-) TimerEvent: {}
+[21.250139] (-) TimerEvent: {}
+[21.352437] (-) TimerEvent: {}
+[21.455661] (-) TimerEvent: {}
+[21.559991] (-) TimerEvent: {}
+[21.663478] (-) TimerEvent: {}
+[21.766581] (-) TimerEvent: {}
+[21.875437] (-) TimerEvent: {}
+[21.978178] (-) TimerEvent: {}
+[22.084596] (-) TimerEvent: {}
+[22.187291] (-) TimerEvent: {}
+[22.288974] (-) TimerEvent: {}
+[22.295106] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_cpp\x1b[0m\n'}
+[22.389140] (-) TimerEvent: {}
+[22.472577] (robot_interfaces) StdoutLine: {'line': b'[ 20%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/sensor_info__type_support.cpp.o\x1b[0m\n'}
+[22.489306] (-) TimerEvent: {}
+[22.593061] (-) TimerEvent: {}
+[22.696659] (-) TimerEvent: {}
+[22.805025] (-) TimerEvent: {}
+[22.906369] (-) TimerEvent: {}
+[23.007888] (-) TimerEvent: {}
+[23.116692] (-) TimerEvent: {}
+[23.217991] (-) TimerEvent: {}
+[23.321068] (-) TimerEvent: {}
+[23.425050] (-) TimerEvent: {}
+[23.529044] (-) TimerEvent: {}
+[23.630132] (-) TimerEvent: {}
+[23.731831] (-) TimerEvent: {}
+[23.833382] (-) TimerEvent: {}
+[23.936480] (-) TimerEvent: {}
+[24.039904] (-) TimerEvent: {}
+[24.117247] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_introspection_cpp\x1b[0m\n'}
+[24.137238] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_fastrtps_cpp\x1b[0m\n'}
+[24.140300] (-) TimerEvent: {}
+[24.257689] (-) TimerEvent: {}
+[24.280379] (robot_interfaces) StdoutLine: {'line': b'[ 22%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/sensor_info__type_support.cpp.o\x1b[0m\n'}
+[24.357945] (-) TimerEvent: {}
+[24.399266] (robot_interfaces) StdoutLine: {'line': b'[ 23%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/sensor_info__type_support.cpp.o\x1b[0m\n'}
+[24.458205] (-) TimerEvent: {}
+[24.559894] (-) TimerEvent: {}
+[24.660749] (-) TimerEvent: {}
+[24.773613] (-) TimerEvent: {}
+[24.885123] (-) TimerEvent: {}
+[24.986352] (-) TimerEvent: {}
+[25.087814] (-) TimerEvent: {}
+[25.153398] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_fastrtps_c\x1b[0m\n'}
+[25.194707] (-) TimerEvent: {}
+[25.299606] (-) TimerEvent: {}
+[25.332693] (robot_interfaces) StdoutLine: {'line': b'[ 25%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/sensor_info__type_support_c.cpp.o\x1b[0m\n'}
+[25.401310] (-) TimerEvent: {}
+[25.502916] (-) TimerEvent: {}
+[25.603921] (-) TimerEvent: {}
+[25.610188] (robot_interfaces) StdoutLine: {'line': b'[ 26%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/check_hand__type_support.cpp.o\x1b[0m\n'}
+[25.705136] (-) TimerEvent: {}
+[25.807004] (-) TimerEvent: {}
+[25.908591] (-) TimerEvent: {}
+[26.010445] (-) TimerEvent: {}
+[26.112238] (-) TimerEvent: {}
+[26.213732] (-) TimerEvent: {}
+[26.317083] (-) TimerEvent: {}
+[26.419291] (-) TimerEvent: {}
+[26.520363] (-) TimerEvent: {}
+[26.621953] (-) TimerEvent: {}
+[26.729121] (-) TimerEvent: {}
+[26.841150] (-) TimerEvent: {}
+[26.961035] (-) TimerEvent: {}
+[27.063240] (-) TimerEvent: {}
+[27.166073] (-) TimerEvent: {}
+[27.268344] (-) TimerEvent: {}
+[27.380573] (-) TimerEvent: {}
+[27.483042] (-) TimerEvent: {}
+[27.585420] (-) TimerEvent: {}
+[27.687614] (-) TimerEvent: {}
+[27.789953] (-) TimerEvent: {}
+[27.892458] (-) TimerEvent: {}
+[27.995097] (-) TimerEvent: {}
+[28.121044] (-) TimerEvent: {}
+[28.225076] (-) TimerEvent: {}
+[28.258597] (robot_interfaces) StdoutLine: {'line': b'[ 28%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/check_hand__type_support.cpp.o\x1b[0m\n'}
+[28.325340] (-) TimerEvent: {}
+[28.427581] (-) TimerEvent: {}
+[28.529728] (-) TimerEvent: {}
+[28.631722] (-) TimerEvent: {}
+[28.639273] (robot_interfaces) StdoutLine: {'line': b'[ 30%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/check_hand__type_support_c.cpp.o\x1b[0m\n'}
+[28.731918] (-) TimerEvent: {}
+[28.833110] (-) TimerEvent: {}
+[28.934069] (-) TimerEvent: {}
+[28.953715] (robot_interfaces) StdoutLine: {'line': b'[ 31%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/srv/sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[29.034390] (-) TimerEvent: {}
+[29.135992] (-) TimerEvent: {}
+[29.237699] (-) TimerEvent: {}
+[29.344056] (-) TimerEvent: {}
+[29.442679] (robot_interfaces) StdoutLine: {'line': b'[ 33%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/check_hand__type_support.cpp.o\x1b[0m\n'}
+[29.444256] (-) TimerEvent: {}
+[29.546126] (-) TimerEvent: {}
+[29.649716] (-) TimerEvent: {}
+[29.751687] (-) TimerEvent: {}
+[29.853087] (-) TimerEvent: {}
+[29.954169] (-) TimerEvent: {}
+[30.055149] (-) TimerEvent: {}
+[30.156077] (-) TimerEvent: {}
+[30.258454] (-) TimerEvent: {}
+[30.359451] (-) TimerEvent: {}
+[30.460460] (-) TimerEvent: {}
+[30.569053] (-) TimerEvent: {}
+[30.670724] (-) TimerEvent: {}
+[30.776040] (-) TimerEvent: {}
+[30.878835] (-) TimerEvent: {}
+[30.980175] (-) TimerEvent: {}
+[31.086225] (-) TimerEvent: {}
+[31.189034] (-) TimerEvent: {}
+[31.293940] (-) TimerEvent: {}
+[31.397163] (-) TimerEvent: {}
+[31.498034] (-) TimerEvent: {}
+[31.599059] (-) TimerEvent: {}
+[31.700191] (-) TimerEvent: {}
+[31.747527] (robot_interfaces) StdoutLine: {'line': b'[ 34%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[31.807811] (-) TimerEvent: {}
+[31.917113] (-) TimerEvent: {}
+[32.021109] (-) TimerEvent: {}
+[32.122165] (-) TimerEvent: {}
+[32.223980] (-) TimerEvent: {}
+[32.345209] (-) TimerEvent: {}
+[32.353264] (robot_interfaces) StdoutLine: {'line': b'[ 36%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/srv/detail/sensor_setting__type_support_c.cpp.o\x1b[0m\n'}
+[32.445411] (-) TimerEvent: {}
+[32.547085] (-) TimerEvent: {}
+[32.649809] (-) TimerEvent: {}
+[32.752163] (-) TimerEvent: {}
+[32.861281] (-) TimerEvent: {}
+[32.958564] (robot_interfaces) StdoutLine: {'line': b'[ 38%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/srv/detail/sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[32.962082] (-) TimerEvent: {}
+[33.064481] (-) TimerEvent: {}
+[33.166941] (-) TimerEvent: {}
+[33.269470] (-) TimerEvent: {}
+[33.394253] (-) TimerEvent: {}
+[33.510799] (-) TimerEvent: {}
+[33.618593] (-) TimerEvent: {}
+[33.720751] (-) TimerEvent: {}
+[33.822748] (-) TimerEvent: {}
+[33.857372] (robot_interfaces) StdoutLine: {'line': b'[ 39%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/srv/detail/dds_fastrtps/sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[33.922980] (-) TimerEvent: {}
+[34.024406] (-) TimerEvent: {}
+[34.126863] (-) TimerEvent: {}
+[34.231958] (-) TimerEvent: {}
+[34.333810] (-) TimerEvent: {}
+[34.435276] (-) TimerEvent: {}
+[34.536921] (-) TimerEvent: {}
+[34.639677] (-) TimerEvent: {}
+[34.742395] (-) TimerEvent: {}
+[34.843734] (-) TimerEvent: {}
+[34.945067] (-) TimerEvent: {}
+[35.046383] (-) TimerEvent: {}
+[35.148020] (-) TimerEvent: {}
+[35.249517] (-) TimerEvent: {}
+[35.351985] (-) TimerEvent: {}
+[35.453675] (-) TimerEvent: {}
+[35.554966] (-) TimerEvent: {}
+[35.661094] (-) TimerEvent: {}
+[35.762126] (-) TimerEvent: {}
+[35.864531] (-) TimerEvent: {}
+[35.966650] (-) TimerEvent: {}
+[36.034824] (robot_interfaces) StdoutLine: {'line': b'[ 41%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[36.067016] (-) TimerEvent: {}
+[36.184311] (-) TimerEvent: {}
+[36.285440] (-) TimerEvent: {}
+[36.386590] (-) TimerEvent: {}
+[36.395395] (robot_interfaces) StdoutLine: {'line': b'[ 42%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/grasp_object__type_support_c.cpp.o\x1b[0m\n'}
+[36.486788] (-) TimerEvent: {}
+[36.588833] (-) TimerEvent: {}
+[36.690948] (-) TimerEvent: {}
+[36.722587] (robot_interfaces) StdoutLine: {'line': b'[ 44%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[36.791164] (-) TimerEvent: {}
+[36.892993] (-) TimerEvent: {}
+[37.001546] (-) TimerEvent: {}
+[37.109169] (-) TimerEvent: {}
+[37.211523] (-) TimerEvent: {}
+[37.313569] (-) TimerEvent: {}
+[37.415001] (-) TimerEvent: {}
+[37.521210] (-) TimerEvent: {}
+[37.623102] (-) TimerEvent: {}
+[37.725651] (-) TimerEvent: {}
+[37.799017] (robot_interfaces) StdoutLine: {'line': b'[ 46%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[37.825931] (-) TimerEvent: {}
+[37.929368] (-) TimerEvent: {}
+[38.032379] (-) TimerEvent: {}
+[38.146568] (-) TimerEvent: {}
+[38.247962] (-) TimerEvent: {}
+[38.349625] (-) TimerEvent: {}
+[38.451144] (-) TimerEvent: {}
+[38.552696] (-) TimerEvent: {}
+[38.665075] (-) TimerEvent: {}
+[38.767124] (-) TimerEvent: {}
+[38.870669] (-) TimerEvent: {}
+[38.973043] (-) TimerEvent: {}
+[39.075081] (-) TimerEvent: {}
+[39.181624] (-) TimerEvent: {}
+[39.286229] (-) TimerEvent: {}
+[39.391947] (-) TimerEvent: {}
+[39.493581] (-) TimerEvent: {}
+[39.594939] (-) TimerEvent: {}
+[39.696472] (-) TimerEvent: {}
+[39.798913] (-) TimerEvent: {}
+[39.900524] (-) TimerEvent: {}
+[40.002967] (-) TimerEvent: {}
+[40.055096] (robot_interfaces) StdoutLine: {'line': b'[ 47%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/execute_hand_gesture__type_support_c.cpp.o\x1b[0m\n'}
+[40.103221] (-) TimerEvent: {}
+[40.206053] (-) TimerEvent: {}
+[40.308589] (-) TimerEvent: {}
+[40.411232] (-) TimerEvent: {}
+[40.513800] (-) TimerEvent: {}
+[40.546285] (robot_interfaces) StdoutLine: {'line': b'[ 49%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_cpp.so\x1b[0m\n'}
+[40.614063] (-) TimerEvent: {}
+[40.717401] (-) TimerEvent: {}
+[40.819955] (-) TimerEvent: {}
+[40.921780] (-) TimerEvent: {}
+[41.023469] (-) TimerEvent: {}
+[41.036127] (robot_interfaces) StdoutLine: {'line': b'[ 49%] Built target robot_interfaces__rosidl_typesupport_cpp\n'}
+[41.123728] (-) TimerEvent: {}
+[41.225547] (-) TimerEvent: {}
+[41.327018] (-) TimerEvent: {}
+[41.428618] (-) TimerEvent: {}
+[41.530422] (-) TimerEvent: {}
+[41.632329] (-) TimerEvent: {}
+[41.735303] (-) TimerEvent: {}
+[41.841068] (-) TimerEvent: {}
+[41.944667] (-) TimerEvent: {}
+[42.048676] (-) TimerEvent: {}
+[42.152464] (-) TimerEvent: {}
+[42.255654] (-) TimerEvent: {}
+[42.358887] (-) TimerEvent: {}
+[42.461214] (-) TimerEvent: {}
+[42.569097] (-) TimerEvent: {}
+[42.574438] (robot_interfaces) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[42.681084] (-) TimerEvent: {}
+[42.785324] (-) TimerEvent: {}
+[42.887387] (-) TimerEvent: {}
+[42.993107] (-) TimerEvent: {}
+[43.097171] (-) TimerEvent: {}
+[43.199372] (-) TimerEvent: {}
+[43.300687] (-) TimerEvent: {}
+[43.335136] (robot_interfaces) StdoutLine: {'line': b'[ 52%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_fastrtps_c.so\x1b[0m\n'}
+[43.401007] (-) TimerEvent: {}
+[43.488822] (robot_interfaces) StdoutLine: {'line': b'[ 53%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[43.501209] (-) TimerEvent: {}
+[43.602988] (-) TimerEvent: {}
+[43.705088] (-) TimerEvent: {}
+[43.807160] (-) TimerEvent: {}
+[43.830392] (robot_interfaces) StdoutLine: {'line': b'[ 53%] Built target robot_interfaces__rosidl_typesupport_fastrtps_c\n'}
+[43.908112] (-) TimerEvent: {}
+[44.009079] (-) TimerEvent: {}
+[44.113117] (-) TimerEvent: {}
+[44.217118] (-) TimerEvent: {}
+[44.323320] (-) TimerEvent: {}
+[44.424253] (-) TimerEvent: {}
+[44.526344] (-) TimerEvent: {}
+[44.629067] (-) TimerEvent: {}
+[44.730368] (-) TimerEvent: {}
+[44.831257] (-) TimerEvent: {}
+[44.932468] (-) TimerEvent: {}
+[45.035081] (-) TimerEvent: {}
+[45.137540] (-) TimerEvent: {}
+[45.245189] (-) TimerEvent: {}
+[45.346602] (-) TimerEvent: {}
+[45.448409] (-) TimerEvent: {}
+[45.553250] (-) TimerEvent: {}
+[45.654391] (-) TimerEvent: {}
+[45.756649] (-) TimerEvent: {}
+[45.865088] (-) TimerEvent: {}
+[45.966082] (-) TimerEvent: {}
+[46.068067] (-) TimerEvent: {}
+[46.171602] (-) TimerEvent: {}
+[46.272524] (-) TimerEvent: {}
+[46.373536] (-) TimerEvent: {}
+[46.474466] (-) TimerEvent: {}
+[46.576996] (-) TimerEvent: {}
+[46.680253] (-) TimerEvent: {}
+[46.773408] (robot_interfaces) StdoutLine: {'line': b'[ 55%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_introspection_cpp.so\x1b[0m\n'}
+[46.783508] (-) TimerEvent: {}
+[46.893078] (-) TimerEvent: {}
+[47.001098] (-) TimerEvent: {}
+[47.102261] (-) TimerEvent: {}
+[47.206552] (-) TimerEvent: {}
+[47.214926] (robot_interfaces) StdoutLine: {'line': b'[ 57%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so\x1b[0m\n'}
+[47.306781] (-) TimerEvent: {}
+[47.364653] (robot_interfaces) StdoutLine: {'line': b'[ 57%] Built target robot_interfaces__rosidl_typesupport_introspection_cpp\n'}
+[47.406979] (-) TimerEvent: {}
+[47.508060] (-) TimerEvent: {}
+[47.577614] (robot_interfaces) StdoutLine: {'line': b'[ 57%] Built target robot_interfaces__rosidl_typesupport_fastrtps_cpp\n'}
+[47.608258] (-) TimerEvent: {}
+[47.633859] (robot_interfaces) StdoutLine: {'line': b'[ 58%] \x1b[34m\x1b[1mGenerating C type support dispatch for ROS interfaces\x1b[0m\n'}
+[47.708524] (-) TimerEvent: {}
+[47.809533] (-) TimerEvent: {}
+[47.910428] (-) TimerEvent: {}
+[48.011358] (-) TimerEvent: {}
+[48.112141] (-) TimerEvent: {}
+[48.213527] (-) TimerEvent: {}
+[48.314390] (-) TimerEvent: {}
+[48.415172] (-) TimerEvent: {}
+[48.516038] (-) TimerEvent: {}
+[48.617127] (-) TimerEvent: {}
+[48.717881] (-) TimerEvent: {}
+[48.818552] (-) TimerEvent: {}
+[48.919255] (-) TimerEvent: {}
+[49.020062] (-) TimerEvent: {}
+[49.120798] (-) TimerEvent: {}
+[49.221563] (-) TimerEvent: {}
+[49.322236] (-) TimerEvent: {}
+[49.422945] (-) TimerEvent: {}
+[49.540272] (-) TimerEvent: {}
+[49.661564] (-) TimerEvent: {}
+[49.762773] (-) TimerEvent: {}
+[49.865106] (-) TimerEvent: {}
+[49.967580] (-) TimerEvent: {}
+[50.068406] (-) TimerEvent: {}
+[50.169432] (-) TimerEvent: {}
+[50.270318] (-) TimerEvent: {}
+[50.371762] (-) TimerEvent: {}
+[50.473131] (-) TimerEvent: {}
+[50.574558] (-) TimerEvent: {}
+[50.675362] (-) TimerEvent: {}
+[50.776155] (-) TimerEvent: {}
+[50.878187] (-) TimerEvent: {}
+[50.983661] (-) TimerEvent: {}
+[51.085124] (-) TimerEvent: {}
+[51.159527] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_c\x1b[0m\n'}
+[51.185381] (-) TimerEvent: {}
+[51.216185] (robot_interfaces) StdoutLine: {'line': b'[ 60%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/sensor_info__type_support.cpp.o\x1b[0m\n'}
+[51.285561] (-) TimerEvent: {}
+[51.386531] (-) TimerEvent: {}
+[51.391963] (robot_interfaces) StdoutLine: {'line': b'[ 61%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/srv/sensor_setting__type_support.cpp.o\x1b[0m\n'}
+[51.486757] (-) TimerEvent: {}
+[51.569894] (robot_interfaces) StdoutLine: {'line': b'[ 63%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/grasp_object__type_support.cpp.o\x1b[0m\n'}
+[51.586986] (-) TimerEvent: {}
+[51.689533] (-) TimerEvent: {}
+[51.790862] (-) TimerEvent: {}
+[51.857340] (robot_interfaces) StdoutLine: {'line': b'[ 65%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/execute_hand_gesture__type_support.cpp.o\x1b[0m\n'}
+[51.891186] (-) TimerEvent: {}
+[51.992952] (-) TimerEvent: {}
+[52.093827] (-) TimerEvent: {}
+[52.181130] (robot_interfaces) StdoutLine: {'line': b'[ 66%] \x1b[32mBuilding CXX object CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/check_hand__type_support.cpp.o\x1b[0m\n'}
+[52.194014] (-) TimerEvent: {}
+[52.294836] (-) TimerEvent: {}
+[52.385929] (robot_interfaces) StdoutLine: {'line': b'[ 68%] \x1b[32m\x1b[1mLinking CXX shared library librobot_interfaces__rosidl_typesupport_c.so\x1b[0m\n'}
+[52.395038] (-) TimerEvent: {}
+[52.498259] (-) TimerEvent: {}
+[52.592332] (robot_interfaces) StdoutLine: {'line': b'[ 68%] Built target robot_interfaces__rosidl_typesupport_c\n'}
+[52.598491] (-) TimerEvent: {}
+[52.639806] (robot_interfaces) StdoutLine: {'line': b'[ 69%] \x1b[34m\x1b[1mGenerating C introspection for ROS interfaces\x1b[0m\n'}
+[52.698663] (-) TimerEvent: {}
+[52.799399] (-) TimerEvent: {}
+[52.900237] (-) TimerEvent: {}
+[53.001088] (-) TimerEvent: {}
+[53.102000] (-) TimerEvent: {}
+[53.202913] (-) TimerEvent: {}
+[53.303677] (-) TimerEvent: {}
+[53.404594] (-) TimerEvent: {}
+[53.505606] (-) TimerEvent: {}
+[53.606863] (-) TimerEvent: {}
+[53.707828] (-) TimerEvent: {}
+[53.808795] (-) TimerEvent: {}
+[53.910057] (-) TimerEvent: {}
+[54.010858] (-) TimerEvent: {}
+[54.111669] (-) TimerEvent: {}
+[54.212522] (-) TimerEvent: {}
+[54.313400] (-) TimerEvent: {}
+[54.414304] (-) TimerEvent: {}
+[54.515295] (-) TimerEvent: {}
+[54.616278] (-) TimerEvent: {}
+[54.717116] (-) TimerEvent: {}
+[54.817871] (-) TimerEvent: {}
+[54.918554] (-) TimerEvent: {}
+[55.019265] (-) TimerEvent: {}
+[55.120642] (-) TimerEvent: {}
+[55.221540] (-) TimerEvent: {}
+[55.322818] (-) TimerEvent: {}
+[55.423811] (-) TimerEvent: {}
+[55.524964] (-) TimerEvent: {}
+[55.625901] (-) TimerEvent: {}
+[55.726771] (-) TimerEvent: {}
+[55.827652] (-) TimerEvent: {}
+[55.928520] (-) TimerEvent: {}
+[56.029405] (-) TimerEvent: {}
+[56.130369] (-) TimerEvent: {}
+[56.231380] (-) TimerEvent: {}
+[56.332321] (-) TimerEvent: {}
+[56.433480] (-) TimerEvent: {}
+[56.535453] (-) TimerEvent: {}
+[56.636386] (-) TimerEvent: {}
+[56.737274] (-) TimerEvent: {}
+[56.835790] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_introspection_c\x1b[0m\n'}
+[56.837927] (-) TimerEvent: {}
+[56.897410] (robot_interfaces) StdoutLine: {'line': b'[ 71%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/sensor_info__type_support.c.o\x1b[0m\n'}
+[56.938159] (-) TimerEvent: {}
+[57.038975] (-) TimerEvent: {}
+[57.128294] (robot_interfaces) StdoutLine: {'line': b'[ 73%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/grasp_object__type_support.c.o\x1b[0m\n'}
+[57.139196] (-) TimerEvent: {}
+[57.240049] (-) TimerEvent: {}
+[57.340995] (-) TimerEvent: {}
+[57.441910] (-) TimerEvent: {}
+[57.443202] (robot_interfaces) StdoutLine: {'line': b'[ 74%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/execute_hand_gesture__type_support.c.o\x1b[0m\n'}
+[57.542111] (-) TimerEvent: {}
+[57.642952] (-) TimerEvent: {}
+[57.743818] (-) TimerEvent: {}
+[57.778403] (robot_interfaces) StdoutLine: {'line': b'[ 76%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/srv/detail/sensor_setting__type_support.c.o\x1b[0m\n'}
+[57.844053] (-) TimerEvent: {}
+[57.945739] (-) TimerEvent: {}
+[58.041638] (robot_interfaces) StdoutLine: {'line': b'[ 77%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/check_hand__type_support.c.o\x1b[0m\n'}
+[58.045910] (-) TimerEvent: {}
+[58.146771] (-) TimerEvent: {}
+[58.247363] (robot_interfaces) StdoutLine: {'line': b'[ 79%] \x1b[32m\x1b[1mLinking C shared library librobot_interfaces__rosidl_typesupport_introspection_c.so\x1b[0m\n'}
+[58.248160] (-) TimerEvent: {}
+[58.349179] (-) TimerEvent: {}
+[58.434407] (robot_interfaces) StdoutLine: {'line': b'[ 79%] Built target robot_interfaces__rosidl_typesupport_introspection_c\n'}
+[58.451236] (-) TimerEvent: {}
+[58.524459] (robot_interfaces) StdoutLine: {'line': b'[ 79%] Built target robot_interfaces\n'}
+[58.551427] (-) TimerEvent: {}
+[58.619873] (robot_interfaces) StdoutLine: {'line': b'[ 80%] \x1b[34m\x1b[1mGenerating Python code for ROS interfaces\x1b[0m\n'}
+[58.651614] (-) TimerEvent: {}
+[58.754002] (-) TimerEvent: {}
+[58.857100] (-) TimerEvent: {}
+[58.957943] (-) TimerEvent: {}
+[59.058804] (-) TimerEvent: {}
+[59.159714] (-) TimerEvent: {}
+[59.260682] (-) TimerEvent: {}
+[59.361581] (-) TimerEvent: {}
+[59.462543] (-) TimerEvent: {}
+[59.563441] (-) TimerEvent: {}
+[59.664438] (-) TimerEvent: {}
+[59.765471] (-) TimerEvent: {}
+[59.866459] (-) TimerEvent: {}
+[59.967453] (-) TimerEvent: {}
+[60.070638] (-) TimerEvent: {}
+[60.171433] (-) TimerEvent: {}
+[60.272344] (-) TimerEvent: {}
+[60.373250] (-) TimerEvent: {}
+[60.474148] (-) TimerEvent: {}
+[60.576387] (-) TimerEvent: {}
+[60.677254] (-) TimerEvent: {}
+[60.778289] (-) TimerEvent: {}
+[60.879014] (-) TimerEvent: {}
+[60.979702] (-) TimerEvent: {}
+[61.080445] (-) TimerEvent: {}
+[61.181438] (-) TimerEvent: {}
+[61.282287] (-) TimerEvent: {}
+[61.383292] (-) TimerEvent: {}
+[61.484239] (-) TimerEvent: {}
+[61.585080] (-) TimerEvent: {}
+[61.686166] (-) TimerEvent: {}
+[61.787285] (-) TimerEvent: {}
+[61.888517] (-) TimerEvent: {}
+[61.990013] (-) TimerEvent: {}
+[62.091106] (-) TimerEvent: {}
+[62.191897] (-) TimerEvent: {}
+[62.292656] (-) TimerEvent: {}
+[62.393574] (-) TimerEvent: {}
+[62.494374] (-) TimerEvent: {}
+[62.595228] (-) TimerEvent: {}
+[62.696205] (-) TimerEvent: {}
+[62.797493] (-) TimerEvent: {}
+[62.898286] (-) TimerEvent: {}
+[62.998951] (-) TimerEvent: {}
+[63.099700] (-) TimerEvent: {}
+[63.201983] (-) TimerEvent: {}
+[63.303188] (-) TimerEvent: {}
+[63.404047] (-) TimerEvent: {}
+[63.504984] (-) TimerEvent: {}
+[63.605751] (-) TimerEvent: {}
+[63.706565] (-) TimerEvent: {}
+[63.807422] (-) TimerEvent: {}
+[63.908335] (-) TimerEvent: {}
+[64.009691] (-) TimerEvent: {}
+[64.110624] (-) TimerEvent: {}
+[64.211532] (-) TimerEvent: {}
+[64.312411] (-) TimerEvent: {}
+[64.413670] (-) TimerEvent: {}
+[64.514604] (-) TimerEvent: {}
+[64.615618] (-) TimerEvent: {}
+[64.717104] (-) TimerEvent: {}
+[64.817881] (-) TimerEvent: {}
+[64.918639] (-) TimerEvent: {}
+[65.019353] (-) TimerEvent: {}
+[65.120092] (-) TimerEvent: {}
+[65.220996] (-) TimerEvent: {}
+[65.321823] (-) TimerEvent: {}
+[65.422824] (-) TimerEvent: {}
+[65.523843] (-) TimerEvent: {}
+[65.624697] (-) TimerEvent: {}
+[65.725486] (-) TimerEvent: {}
+[65.826395] (-) TimerEvent: {}
+[65.927914] (-) TimerEvent: {}
+[66.029598] (-) TimerEvent: {}
+[66.130551] (-) TimerEvent: {}
+[66.231425] (-) TimerEvent: {}
+[66.332214] (-) TimerEvent: {}
+[66.433217] (-) TimerEvent: {}
+[66.536954] (-) TimerEvent: {}
+[66.637780] (-) TimerEvent: {}
+[66.738492] (-) TimerEvent: {}
+[66.839210] (-) TimerEvent: {}
+[66.939967] (-) TimerEvent: {}
+[67.040633] (-) TimerEvent: {}
+[67.141679] (-) TimerEvent: {}
+[67.242457] (-) TimerEvent: {}
+[67.343336] (-) TimerEvent: {}
+[67.444143] (-) TimerEvent: {}
+[67.545064] (-) TimerEvent: {}
+[67.646493] (-) TimerEvent: {}
+[67.747669] (-) TimerEvent: {}
+[67.848617] (-) TimerEvent: {}
+[67.949950] (-) TimerEvent: {}
+[68.051783] (-) TimerEvent: {}
+[68.154108] (-) TimerEvent: {}
+[68.258586] (-) TimerEvent: {}
+[68.261889] (robot_interfaces) StdoutLine: {'line': b'[ 80%] Built target robot_interfaces__py\n'}
+[68.314455] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_generator_py\x1b[0m\n'}
+[68.364050] (-) TimerEvent: {}
+[68.406295] (robot_interfaces) StdoutLine: {'line': b'[ 82%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_check_hand_s.c.o\x1b[0m\n'}
+[68.427219] (robot_interfaces) StdoutLine: {'line': b'[ 84%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_sensor_info_s.c.o\x1b[0m\n'}
+[68.464388] (-) TimerEvent: {}
+[68.565292] (-) TimerEvent: {}
+[68.669166] (-) TimerEvent: {}
+[68.777124] (-) TimerEvent: {}
+[68.881098] (-) TimerEvent: {}
+[68.985038] (-) TimerEvent: {}
+[69.086361] (-) TimerEvent: {}
+[69.184329] (robot_interfaces) StdoutLine: {'line': b'[ 85%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_grasp_object_s.c.o\x1b[0m\n'}
+[69.188790] (-) TimerEvent: {}
+[69.289269] (robot_interfaces) StdoutLine: {'line': b'[ 87%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_execute_hand_gesture_s.c.o\x1b[0m\n'}
+[69.291977] (-) TimerEvent: {}
+[69.393405] (-) TimerEvent: {}
+[69.494555] (-) TimerEvent: {}
+[69.595825] (-) TimerEvent: {}
+[69.697563] (-) TimerEvent: {}
+[69.799246] (-) TimerEvent: {}
+[69.901643] (-) TimerEvent: {}
+[70.004246] (-) TimerEvent: {}
+[70.105373] (-) TimerEvent: {}
+[70.184733] (robot_interfaces) StdoutLine: {'line': b'[ 88%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/srv/_sensor_setting_s.c.o\x1b[0m\n'}
+[70.207428] (-) TimerEvent: {}
+[70.309198] (-) TimerEvent: {}
+[70.410135] (-) TimerEvent: {}
+[70.511084] (-) TimerEvent: {}
+[70.612039] (-) TimerEvent: {}
+[70.713109] (-) TimerEvent: {}
+[70.814002] (-) TimerEvent: {}
+[70.914987] (-) TimerEvent: {}
+[70.924738] (robot_interfaces) StdoutLine: {'line': b'[ 90%] \x1b[32m\x1b[1mLinking C shared library rosidl_generator_py/robot_interfaces/librobot_interfaces__rosidl_generator_py.so\x1b[0m\n'}
+[71.016907] (-) TimerEvent: {}
+[71.117834] (-) TimerEvent: {}
+[71.218914] (-) TimerEvent: {}
+[71.291618] (robot_interfaces) StdoutLine: {'line': b'[ 90%] Built target robot_interfaces__rosidl_generator_py\n'}
+[71.319154] (-) TimerEvent: {}
+[71.349681] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_introspection_c__pyext\x1b[0m\n'}
+[71.377006] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_fastrtps_c__pyext\x1b[0m\n'}
+[71.419873] (-) TimerEvent: {}
+[71.515063] (robot_interfaces) StdoutLine: {'line': b'[ 92%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o\x1b[0m\n'}
+[71.520765] (-) TimerEvent: {}
+[71.531335] (robot_interfaces) StdoutLine: {'line': b'[ 93%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o\x1b[0m\n'}
+[71.621051] (-) TimerEvent: {}
+[71.722228] (-) TimerEvent: {}
+[71.825055] (-) TimerEvent: {}
+[71.929445] (-) TimerEvent: {}
+[72.045114] (-) TimerEvent: {}
+[72.146493] (-) TimerEvent: {}
+[72.249038] (-) TimerEvent: {}
+[72.353183] (-) TimerEvent: {}
+[72.454098] (-) TimerEvent: {}
+[72.558407] (-) TimerEvent: {}
+[72.660041] (-) TimerEvent: {}
+[72.762909] (-) TimerEvent: {}
+[72.789866] (robot_interfaces) StdoutLine: {'line': b'[ 95%] \x1b[32m\x1b[1mLinking C shared library rosidl_generator_py/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so\x1b[0m\n'}
+[72.863203] (-) TimerEvent: {}
+[72.938472] (robot_interfaces) StdoutLine: {'line': b'[ 96%] \x1b[32m\x1b[1mLinking C shared library rosidl_generator_py/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so\x1b[0m\n'}
+[72.963556] (-) TimerEvent: {}
+[73.068302] (-) TimerEvent: {}
+[73.171606] (-) TimerEvent: {}
+[73.274000] (-) TimerEvent: {}
+[73.276487] (robot_interfaces) StdoutLine: {'line': b'[ 96%] Built target robot_interfaces__rosidl_typesupport_fastrtps_c__pyext\n'}
+[73.374279] (-) TimerEvent: {}
+[73.393913] (robot_interfaces) StdoutLine: {'line': b'[ 96%] Built target robot_interfaces__rosidl_typesupport_introspection_c__pyext\n'}
+[73.454863] (robot_interfaces) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target robot_interfaces__rosidl_typesupport_c__pyext\x1b[0m\n'}
+[73.474565] (-) TimerEvent: {}
+[73.555689] (robot_interfaces) StdoutLine: {'line': b'[ 98%] \x1b[32mBuilding C object CMakeFiles/robot_interfaces__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.c.o\x1b[0m\n'}
+[73.574879] (-) TimerEvent: {}
+[73.676599] (-) TimerEvent: {}
+[73.778018] (-) TimerEvent: {}
+[73.885145] (-) TimerEvent: {}
+[73.986522] (-) TimerEvent: {}
+[74.087859] (-) TimerEvent: {}
+[74.188796] (-) TimerEvent: {}
+[74.289718] (-) TimerEvent: {}
+[74.390694] (-) TimerEvent: {}
+[74.491973] (-) TimerEvent: {}
+[74.593324] (-) TimerEvent: {}
+[74.694444] (-) TimerEvent: {}
+[74.737255] (robot_interfaces) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking C shared library rosidl_generator_py/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so\x1b[0m\n'}
+[74.794629] (-) TimerEvent: {}
+[74.898114] (-) TimerEvent: {}
+[74.999258] (-) TimerEvent: {}
+[75.099728] (robot_interfaces) StdoutLine: {'line': b'[100%] Built target robot_interfaces__rosidl_typesupport_c__pyext\n'}
+[75.100349] (-) TimerEvent: {}
+[75.169502] (robot_interfaces) CommandEnded: {'returncode': 0}
+[75.173139] (robot_interfaces) JobProgress: {'identifier': 'robot_interfaces', 'progress': 'install'}
+[75.200615] (-) TimerEvent: {}
+[75.215358] (robot_interfaces) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces'], 'cwd': '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('LANGUAGE', 'zh_TW:en'), ('USER', 'n96134653'), ('SSH_CLIENT', '192.168.137.1 59032 22'), ('LC_TIME', 'zh_TW.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/n96134653'), ('OLDPWD', '/home/n96134653'), ('SSH_TTY', '/dev/pts/9'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'zh_TW.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLCON_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'n96134653'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm'), ('XDG_SESSION_ID', '60135'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/n96134653/.local/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('PAPERSIZE', 'a4'), ('LC_ADDRESS', 'zh_TW.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:12.0'), ('LANG', 'zh_TW.UTF-8'), ('LC_TELEPHONE', 'zh_TW.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_TW.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'zh_TW.UTF-8'), ('LC_IDENTIFICATION', 'zh_TW.UTF-8'), ('PWD', '/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.137.1 59032 192.168.137.12 22'), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client/lib/python3.10/site-packages:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'zh_TW.UTF-8'), ('LC_PAPER', 'zh_TW.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces:/home/n96134653/9dof_handsystem/ros2_ws/install/robot_hand:/home/n96134653/9dof_handsystem/ros2_ws/install/arm_client:/opt/ros/humble')]), 'shell': False}
+[75.260166] (robot_interfaces) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[75.261302] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/rosidl_interfaces/robot_interfaces\n'}
+[75.262983] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces\n'}
+[75.263871] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv\n'}
+[75.266071] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/thumb_sensor_setting.h\n'}
+[75.267956] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/sensor_setting.h\n'}
+[75.270455] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail\n'}
+[75.272501] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__struct.h\n'}
+[75.274514] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__type_support.h\n'}
+[75.276470] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__functions.c\n'}
+[75.278361] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__functions.h\n'}
+[75.279840] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__functions.h\n'}
+[75.282984] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__type_support.h\n'}
+[75.285584] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__functions.c\n'}
+[75.287665] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__struct.h\n'}
+[75.290492] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg\n'}
+[75.293700] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/check_hand.h\n'}
+[75.296015] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/thumb_sensor_info.h\n'}
+[75.298036] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_c__visibility_control.h\n'}
+[75.299672] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/gravity.h\n'}
+[75.301698] (-) TimerEvent: {}
+[75.302971] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/sensor_info.h\n'}
+[75.304987] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail\n'}
+[75.307416] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__struct.h\n'}
+[75.309965] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__functions.h\n'}
+[75.312073] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__functions.h\n'}
+[75.315117] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__functions.h\n'}
+[75.333353] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__functions.c\n'}
+[75.334101] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__struct.h\n'}
+[75.334704] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__functions.c\n'}
+[75.335466] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__functions.c\n'}
+[75.347586] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__functions.h\n'}
+[75.348533] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__type_support.h\n'}
+[75.349329] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__type_support.h\n'}
+[75.361515] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__functions.c\n'}
+[75.362175] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__type_support.h\n'}
+[75.362752] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__type_support.h\n'}
+[75.363290] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__struct.h\n'}
+[75.363871] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__struct.h\n'}
+[75.364532] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action\n'}
+[75.365205] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/execute_hand_gesture.h\n'}
+[75.365968] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/grasp_object.h\n'}
+[75.366731] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail\n'}
+[75.367485] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__functions.c\n'}
+[75.368186] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__functions.h\n'}
+[75.370622] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__type_support.h\n'}
+[75.372065] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__struct.h\n'}
+[75.372571] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__functions.c\n'}
+[75.373197] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__struct.h\n'}
+[75.373762] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__type_support.h\n'}
+[75.374306] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__functions.h\n'}
+[75.374812] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/library_path.sh\n'}
+[75.375356] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/library_path.dsv\n'}
+[75.375858] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_c.so\n'}
+[75.376296] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_c.so" to ""\n'}
+[75.376811] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces\n'}
+[75.382095] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv\n'}
+[75.382821] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail\n'}
+[75.383527] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__rosidl_typesupport_fastrtps_c.h\n'}
+[75.387935] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__rosidl_typesupport_fastrtps_c.h\n'}
+[75.388743] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg\n'}
+[75.389697] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail\n'}
+[75.390572] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__rosidl_typesupport_fastrtps_c.h\n'}
+[75.391284] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__rosidl_typesupport_fastrtps_c.h\n'}
+[75.392187] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__rosidl_typesupport_fastrtps_c.h\n'}
+[75.393131] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__rosidl_typesupport_fastrtps_c.h\n'}
+[75.393804] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[75.394520] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action\n'}
+[75.395294] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail\n'}
+[75.396003] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__rosidl_typesupport_fastrtps_c.h\n'}
+[75.396616] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__rosidl_typesupport_fastrtps_c.h\n'}
+[75.397362] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_c.so\n'}
+[75.398897] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[75.399677] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces\n'}
+[75.408368] (-) TimerEvent: {}
+[75.413368] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv\n'}
+[75.414170] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail\n'}
+[75.421805] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__rosidl_typesupport_introspection_c.h\n'}
+[75.422644] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__type_support.c\n'}
+[75.423360] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__type_support.c\n'}
+[75.427373] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__rosidl_typesupport_introspection_c.h\n'}
+[75.467471] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg\n'}
+[75.468114] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail\n'}
+[75.468671] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__type_support.c\n'}
+[75.469289] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__rosidl_typesupport_introspection_c.h\n'}
+[75.469836] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__rosidl_typesupport_introspection_c.h\n'}
+[75.493114] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__type_support.c\n'}
+[75.493916] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__rosidl_typesupport_introspection_c.h\n'}
+[75.494521] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__type_support.c\n'}
+[75.495091] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__rosidl_typesupport_introspection_c.h\n'}
+[75.495688] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__type_support.c\n'}
+[75.496469] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[75.497736] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action\n'}
+[75.499081] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail\n'}
+[75.500769] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__rosidl_typesupport_introspection_c.h\n'}
+[75.503825] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__rosidl_typesupport_introspection_c.h\n'}
+[75.506757] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__type_support.c\n'}
+[75.508627] (-) TimerEvent: {}
+[75.511042] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__type_support.c\n'}
+[75.515534] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_c.so\n'}
+[75.525279] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_c.so" to ""\n'}
+[75.527738] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_c.so\n'}
+[75.532764] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_c.so" to ""\n'}
+[75.534216] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces\n'}
+[75.535789] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv\n'}
+[75.537314] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/sensor_setting.hpp\n'}
+[75.539873] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/thumb_sensor_setting.hpp\n'}
+[75.541042] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail\n'}
+[75.542549] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__type_support.hpp\n'}
+[75.543886] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__type_support.hpp\n'}
+[75.546601] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__traits.hpp\n'}
+[75.553074] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__traits.hpp\n'}
+[75.557369] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__struct.hpp\n'}
+[75.561239] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__builder.hpp\n'}
+[75.561910] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__struct.hpp\n'}
+[75.562390] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__builder.hpp\n'}
+[75.562944] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg\n'}
+[75.564564] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[75.566379] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/thumb_sensor_info.hpp\n'}
+[75.567826] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/gravity.hpp\n'}
+[75.569215] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/check_hand.hpp\n'}
+[75.577099] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail\n'}
+[75.579102] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__type_support.hpp\n'}
+[75.582055] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__struct.hpp\n'}
+[75.583599] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__type_support.hpp\n'}
+[75.585016] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__traits.hpp\n'}
+[75.586405] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__type_support.hpp\n'}
+[75.588118] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__builder.hpp\n'}
+[75.589504] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__builder.hpp\n'}
+[75.590935] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__traits.hpp\n'}
+[75.592438] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__struct.hpp\n'}
+[75.595270] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__type_support.hpp\n'}
+[75.597917] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__builder.hpp\n'}
+[75.600483] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__traits.hpp\n'}
+[75.603555] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__struct.hpp\n'}
+[75.605185] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__struct.hpp\n'}
+[75.608326] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__traits.hpp\n'}
+[75.609333] (-) TimerEvent: {}
+[75.611850] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__builder.hpp\n'}
+[75.614829] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/sensor_info.hpp\n'}
+[75.618717] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action\n'}
+[75.620325] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/execute_hand_gesture.hpp\n'}
+[75.624041] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/grasp_object.hpp\n'}
+[75.627832] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail\n'}
+[75.630414] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__type_support.hpp\n'}
+[75.634404] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__builder.hpp\n'}
+[75.638523] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__struct.hpp\n'}
+[75.642432] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__traits.hpp\n'}
+[75.646031] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__struct.hpp\n'}
+[75.650497] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__builder.hpp\n'}
+[75.653695] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__type_support.hpp\n'}
+[75.656923] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__traits.hpp\n'}
+[75.665289] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces\n'}
+[75.666135] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv\n'}
+[75.666932] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail\n'}
+[75.667457] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.668025] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/dds_fastrtps\n'}
+[75.668521] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.669686] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg\n'}
+[75.671632] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[75.673150] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail\n'}
+[75.675140] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.677036] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.678632] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/dds_fastrtps\n'}
+[75.680658] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.683690] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.686604] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action\n'}
+[75.688445] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail\n'}
+[75.690416] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.694128] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[75.697464] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/dds_fastrtps\n'}
+[75.700657] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so\n'}
+[75.707168] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""\n'}
+[75.709111] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces\n'}
+[75.709731] (-) TimerEvent: {}
+[75.711126] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv\n'}
+[75.713003] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail\n'}
+[75.714976] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__type_support.cpp\n'}
+[75.718295] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.720226] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/sensor_setting__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.723544] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/srv/detail/thumb_sensor_setting__type_support.cpp\n'}
+[75.725340] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg\n'}
+[75.727074] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail\n'}
+[75.728776] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__type_support.cpp\n'}
+[75.730467] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__type_support.cpp\n'}
+[75.733265] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.734921] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.737873] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/check_hand__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.740817] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/sensor_info__type_support.cpp\n'}
+[75.744895] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/gravity__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.746797] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/thumb_sensor_info__type_support.cpp\n'}
+[75.748343] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action\n'}
+[75.750290] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail\n'}
+[75.752361] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__type_support.cpp\n'}
+[75.755912] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.758949] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/execute_hand_gesture__type_support.cpp\n'}
+[75.762756] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/grasp_object__rosidl_typesupport_introspection_cpp.hpp\n'}
+[75.767187] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_cpp.so\n'}
+[75.773062] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[75.775624] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_cpp.so\n'}
+[75.780623] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_typesupport_cpp.so" to ""\n'}
+[75.782719] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/pythonpath.sh\n'}
+[75.784450] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/pythonpath.dsv\n'}
+[75.787396] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.0.0-py3.10.egg-info\n'}
+[75.789085] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.0.0-py3.10.egg-info/PKG-INFO\n'}
+[75.791804] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.0.0-py3.10.egg-info/top_level.txt\n'}
+[75.794745] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.0.0-py3.10.egg-info/dependency_links.txt\n'}
+[75.797967] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces-0.0.0-py3.10.egg-info/SOURCES.txt\n'}
+[75.801146] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces\n'}
+[75.803156] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv\n'}
+[75.804223] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_thumb_sensor_setting_s.c\n'}
+[75.805758] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_thumb_sensor_setting.py\n'}
+[75.807216] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/__init__.py\n'}
+[75.809956] (-) TimerEvent: {}
+[75.810880] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_sensor_setting.py\n'}
+[75.813664] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_sensor_setting_s.c\n'}
+[75.816229] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so\n'}
+[75.820145] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[75.824419] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg\n'}
+[75.826485] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_check_hand.py\n'}
+[75.829227] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_gravity_s.c\n'}
+[75.830492] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/__init__.py\n'}
+[75.833282] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_thumb_sensor_info_s.c\n'}
+[75.834474] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_check_hand_s.c\n'}
+[75.836931] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_sensor_info.py\n'}
+[75.839448] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_thumb_sensor_info.py\n'}
+[75.840704] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_sensor_info_s.c\n'}
+[75.843575] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_gravity.py\n'}
+[75.845028] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/librobot_interfaces__rosidl_generator_py.so\n'}
+[75.849042] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action\n'}
+[75.850816] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_grasp_object.py\n'}
+[75.854550] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/__init__.py\n'}
+[75.857720] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_hand_gesture.py\n'}
+[75.861182] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_grasp_object_s.c\n'}
+[75.864693] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_hand_gesture_s.c\n'}
+[75.867778] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so\n'}
+[75.872046] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so\n'}
+[75.876089] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/__init__.py\n'}
+[75.878995] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.c\n'}
+[75.883429] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[75.910202] (-) TimerEvent: {}
+[76.011363] (-) TimerEvent: {}
+[76.112928] (-) TimerEvent: {}
+[76.213886] (-) TimerEvent: {}
+[76.254304] (robot_interfaces) StdoutLine: {'line': b"Listing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces'...\n"}
+[76.256120] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/__init__.py'...\n"}
+[76.257908] (robot_interfaces) StdoutLine: {'line': b"Listing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action'...\n"}
+[76.259459] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/__init__.py'...\n"}
+[76.260790] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_execute_hand_gesture.py'...\n"}
+[76.262624] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/action/_grasp_object.py'...\n"}
+[76.264340] (robot_interfaces) StdoutLine: {'line': b"Listing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg'...\n"}
+[76.270955] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/__init__.py'...\n"}
+[76.272067] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_check_hand.py'...\n"}
+[76.275600] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/msg/_sensor_info.py'...\n"}
+[76.277439] (robot_interfaces) StdoutLine: {'line': b"Listing '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv'...\n"}
+[76.279125] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/__init__.py'...\n"}
+[76.280115] (robot_interfaces) StdoutLine: {'line': b"Compiling '/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/srv/_sensor_setting.py'...\n"}
+[76.291431] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so\n'}
+[76.296526] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so" to ""\n'}
+[76.300141] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so\n'}
+[76.305975] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so" to ""\n'}
+[76.309383] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so\n'}
+[76.314131] (-) TimerEvent: {}
+[76.315959] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/local/lib/python3.10/dist-packages/robot_interfaces/robot_interfaces_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so" to ""\n'}
+[76.318833] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_py.so\n'}
+[76.324418] (robot_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/lib/librobot_interfaces__rosidl_generator_py.so" to ""\n'}
+[76.326460] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/SensorInfo.idl\n'}
+[76.329595] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/CheckHand.idl\n'}
+[76.333100] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SensorSetting.idl\n'}
+[76.335930] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/GraspObject.idl\n'}
+[76.337798] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/ExecuteHandGesture.idl\n'}
+[76.339526] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/SensorInfo.msg\n'}
+[76.342728] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/msg/CheckHand.msg\n'}
+[76.345581] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SensorSetting.srv\n'}
+[76.348285] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SensorSetting_Request.msg\n'}
+[76.351558] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/srv/SensorSetting_Response.msg\n'}
+[76.354842] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/GraspObject.action\n'}
+[76.357150] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/action/ExecuteHandGesture.action\n'}
+[76.359226] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/package_run_dependencies/robot_interfaces\n'}
+[76.361533] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/parent_prefix_path/robot_interfaces\n'}
+[76.363650] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/ament_prefix_path.sh\n'}
+[76.365648] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/ament_prefix_path.dsv\n'}
+[76.369199] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/path.sh\n'}
+[76.371422] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/environment/path.dsv\n'}
+[76.374877] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.bash\n'}
+[76.376817] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.sh\n'}
+[76.379081] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.zsh\n'}
+[76.380925] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/local_setup.dsv\n'}
+[76.384085] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/package.dsv\n'}
+[76.387416] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/ament_index/resource_index/packages/robot_interfaces\n'}
+[76.390087] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_cExport.cmake\n'}
+[76.392200] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_cExport-noconfig.cmake\n'}
+[76.394739] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[76.397115] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cExport-noconfig.cmake\n'}
+[76.399461] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cExport.cmake\n'}
+[76.401495] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[76.404438] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cExport.cmake\n'}
+[76.406788] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[76.409577] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_cppExport.cmake\n'}
+[76.413239] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[76.414168] (-) TimerEvent: {}
+[76.416276] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake\n'}
+[76.419253] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[76.421864] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[76.425434] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cppExport.cmake\n'}
+[76.427897] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfaces__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[76.430761] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_pyExport.cmake\n'}
+[76.433200] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/export_robot_interfaces__rosidl_generator_pyExport-noconfig.cmake\n'}
+[76.435758] (robot_interfaces) StdoutLine: {'line': b'-- Installing: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake-extras.cmake\n'}
+[76.439739] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[76.442353] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[76.445268] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[76.448322] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[76.450995] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[76.453035] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[76.455345] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfacesConfig.cmake\n'}
+[76.457351] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/cmake/robot_interfacesConfig-version.cmake\n'}
+[76.459571] (robot_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/n96134653/9dof_handsystem/ros2_ws/install/robot_interfaces/share/robot_interfaces/package.xml\n'}
+[76.477193] (robot_interfaces) CommandEnded: {'returncode': 0}
+[76.514896] (-) TimerEvent: {}
+[76.616420] (-) TimerEvent: {}
+[76.656237] (robot_interfaces) JobEnded: {'identifier': 'robot_interfaces', 'rc': 0}
+[76.661901] (-) EventReactorShutdown: {}

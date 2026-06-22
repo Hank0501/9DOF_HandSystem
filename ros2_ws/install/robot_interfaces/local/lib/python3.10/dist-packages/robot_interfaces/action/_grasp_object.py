@@ -169,9 +169,9 @@ class Metaclass_GraspObject_Result(type):
         'SUCCESS': 0,
         'STALLED': 1,
         'EMPTY_GRASP': 2,
-        'UNKNOWN': 3,
-        'GRASPING_INVALID': 4,
-        'CANCELLED': 5,
+        'GRASPING_INVALID': 3,
+        'CANCELLED': 4,
+        'UNKNOWN': 5,
     }
 
     @classmethod
@@ -203,9 +203,9 @@ class Metaclass_GraspObject_Result(type):
             'SUCCESS': cls.__constants['SUCCESS'],
             'STALLED': cls.__constants['STALLED'],
             'EMPTY_GRASP': cls.__constants['EMPTY_GRASP'],
-            'UNKNOWN': cls.__constants['UNKNOWN'],
             'GRASPING_INVALID': cls.__constants['GRASPING_INVALID'],
             'CANCELLED': cls.__constants['CANCELLED'],
+            'UNKNOWN': cls.__constants['UNKNOWN'],
         }
 
     @property
@@ -224,11 +224,6 @@ class Metaclass_GraspObject_Result(type):
         return Metaclass_GraspObject_Result.__constants['EMPTY_GRASP']
 
     @property
-    def UNKNOWN(self):
-        """Message constant 'UNKNOWN'."""
-        return Metaclass_GraspObject_Result.__constants['UNKNOWN']
-
-    @property
     def GRASPING_INVALID(self):
         """Message constant 'GRASPING_INVALID'."""
         return Metaclass_GraspObject_Result.__constants['GRASPING_INVALID']
@@ -237,6 +232,11 @@ class Metaclass_GraspObject_Result(type):
     def CANCELLED(self):
         """Message constant 'CANCELLED'."""
         return Metaclass_GraspObject_Result.__constants['CANCELLED']
+
+    @property
+    def UNKNOWN(self):
+        """Message constant 'UNKNOWN'."""
+        return Metaclass_GraspObject_Result.__constants['UNKNOWN']
 
 
 class GraspObject_Result(metaclass=Metaclass_GraspObject_Result):
@@ -247,9 +247,9 @@ class GraspObject_Result(metaclass=Metaclass_GraspObject_Result):
       SUCCESS
       STALLED
       EMPTY_GRASP
-      UNKNOWN
       GRASPING_INVALID
       CANCELLED
+      UNKNOWN
     """
 
     __slots__ = [

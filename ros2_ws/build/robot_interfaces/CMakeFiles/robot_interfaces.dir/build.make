@@ -66,11 +66,11 @@ include CMakeFiles/robot_interfaces.dir/compiler_depend.make
 # Include the progress variables for this target.
 include CMakeFiles/robot_interfaces.dir/progress.make
 
-CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/ThumbSensorInfo.msg
-CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/Gravity.msg
-CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/srv/ThumbSensorSetting.srv
-CMakeFiles/robot_interfaces: rosidl_cmake/srv/ThumbSensorSetting_Request.msg
-CMakeFiles/robot_interfaces: rosidl_cmake/srv/ThumbSensorSetting_Response.msg
+CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/SensorInfo.msg
+CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/msg/CheckHand.msg
+CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/srv/SensorSetting.srv
+CMakeFiles/robot_interfaces: rosidl_cmake/srv/SensorSetting_Request.msg
+CMakeFiles/robot_interfaces: rosidl_cmake/srv/SensorSetting_Response.msg
 CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/action/GraspObject.action
 CMakeFiles/robot_interfaces: /home/n96134653/9dof_handsystem/ros2_ws/src/robot_interfaces/action/ExecuteHandGesture.action
 CMakeFiles/robot_interfaces: /opt/ros/humble/share/geometry_msgs/msg/Accel.idl

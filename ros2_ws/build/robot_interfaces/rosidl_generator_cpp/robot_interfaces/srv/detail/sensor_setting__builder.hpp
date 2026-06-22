@@ -1,0 +1,98 @@
+// generated from rosidl_generator_cpp/resource/idl__builder.hpp.em
+// with input from robot_interfaces:srv/SensorSetting.idl
+// generated code does not contain a copyright notice
+
+#ifndef ROBOT_INTERFACES__SRV__DETAIL__SENSOR_SETTING__BUILDER_HPP_
+#define ROBOT_INTERFACES__SRV__DETAIL__SENSOR_SETTING__BUILDER_HPP_
+
+#include <algorithm>
+#include <utility>
+
+#include "robot_interfaces/srv/detail/sensor_setting__struct.hpp"
+#include "rosidl_runtime_cpp/message_initialization.hpp"
+
+
+namespace robot_interfaces
+{
+
+namespace srv
+{
+
+namespace builder
+{
+
+class Init_SensorSetting_Request_sensor_mode
+{
+public:
+  Init_SensorSetting_Request_sensor_mode()
+  : msg_(::rosidl_runtime_cpp::MessageInitialization::SKIP)
+  {}
+  ::robot_interfaces::srv::SensorSetting_Request sensor_mode(::robot_interfaces::srv::SensorSetting_Request::_sensor_mode_type arg)
+  {
+    msg_.sensor_mode = std::move(arg);
+    return std::move(msg_);
+  }
+
+private:
+  ::robot_interfaces::srv::SensorSetting_Request msg_;
+};
+
+}  // namespace builder
+
+}  // namespace srv
+
+template<typename MessageType>
+auto build();
+
+template<>
+inline
+auto build<::robot_interfaces::srv::SensorSetting_Request>()
+{
+  return robot_interfaces::srv::builder::Init_SensorSetting_Request_sensor_mode();
+}
+
+}  // namespace robot_interfaces
+
+
+namespace robot_interfaces
+{
+
+namespace srv
+{
+
+namespace builder
+{
+
+class Init_SensorSetting_Response_success
+{
+public:
+  Init_SensorSetting_Response_success()
+  : msg_(::rosidl_runtime_cpp::MessageInitialization::SKIP)
+  {}
+  ::robot_interfaces::srv::SensorSetting_Response success(::robot_interfaces::srv::SensorSetting_Response::_success_type arg)
+  {
+    msg_.success = std::move(arg);
+    return std::move(msg_);
+  }
+
+private:
+  ::robot_interfaces::srv::SensorSetting_Response msg_;
+};
+
+}  // namespace builder
+
+}  // namespace srv
+
+template<typename MessageType>
+auto build();
+
+template<>
+inline
+auto build<::robot_interfaces::srv::SensorSetting_Response>()
+{
+  return robot_interfaces::srv::builder::Init_SensorSetting_Response_success();
+}
+
+}  // namespace robot_interfaces
+
+#endif  // ROBOT_INTERFACES__SRV__DETAIL__SENSOR_SETTING__BUILDER_HPP_

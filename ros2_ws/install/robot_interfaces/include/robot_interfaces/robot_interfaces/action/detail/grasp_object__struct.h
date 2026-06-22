@@ -25,7 +25,7 @@ extern "C"
 /// Struct defined in action/GraspObject in the package robot_interfaces.
 typedef struct robot_interfaces__action__GraspObject_Goal
 {
-  /// 夾取物體種類或持續夾取 (如: "connector_A", "fan", "grasping")
+  /// 夾取物體種類或持續夾取 (如: "CONNECTOR_A", "FAN", "GRASPING")
   rosidl_runtime_c__String command_code;
   /// 夾接頭和插入所需力道不同
   double max_effort;
@@ -65,16 +65,10 @@ enum
   robot_interfaces__action__GraspObject_Result__EMPTY_GRASP = 2
 };
 
-/// Constant 'UNKNOWN'.
-enum
-{
-  robot_interfaces__action__GraspObject_Result__UNKNOWN = 3
-};
-
 /// Constant 'GRASPING_INVALID'.
 enum
 {
-  robot_interfaces__action__GraspObject_Result__GRASPING_INVALID = 4
+  robot_interfaces__action__GraspObject_Result__GRASPING_INVALID = 3
 };
 
 /// Constant 'CANCELLED'.
@@ -83,7 +77,13 @@ enum
  */
 enum
 {
-  robot_interfaces__action__GraspObject_Result__CANCELLED = 5
+  robot_interfaces__action__GraspObject_Result__CANCELLED = 4
+};
+
+/// Constant 'UNKNOWN'.
+enum
+{
+  robot_interfaces__action__GraspObject_Result__UNKNOWN = 5
 };
 
 /// Struct defined in action/GraspObject in the package robot_interfaces.

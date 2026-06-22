@@ -1,0 +1,13 @@
+# Requset
+uint8 task_state
+uint8 REACHING=0
+uint8 GRASPING=1
+uint8 GESTURE=2
+---
+# Response
+uint8 state_result
+uint8 NONE=0
+uint8 RUNNING=1
+uint8 DONE=2
+uint8 FAILED=3
+uint8 CANCELLED=4

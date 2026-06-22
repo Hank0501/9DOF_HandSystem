@@ -145,9 +145,8 @@ class Metaclass_ExecuteHandGesture_Result(type):
     __constants = {
         'SUCCESS': 0,
         'STALLED': 1,
-        'COMMAND_REJECTED': 2,
-        'CANCELLED': 3,
-        'UNKNOWN': 4,
+        'CANCELLED': 2,
+        'UNKNOWN': 3,
     }
 
     @classmethod
@@ -178,7 +177,6 @@ class Metaclass_ExecuteHandGesture_Result(type):
         return {
             'SUCCESS': cls.__constants['SUCCESS'],
             'STALLED': cls.__constants['STALLED'],
-            'COMMAND_REJECTED': cls.__constants['COMMAND_REJECTED'],
             'CANCELLED': cls.__constants['CANCELLED'],
             'UNKNOWN': cls.__constants['UNKNOWN'],
         }
@@ -192,11 +190,6 @@ class Metaclass_ExecuteHandGesture_Result(type):
     def STALLED(self):
         """Message constant 'STALLED'."""
         return Metaclass_ExecuteHandGesture_Result.__constants['STALLED']
-
-    @property
-    def COMMAND_REJECTED(self):
-        """Message constant 'COMMAND_REJECTED'."""
-        return Metaclass_ExecuteHandGesture_Result.__constants['COMMAND_REJECTED']
 
     @property
     def CANCELLED(self):
@@ -216,7 +209,6 @@ class ExecuteHandGesture_Result(metaclass=Metaclass_ExecuteHandGesture_Result):
     Constants:
       SUCCESS
       STALLED
-      COMMAND_REJECTED
       CANCELLED
       UNKNOWN
     """

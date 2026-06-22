@@ -14,12 +14,12 @@ find_package(geometry_msgs REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 set(msg_files
-  "msg/ThumbSensorInfo.msg"
-  "msg/Gravity.msg"
+  "msg/SensorInfo.msg"
+  "msg/CheckHand.msg"
 )
 
 set(srv_files
-  "srv/ThumbSensorSetting.srv"
+  "srv/SensorSetting.srv"
 )
 
 set(action_files

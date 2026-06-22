@@ -184,12 +184,10 @@ struct ExecuteHandGesture_Result_
     0u;
   static constexpr uint8_t STALLED =
     1u;
-  static constexpr uint8_t COMMAND_REJECTED =
-    2u;
   static constexpr uint8_t CANCELLED =
-    3u;
+    2u;
   static constexpr uint8_t UNKNOWN =
-    4u;
+    3u;
 
   // pointer types
   using RawPtr =
@@ -256,11 +254,6 @@ constexpr uint8_t ExecuteHandGesture_Result_<ContainerAllocator>::SUCCESS;
 // static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
 template<typename ContainerAllocator>
 constexpr uint8_t ExecuteHandGesture_Result_<ContainerAllocator>::STALLED;
-#endif  // __cplusplus < 201703L
-#if __cplusplus < 201703L
-// static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17
-template<typename ContainerAllocator>
-constexpr uint8_t ExecuteHandGesture_Result_<ContainerAllocator>::COMMAND_REJECTED;
 #endif  // __cplusplus < 201703L
 #if __cplusplus < 201703L
 // static constexpr member variable definitions are only needed in C++14 and below, deprecated in C++17

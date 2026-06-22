@@ -1,0 +1,23 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from robot_interfaces/msg/SensorInfo.msg
+// generated code does not contain a copyright notice
+
+
+module robot_interfaces {
+  module msg {
+    typedef boolean boolean__6[6];
+    struct SensorInfo {
+      @verbatim (language="comment", text=
+        "物體是否穩定被抓著(可能由感測器判斷、可能由額外算法判斷)")
+      boolean is_object_deteced;
+
+      @verbatim (language="comment", text=
+        "全0代表沒有接觸")
+      boolean__6 thumb_wrench_basis;
+
+      boolean__6 index_wrench_basis;
+
+      boolean__6 middle_wrench_basis;
+    };
+  };
+};

@@ -201,16 +201,16 @@ CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_gen
  /opt/ros/humble/include/rosidl_typesupport_interface/rosidl_typesupport_interface/macros.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/service_type_support_struct.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/action_type_support_struct.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/thumb_sensor_info__type_support.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/sensor_info__type_support.h \
  /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/rosidl_generator_c__visibility_control.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/thumb_sensor_info__struct.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/thumb_sensor_info__functions.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/gravity__type_support.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/gravity__struct.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/gravity__functions.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/srv/detail/thumb_sensor_setting__type_support.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/srv/detail/thumb_sensor_setting__struct.h \
- /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/srv/detail/thumb_sensor_setting__functions.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/sensor_info__struct.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/sensor_info__functions.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/check_hand__type_support.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/check_hand__struct.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/check_hand__functions.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/srv/detail/sensor_setting__type_support.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/srv/detail/sensor_setting__struct.h \
+ /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/srv/detail/sensor_setting__functions.h \
  /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/action/detail/grasp_object__type_support.h \
  /home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/action/detail/grasp_object__struct.h \
  /opt/ros/humble/include/rosidl_runtime_c/rosidl_runtime_c/string.h \

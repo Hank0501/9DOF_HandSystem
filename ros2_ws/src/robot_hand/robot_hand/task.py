@@ -7,7 +7,7 @@ import numpy as np
 from dm_robotics.transformations import transformations as tr
 from typing import Optional
 from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode
-from hand_ctrl_node import FINGER_FRAME_MAP, CONTACT_FRAME_MAP
+from robot_hand.constant import SENSOR_FRAME_MAP, CONTACT_FRAME_MAP
 from robot_interfaces.msg import SensorInfo
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from tf2_ros.buffer import Buffer
@@ -119,6 +119,7 @@ class MotionTask(BaseTask):
         self.logger.debug("Trajectory command enabled")
 
     def stop_motion(self, state: TaskState):
+        """停止機器手的軌跡追蹤, 注意機器手停止後會自動清除軌跡佇列命令"""
         self.hand.set_pos_cmd_enable(
             {finger_id: False for finger_id in self.fingers_list}
         )
@@ -370,6 +371,11 @@ class GestureTask(MotionTask):
         super().__init__(logger, robot_hand)
         self.logger = logger
 
+        if motion is None and target_pose_name not in GESTURE_MOTION_TABLE:
+            self.logger.warn(
+                "motion is None and target_pose_name not in GESTURE_MOTION_TABLE when GestureTask initializing"
+            )
+
         if motion is None:
             motion = GESTURE_MOTION_TABLE.get(target_pose_name)
 
@@ -422,16 +428,23 @@ class GraspingTask(BaseTask):
         if sensor_data is None:
             return
 
-        # 根據手指清單提取 pose_eular_SensC
-        pose_eular_SensC: dict[FingerID, np.ndarray] = {}
+        # 根據手指清單提取 poseular_SensC
+        poseular_SensC: dict[FingerID, np.ndarray] = {}
         for finger_id in self.fingers_list:
             """"""
-            # 從 frame tree 中提取 tf_SensC
-            transform = self.tf_buffer.lookup_transform(
-                FINGER_FRAME_MAP[finger_id],
-                CONTACT_FRAME_MAP[finger_id],
-                rclpy.time.Time(),
-            )
+            try:
+                # 從 frame tree 中提取 tf_SensC
+                transform = self.tf_buffer.lookup_transform(
+                    SENSOR_FRAME_MAP[finger_id],
+                    CONTACT_FRAME_MAP[finger_id],
+                    rclpy.time.Time(),
+                )
+            except Exception as e:
+                self.logger.warn(
+                    f"lookup_transform failed for {finger_id}: {e}, skipping this cycle"
+                )
+                return  # 整個這次力控 cycle 跳過，等下次 timer 重試
+
             # ── 平移 ──
             tx = transform.transform.translation.x
             ty = transform.transform.translation.y
@@ -443,7 +456,7 @@ class GraspingTask(BaseTask):
             qw = transform.transform.rotation.w
             # ── 四元數轉歐拉角 ──
             T = tr.pos_quat_to_hmat(np.array([tx, ty, tz]), np.array([qw, qx, qy, qz]))
-            pose_eular_SensC[finger_id] = tr.hmat_to_poseuler(T, "ZYX")
+            poseular_SensC[finger_id] = tr.hmat_to_poseuler(T, "ZYX")
 
         # 根據手指清單計算計算最佳力量
         # 尚未做
@@ -452,8 +465,12 @@ class GraspingTask(BaseTask):
         with self._lock:
             obj = self.command_code
         if obj == "CONNECTOR_A":
-            wrench_des[FingerID.THUMB] = np.array([0.0, 0.0, 3.0, 0.0, 0.0, 0.0])
-            wrench_des[FingerID.MIDDLE] = np.array([0.0, 0.0, 3.0, 0.0, 0.0, 0.0])
+            wrench_des[FingerID.THUMB] = np.array(
+                [0.0, 0.0, self.hold_effort, 0.0, 0.0, 0.0]
+            )
+            wrench_des[FingerID.MIDDLE] = np.array(
+                [0.0, 0.0, self.hold_effort, 0.0, 0.0, 0.0]
+            )
 
         WRENCH_BASIS_MAP: dict[FingerID, list[bool]] = {
             FingerID.THUMB: sensor_data.thumb_wrench_basis,
@@ -464,12 +481,12 @@ class GraspingTask(BaseTask):
             self.hand.set_contact_info(
                 finger_id,
                 WRENCH_BASIS_MAP[finger_id],
-                pose_eular_SensC[finger_id][0],  # x
-                pose_eular_SensC[finger_id][1],  # y
-                pose_eular_SensC[finger_id][2],  # z
-                pose_eular_SensC[finger_id][5],  # yaw
-                pose_eular_SensC[finger_id][4],  # pitch
-                pose_eular_SensC[finger_id][3],  # roll
+                poseular_SensC[finger_id][0],  # x
+                poseular_SensC[finger_id][1],  # y
+                poseular_SensC[finger_id][2],  # z
+                poseular_SensC[finger_id][5],  # yaw
+                poseular_SensC[finger_id][4],  # pitch
+                poseular_SensC[finger_id][3],  # roll
             )
             self.hand.set_wrench_f(
                 finger_id,

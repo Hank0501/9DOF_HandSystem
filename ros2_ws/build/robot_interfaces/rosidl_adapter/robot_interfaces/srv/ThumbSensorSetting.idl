@@ -20,12 +20,12 @@ module robot_interfaces {
       const uint8 FUSION = 4;
     };
     @verbatim (language="comment", text=
-      "request")
+      "Request")
     struct ThumbSensorSetting_Request {
       uint8 sensor_mode;
     };
     @verbatim (language="comment", text=
-      "response")
+      "Response")
     struct ThumbSensorSetting_Response {
       boolean success;
     };

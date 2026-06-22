@@ -1,1 +1,1 @@
-from robot_interfaces.srv._thumb_sensor_setting import ThumbSensorSetting  # noqa: F401
+from robot_interfaces.srv._sensor_setting import SensorSetting  # noqa: F401
