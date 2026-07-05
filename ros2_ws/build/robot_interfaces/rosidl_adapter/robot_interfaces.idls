@@ -1,5 +1,0 @@
-/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces:msg/SensorInfo.idl
-/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces:msg/CheckHand.idl
-/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces:srv/SensorSetting.idl
-/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces:action/GraspObject.idl
-/home/n96134653/9dof_handsystem/ros2_ws/build/robot_interfaces/rosidl_adapter/robot_interfaces:action/ExecuteHandGesture.idl

@@ -15,9 +15,11 @@ from tf2_ros.buffer import Buffer
 from tf2_ros.transform_listener import TransformListener
 from geometry_msgs.msg import TransformStamped
 from dm_robotics.transformations import transformations as tr
-from robot_interfaces.msg import SensorInfo
-from robot_interfaces.srv import SensorSetting
+from robot_hand_interfaces.msg import SensorInfo
+from robot_hand_interfaces.srv import SensorSetting
 from robot_hand.thumb_sensor.thumb_sensor_driver import ThumbSensorDriver
+
+import numpy
 
 
 @dataclass
@@ -68,7 +70,8 @@ class ThumbSensor(Sensor):
 # ─────────────────────────────────────────────
 class SensorNode(Node):
 
-    PUBLISH_HZ = 100.0
+    PUBLISH_HZ = 10.0
+    READ_HZ = 20.0  # 略高於 publish 的 10Hz 即可，保證每次 publish 都有新資料
 
     def __init__(self, use_real_sensor: bool = False):
         super().__init__("sensor")
@@ -87,6 +90,9 @@ class SensorNode(Node):
             self._thumb_sensor.driver.start()
         else:
             self._thumb_sensor = ThumbSensor(driver=None)
+
+        if self._use_real_sensor and self._thumb_sensor.driver is not None:
+            self._thumb_sensor.driver.set_mode_idle()
 
         # self._index_sensor = None
         # self._middle_sensor = None
@@ -160,7 +166,7 @@ class SensorNode(Node):
                 # pseudo: 透過 TCP/IP 讀取拇指感測器原始資料
                 # pseudo: 更新 self._thumb_raw_data（加 lock 保護）, 從ThumbSensorDriver內部get()取得
                 sensor_data = SensorData()
-                if self._use_real_sensor:
+                if self._use_real_sensor and self._thumb_sensor.driver is not None:
 
                     data = self._thumb_sensor.driver.get_sensor_data()
                     if (
@@ -172,7 +178,7 @@ class SensorNode(Node):
                         # 把 TransparentData 轉成 SensorData 格式
 
                         CONNECTOR_LENGTH = 14  # mm
-                        yaw_rad = math.radians(90.0 - data.rotation_angle)
+                        yaw_rad = math.radians(data.rotation_angle)
 
                         object_x = (
                             data.bottom_edge_center[0]
@@ -196,15 +202,15 @@ class SensorNode(Node):
                         )
                         p_BC_in_obj = R_obj_sens @ p_BC_in_sens
                         T_BC = tr.poseuler_to_hmat(
-                            [p_BC_in_obj[0], p_BC_in_obj[1], 1.35, 0, 0, 0], "ZYX"
-                        )  # 假設拇指都是接觸到接頭背面
+                            [p_BC_in_obj[0], p_BC_in_obj[1], 1.25, 0, 0, 0], "ZYX"
+                        )  # 假設拇指都是接觸到接頭背面, 接頭一半厚度為1.25mm
                         pos_BC, quat_BC = tr.hmat_to_pos_quat(T_BC)
                         sensor_data.tf_BC = np.concatenate([pos_BC, quat_BC])
 
                         T_SensC = tr.poseuler_to_hmat(
                             [contact_x, contact_y, 3, yaw_rad, 0, 0],
                             "ZYX",
-                        )
+                        )  # 接觸面與 sensor frame原點距離3mm, 為表層矽膠本身厚度
                         pos_SensC, quat_SensC = tr.hmat_to_pos_quat(T_SensC)
                         sensor_data.tf_SensC = np.concatenate([pos_SensC, quat_SensC])
 
@@ -249,9 +255,9 @@ class SensorNode(Node):
 
                     self._thumb_sensor.set_sensor_data(sensor_data)
 
-                time.sleep(0.01)
+                time.sleep(1 / self.READ_HZ)
             else:
-                time.sleep(0.01)
+                time.sleep(1 / self.READ_HZ)
 
     # def _index_read_loop(self):
     #     """持續從感測器讀取原始資料，更新內部狀態"""
@@ -358,8 +364,8 @@ class SensorNode(Node):
 
                 msg.is_object_deteced = True
                 msg.thumb_wrench_basis = thumb_data.wrench_basis
-                msg.index_wrench_basis = [True, True, True, True, True, True]
-                msg.middle_wrench_basis = [False, False, False, False, False, False]
+                msg.index_wrench_basis = [False, False, False, False, False, False]
+                msg.middle_wrench_basis = [True, True, True, True, True, True]
             else:
                 msg.is_object_deteced = False
                 msg.thumb_wrench_basis = [False, False, False, False, False, False]
@@ -386,7 +392,8 @@ class SensorNode(Node):
                 )
                 self._set_mode(SensorSetting.Request.IDLE)
                 self._thumb_sensor.set_sensor_running(False)
-                self._thumb_sensor.driver.set_mode_idle()
+                if self._thumb_sensor.driver is not None:
+                    self._thumb_sensor.driver.set_mode_idle()
                 # self._index_sensor.set_sensor_running(False)
                 # self._middle_sensor.set_sensor_running(False)
 
@@ -404,17 +411,16 @@ class SensorNode(Node):
             """更改拇指感測器模式並啟用read loop"""
             # 未做 : 切換拇指感測器模式
             self._thumb_sensor.set_sensor_running(True)
-            self._thumb_sensor.driver.set_mode_transparent()
+            if self._use_real_sensor and self._thumb_sensor.driver is not None:
+                self._thumb_sensor.driver.set_mode_transparent()
         else:
             """關閉拇指感測器"""
             self._thumb_sensor.set_sensor_running(False)
-            self._thumb_sensor.driver.set_mode_idle()
+            if self._use_real_sensor and self._thumb_sensor.driver is not None:
+                self._thumb_sensor.driver.set_mode_idle()
 
         # pseudo: 清空當前感測資料快取
         self._thumb_sensor.clear_all()
-        # self._thumb_sensor.set_sensor_data(SensorData())
-        # if self._thumb_sensor.driver is not None:
-        #     self._thumb_sensor.driver.clear_data()
 
         response.success = True
         return response

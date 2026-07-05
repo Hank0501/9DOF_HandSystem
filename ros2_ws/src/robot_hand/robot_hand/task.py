@@ -8,7 +8,7 @@ from dm_robotics.transformations import transformations as tr
 from typing import Optional
 from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode
 from robot_hand.constant import SENSOR_FRAME_MAP, CONTACT_FRAME_MAP
-from robot_interfaces.msg import SensorInfo
+from robot_hand_interfaces.msg import SensorInfo
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from tf2_ros.buffer import Buffer
 import rclpy
@@ -140,34 +140,34 @@ REACHING_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]]
     "CONNECTOR_A": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
-                pos=[90.0 * math.pi / 180.0],
+                pos=[math.radians(88.0)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[0.0, 41.826 * math.pi / 180.0],  # 56.67
+                pos=[0.0, math.radians(51 + 3.0)],  # 41.826
                 vel=[0.0, 0.0],
                 time=[1.5, 3.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[0.0, 14.667 * math.pi / 180.0],  # -5.72
+                pos=[0.0, math.radians(1.28 + 4.0)],  # 14.667
                 vel=[0.0, 0.0],
                 time=[1.5, 3.30],
             ),
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[30 * math.pi / 180.0],
+                pos=[math.radians(30)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[0.0, 78.266 * math.pi / 180.0],  # 58.27
+                pos=[0.0, math.radians(65 + 2.0)],  # 78.266
                 vel=[0.0, 0.0],
                 time=[1.5, 3.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[0.0, -4.0 * math.pi / 180.0],  # 16.79
+                pos=[0.0, math.radians(13.01 + 1.5)],  # -4
                 vel=[0.0, 0.0],
                 time=[1.5, 3.0],
             ),
@@ -221,7 +221,7 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
         },
         FingerID.INDEX: {
             JointID.JOINT1: JointTrajectory(
-                pos=[-30.0 * math.pi / 180.0],
+                pos=[math.radians(-30.0)],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -238,7 +238,7 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[30.0 * math.pi / 180.0],
+                pos=[math.radians(30.0)],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -262,12 +262,12 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[0.0],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[0.0],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -279,12 +279,12 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[0.0],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[0.0],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -296,12 +296,12 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[0.0],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[0.0],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -310,17 +310,17 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
     "CONNECTOR_PREGRASP": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
-                pos=[90.0 * math.pi / 180.0],
+                pos=[math.radians(88.0)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[math.radians(37)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[math.radians(5)],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -344,17 +344,17 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[30.0 * math.pi / 180.0],
+                pos=[math.radians(30)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[math.radians(50)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[10.0 * math.pi / 180.0],
+                pos=[math.radians(15)],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -441,7 +441,7 @@ class GraspingTask(BaseTask):
                 )
             except Exception as e:
                 self.logger.warn(
-                    f"lookup_transform failed for {finger_id}: {e}, skipping this cycle"
+                    f"lookup_transform tf_SensC failed for {finger_id}: {e}, skipping this cycle"
                 )
                 return  # 整個這次力控 cycle 跳過，等下次 timer 重試
 

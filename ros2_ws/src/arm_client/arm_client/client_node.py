@@ -9,9 +9,10 @@ import rclpy
 from rclpy.action import ActionClient
 from rclpy.node import Node
 
-from robot_interfaces.action import GraspObject, ExecuteHandGesture
-from robot_interfaces.msg import CheckHand
+from robot_hand_interfaces.action import GraspObject, ExecuteHandGesture
+from robot_hand_interfaces.msg import CheckHand
 
+import math
 import time
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.callback_groups import ReentrantCallbackGroup
@@ -23,10 +24,9 @@ from geometry_msgs.msg import TransformStamped
 import numpy as np
 from dm_robotics.transformations import transformations as tr
 
-
 # 指令對應表：輸入字串 → (command_code, max_effort)
 GRASPOBJ_COMMAND_MAP = {
-    "a1": ("CONNECTOR_A", 4.0),
+    "a1": ("CONNECTOR_A", 8.0),
     "a2": ("FAN", 4.0),
 }
 
@@ -42,7 +42,7 @@ class ArmInteractiveClient(Node):
 
     # 手臂J6法蘭面 至 手臂基座的轉換
     POSEULER_WBASE_FANUC_FLANGE = np.array(
-        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        [0.0, 0.0, 0.0, 0.0, 0.0, math.radians(90)]
     )  # x, y, z, yaw, pitch, roll
 
     def __init__(self):
@@ -183,7 +183,7 @@ class ArmInteractiveClient(Node):
         self.get_logger().info(f"  status     : {description}")
 
         self._print_grasped_object_tf()
-        self._wait_and_print_check_hand(wait_sec=3.0)
+        self._wait_and_print_check_hand()
 
         self._set_busy(False)  # ← 結果回來了，解鎖讓使用者可以繼續輸入
         print(">> ", end="", flush=True)  # 重新印出提示符
@@ -233,7 +233,7 @@ class ArmInteractiveClient(Node):
         self.get_logger().info(f"  error_code : {error_code}")
         self.get_logger().info(f"  status     : {description}")
 
-        self._wait_and_print_check_hand(wait_sec=3.0)
+        self._wait_and_print_check_hand()
 
         self._set_busy(False)  # ← 結果回來了，解鎖讓使用者可以繼續輸入
         print(">> ", end="", flush=True)  # 重新印出提示符

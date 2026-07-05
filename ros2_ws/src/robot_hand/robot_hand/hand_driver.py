@@ -104,8 +104,8 @@ class FingerState:
     error_code: int = 0
 
     tf_PSens: np.ndarray = field(
-        default_factory=lambda: np.zeros(7)
-    )  # [x, y, z, qw, qx, qy, qz], in mm and rad
+        default_factory=lambda: np.array([0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0])
+    )  # [x, y, z, qw, qx, qy, qz], in mm and dimensionless
     resp_switch: dict[CANID, bool] = field(
         default_factory=lambda: {
             CANID.CANID_FINGER_STATE_RESP: True,

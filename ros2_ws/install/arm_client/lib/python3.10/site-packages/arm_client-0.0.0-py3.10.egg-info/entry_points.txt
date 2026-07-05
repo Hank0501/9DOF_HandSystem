@@ -1,3 +1,0 @@
-[console_scripts]
-client = arm_client.client_node:main
-

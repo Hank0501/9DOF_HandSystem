@@ -1,9 +1,9 @@
 import rclpy
 from rclpy.node import Node
 from rclpy.action import ActionServer
-from robot_interfaces.action import GraspObject, ExecuteHandGesture
-from robot_interfaces.msg import SensorInfo, CheckHand
-from robot_interfaces.srv import SensorSetting
+from robot_hand_interfaces.action import GraspObject, ExecuteHandGesture
+from robot_hand_interfaces.msg import SensorInfo, CheckHand
+from robot_hand_interfaces.srv import SensorSetting
 import threading
 import time
 import math
@@ -43,21 +43,26 @@ SENSOR_MODE_MAP = {
 # ─────────────────────────────────────────────
 class HandControl(Node):
 
-    TASK_UPDATE_HZ = 100.0  # task狀態檢查頻率
-    FORCE_CTRL_HZ = 20.0  # 力量命令計算與發送頻率
-    FINGERTIP_FDK_HZ = 100.0  # 末端回傳頻率, 計算力量命令用
-    FINGER_FDK_HZ = 5.0  # 手指狀態回傳頻率, 監控用
-    JOINT_FDK_HZ = 2.0  # 關節狀態回傳頻率, 監控用
-    GRAVITY_PARAM_HZ = 5.0  # 重力向量傳送頻率
+    TASK_UPDATE_HZ = 20.0  # task狀態檢查頻率
+    FORCE_CTRL_HZ = 10.0  # 力量命令計算與發送頻率
+    FINGERTIP_FDK_HZ = 10.0  # 末端回傳頻率, 計算力量命令用
+    FINGER_FDK_HZ = 2.0  # 手指狀態回傳頻率, 監控用
+    JOINT_FDK_HZ = 1.0  # 關節狀態回傳頻率, 監控用
+    GRAVITY_PARAM_HZ = 3.0  # 重力向量傳送頻率
     STALL_THRESHOLD = 0.8
     OFFLINE_TIMEOUT = 3.0  # 機器手斷線最大時間, 超過此時間皆無收到CAN封包視為斷線
     FINGER_FRAME_PUB_HZ = 5.0  # 發布手指末端座標與手掌座標轉換至tf2的頻率
-    HAND_STATE_PUB_HZ = 1.0  # 發布機器手是否在線與task狀態的頻率
+    HAND_STATE_PUB_HZ = 2.0  # 發布機器手是否在線與task狀態的頻率
 
     # 固定座標轉換
     # palm to fanuc_flange
+    # for testing
+    # POSEULAR_FANUC_FLANGE_PALM = np.array(
+    #     [0.0, 0.0, 0.0, 0.0, 0.0, math.pi / 2]
+    # )  # x, y, z, yaw, pitch, roll
+
     POSEULAR_FANUC_FLANGE_PALM = np.array(
-        [0.0, 0.0, 0.0, 0.0, 0.0, math.pi / 2]
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     )  # x, y, z, yaw, pitch, roll
 
     def __init__(self):
@@ -118,6 +123,9 @@ class HandControl(Node):
 
         # ── Action Servers ────────────────────
         # ─────────────────────────────────────────────
+        self._is_action_running = False
+        self._action_lock = threading.Lock()
+
         self._grasp_server = ActionServer(
             self,
             GraspObject,
@@ -248,6 +256,14 @@ class HandControl(Node):
     def _set_current_grasping_task(self, task):
         with self._grasping_task_lock:
             self._current_grasping_task = task
+
+    def _get_action_running(self):
+        with self._action_lock:
+            return self._is_action_running
+
+    def _set_action_running(self, val):
+        with self._action_lock:
+            self._is_action_running = val
 
     # ─────────────────────────────────────────
     #  CAN Read Loop（獨立執行緒，blocking）
@@ -483,6 +499,12 @@ class HandControl(Node):
             f"GraspObj action goal received: {goal_request.command_code}"
         )
 
+        if self._get_action_running():
+            self.get_logger().warn(
+                f"An action execute callback is running, GraspObj action rejected."
+            )
+            return GoalResponse.REJECT
+
         if not self._hand.get_hand_online():
             self.get_logger().warn(f"Robot_hand is offline, GraspObj action rejected.")
             return GoalResponse.REJECT
@@ -506,6 +528,7 @@ class HandControl(Node):
             and (cur_grasp is None or cur_grasp.is_terminal())
             and (cur_gesture is None or cur_gesture.is_terminal())
         ):
+            self._set_action_running(True)
             return GoalResponse.ACCEPT  # or return GoalResponse.ACCEPT
         elif (
             goal_request.command_code == "GRASPING"
@@ -516,6 +539,7 @@ class HandControl(Node):
             )
             and (cur_gesture is None or cur_gesture.is_terminal())
         ):
+            self._set_action_running(True)
             return GoalResponse.ACCEPT
         else:
             self.get_logger().info(
@@ -535,121 +559,125 @@ class HandControl(Node):
 
     def _grasp_execute_cb(self, goal_handle):
 
-        # 存取 goal
-        goal = goal_handle.request
-        self.get_logger().info(f"Executing GraspObj action : {goal.command_code}")
+        try:
+            # 存取 goal
+            goal = goal_handle.request
+            self.get_logger().info(f"Executing GraspObj action : {goal.command_code}")
 
-        # ── command_code == "grasping" 直接跳到 grasping phase
-        # ──────────────────────────────────────────
-        if goal.command_code == "GRASPING":
-            task = self._get_current_grasping_task()
-            if task is None or task.get_state() != TaskState.FORCE_CTRLING:
-                self.get_logger().error(
-                    "Non-expected non-grasping state , GraspObj action goal 'GRASPING' rejected"
-                )
+            # ── command_code == "grasping" 直接跳到 grasping phase
+            # ──────────────────────────────────────────
+            if goal.command_code == "GRASPING":
+                task = self._get_current_grasping_task()
+                if task is None or task.get_state() != TaskState.FORCE_CTRLING:
+                    self.get_logger().error(
+                        "Non-expected non-grasping state , GraspObj action goal 'GRASPING' rejected"
+                    )
+                    result = GraspObject.Result()
+                    result.error_code = GraspObject.Result.UNKNOWN
+                    goal_handle.abort()
+                    return result
+                elif task.get_state() == TaskState.FORCE_CTRLING:
+                    result = self._execute_grasping_phase(goal_handle, task)
+                    if result.error_code != GraspObject.Result.SUCCESS:
+                        self._set_sensor_mode("IDLE")
+                    return result
+
+            # ── Reaching Phase ────────────────────────
+            # ──────────────────────────────────────────
+            # 直接建立一個新的 ReachingTask 物件，python GC 會處理掉沒再被指向的舊物件
+            reaching_task = ReachingTask(
+                logger=self.get_logger(),
+                robot_hand=self._hand,
+                command_code=goal.command_code,
+            )
+
+            # result 為 None 表示 reaching phase 成功, 繼續進行 grasping phase
+            result = self._execute_reaching_phase(goal_handle, reaching_task)
+            if result is not None:
+                self.get_logger().info("Reaching task failed")
+                self._set_sensor_mode("IDLE")
+                return result
+
+            # ── Grasping Phase ────────────────────────
+            # ──────────────────────────────────────────
+            grasping_task = GraspingTask(
+                logger=self.get_logger(),
+                tf_buffer=self._tf_buffer,
+                command_code=reaching_task.command_code,
+                robot_hand=self._hand,
+                fingers_list=reaching_task.fingers_list,
+                hold_effort=goal.max_effort,
+            )
+
+            # 啟用機器手回傳末端座標
+            self._hand.set_tf_PSens_resp_freq(
+                {fid: True for fid in grasping_task.fingers_list}, self.FINGERTIP_FDK_HZ
+            )
+            time.sleep(0.01)
+
+            # 主動驗證 tf 是否已進 buffer
+            TF_TIMEOUT_SEC = 15.0
+            TF_RETRY_INTERVAL = 0.1
+            t_start = time.time()
+            while time.time() - t_start < TF_TIMEOUT_SEC:
+                all_ready = True
+                for finger_id in reaching_task.fingers_list:
+                    try:
+                        # 驗證 sensor → contact
+                        self._tf_buffer.lookup_transform(
+                            SENSOR_FRAME_MAP[finger_id],
+                            CONTACT_FRAME_MAP[finger_id],
+                            rclpy.time.Time(),
+                            timeout=rclpy.duration.Duration(seconds=0.1),
+                        )
+                        # 驗證 contact → grasped_object
+                        self._tf_buffer.lookup_transform(
+                            CONTACT_FRAME_MAP[finger_id],
+                            "grasped_object",
+                            rclpy.time.Time(),
+                            timeout=rclpy.duration.Duration(seconds=0.1),
+                        )
+                    except Exception as e:
+                        self.get_logger().warn(
+                            f"tf not ready for {finger_id}, retrying: {e}"
+                        )
+                        all_ready = False
+                        break  # 有一個失敗就不用再查其他 finger，直接重試整輪
+                if all_ready:
+                    self.get_logger().info(
+                        "All tf frames ready, proceeding to grasping phase."
+                    )
+                    break
+                time.sleep(TF_RETRY_INTERVAL)
+            else:
+                # while 正常結束代表逾時
+                self.get_logger().error("TF frames not ready after timeout, aborting.")
+                reaching_task.set_state(TaskState.FAILED)
                 result = GraspObject.Result()
                 result.error_code = GraspObject.Result.UNKNOWN
-                goal_handle.abort()
+                if goal_handle.is_active:
+                    goal_handle.abort()
                 return result
-            elif task.get_state() == TaskState.FORCE_CTRLING:
-                result = self._execute_grasping_phase(goal_handle, task)
+
+            # reaching_task 是 local 的, 不會被改變指向, 沒有保護問題
+            if reaching_task.get_state() == TaskState.DONE:
+                result = self._execute_grasping_phase(goal_handle, grasping_task)
                 if result.error_code != GraspObject.Result.SUCCESS:
                     self._set_sensor_mode("IDLE")
                 return result
-
-        # ── Reaching Phase ────────────────────────
-        # ──────────────────────────────────────────
-        # 直接建立一個新的 ReachingTask 物件，python GC 會處理掉沒再被指向的舊物件
-        reaching_task = ReachingTask(
-            logger=self.get_logger(),
-            robot_hand=self._hand,
-            command_code=goal.command_code,
-        )
-
-        # result 為 None 表示 reaching phase 成功, 繼續進行 grasping phase
-        result = self._execute_reaching_phase(goal_handle, reaching_task)
-        if result is not None:
-            self.get_logger().info("Reaching task failed")
-            self._set_sensor_mode("IDLE")
-            return result
-
-        # ── Grasping Phase ────────────────────────
-        # ──────────────────────────────────────────
-        grasping_task = GraspingTask(
-            logger=self.get_logger(),
-            tf_buffer=self._tf_buffer,
-            command_code=reaching_task.command_code,
-            robot_hand=self._hand,
-            fingers_list=reaching_task.fingers_list,
-            hold_effort=goal.max_effort,
-        )
-
-        # 啟用機器手回傳末端座標
-        self._hand.set_tf_PSens_resp_freq(
-            {fid: True for fid in grasping_task.fingers_list}, self.FINGERTIP_FDK_HZ
-        )
-        time.sleep(0.01)
-
-        # 主動驗證 tf 是否已進 buffer
-        TF_TIMEOUT_SEC = 15.0
-        TF_RETRY_INTERVAL = 0.1
-        t_start = time.time()
-        while time.time() - t_start < TF_TIMEOUT_SEC:
-            all_ready = True
-            for finger_id in reaching_task.fingers_list:
-                try:
-                    # 驗證 sensor → contact
-                    self._tf_buffer.lookup_transform(
-                        SENSOR_FRAME_MAP[finger_id],
-                        CONTACT_FRAME_MAP[finger_id],
-                        rclpy.time.Time(),
-                        timeout=rclpy.duration.Duration(seconds=0.1),
-                    )
-                    # 驗證 contact → grasped_object
-                    self._tf_buffer.lookup_transform(
-                        CONTACT_FRAME_MAP[finger_id],
-                        "grasped_object",
-                        rclpy.time.Time(),
-                        timeout=rclpy.duration.Duration(seconds=0.1),
-                    )
-                except Exception as e:
-                    self.get_logger().warn(
-                        f"tf not ready for {finger_id}, retrying: {e}"
-                    )
-                    all_ready = False
-                    break  # 有一個失敗就不用再查其他 finger，直接重試整輪
-            if all_ready:
-                self.get_logger().info(
-                    "All tf frames ready, proceeding to grasping phase."
-                )
-                break
-            time.sleep(TF_RETRY_INTERVAL)
-        else:
-            # while 正常結束代表逾時
-            self.get_logger().error("TF frames not ready after timeout, aborting.")
-            reaching_task.set_state(TaskState.FAILED)
-            result = GraspObject.Result()
-            result.error_code = GraspObject.Result.UNKNOWN
-            if goal_handle.is_active:
-                goal_handle.abort()
-            return result
-
-        # reaching_task 是 local 的, 不會被改變指向, 沒有保護問題
-        if reaching_task.get_state() == TaskState.DONE:
-            result = self._execute_grasping_phase(goal_handle, grasping_task)
-            if result.error_code != GraspObject.Result.SUCCESS:
+            else:
+                # 理論上不發生
+                self.get_logger().error("Unexpected state after reaching phase")
                 self._set_sensor_mode("IDLE")
-            return result
-        else:
-            # 理論上不發生
-            self.get_logger().error("Unexpected state after reaching phase")
-            self._set_sensor_mode("IDLE")
-            reaching_task.set_state(TaskState.FAILED)
-            result = GraspObject.Result()
-            result.error_code = GraspObject.Result.UNKNOWN
-            if goal_handle.is_active:
-                goal_handle.abort()
-            return result
+                reaching_task.set_state(TaskState.FAILED)
+                result = GraspObject.Result()
+                result.error_code = GraspObject.Result.UNKNOWN
+                if goal_handle.is_active:
+                    goal_handle.abort()
+                return result
+
+        finally:
+            self._set_action_running(False)
 
     # ─────────────────────────────────────────
     #  HandGesture Action
@@ -659,6 +687,12 @@ class HandControl(Node):
         self.get_logger().info(
             f"HandGesture goal received: {goal_request.target_pose_name}"
         )
+
+        if self._get_action_running():
+            self.get_logger().warn(
+                f"An action execute callback is running, GraspObj action rejected."
+            )
+            return GoalResponse.REJECT
 
         if not self._hand.get_hand_online():
             self.get_logger().warn(
@@ -684,6 +718,7 @@ class HandControl(Node):
             and (cur_grasp is None or cur_grasp.is_terminal())
             and (cur_gesture is None or cur_gesture.is_terminal())
         ):
+            self._set_action_running(True)
             return GoalResponse.ACCEPT
         elif (
             (goal_request.target_pose_name == "RELEASE")
@@ -695,6 +730,7 @@ class HandControl(Node):
             and (cur_gesture is None or cur_gesture.is_terminal())
         ):
             """"""
+            self._set_action_running(True)
             return GoalResponse.ACCEPT
         else:
             self.get_logger().info(
@@ -715,58 +751,62 @@ class HandControl(Node):
 
     def _gesture_execute_cb(self, goal_handle):
         """"""
-        # 存取 goal
-        goal = goal_handle.request
-        self.get_logger().info(f"Executing HandGesture: {goal.target_pose_name}")
+        try:
+            # 存取 goal
+            goal = goal_handle.request
+            self.get_logger().info(f"Executing HandGesture: {goal.target_pose_name}")
 
-        # target_pose_name == "RELEASE", 先確認是否有grasping任務執行, 沒有的話, 回報reject
-        # 有grasping任務正在執行的話, 根據現在角度生成target_pose並建立 task
-        # 不是RELEASE的話, 直接根據target_pose_name建立task
+            # target_pose_name == "RELEASE", 先確認是否有grasping任務執行, 沒有的話, 回報reject
+            # 有grasping任務正在執行的話, 根據現在角度生成target_pose並建立 task
+            # 不是RELEASE的話, 直接根據target_pose_name建立task
 
-        gesture_task = None
-        if goal.target_pose_name == "RELEASE":
-            grasping_task = self._get_current_grasping_task()
-            if grasping_task is None or grasping_task.is_terminal():
-                self.get_logger().info(
-                    "Non-expected event occured, HandGesture 'RELEASE' aborted for no grasping_task running."
-                )
-                result = ExecuteHandGesture.Result()
-                result.error_code = ExecuteHandGesture.Result.UNKNOWN
-                goal_handle.abort()
-                return result
+            gesture_task = None
+            if goal.target_pose_name == "RELEASE":
+                grasping_task = self._get_current_grasping_task()
+                if grasping_task is None or grasping_task.is_terminal():
+                    self.get_logger().info(
+                        "Non-expected event occured, HandGesture 'RELEASE' aborted for no grasping_task running."
+                    )
+                    result = ExecuteHandGesture.Result()
+                    result.error_code = ExecuteHandGesture.Result.UNKNOWN
+                    goal_handle.abort()
+                    return result
+                else:
+                    """"""
+                    grasping_task.stop_grasping(
+                        TaskState.DONE
+                    )  # 只有收到放開指令時, grasp task才會是以Done形式結束
+                    self._set_sensor_mode("IDLE")
+
+                    gesture_motion: dict[FingerID, dict[JointID, JointTrajectory]] = {}
+                    for fid in grasping_task.fingers_list:
+                        finger = self._hand.get_finger_state(fid)
+                        gesture_motion[fid] = {}
+                        for joint_id, joint_state in finger.joint.items():
+                            # self.get_logger().info(
+                            #     f"finger {fid},joint {joint_id},angle {joint_state.angle}"
+                            # )
+                            gesture_motion[fid][joint_id] = JointTrajectory(
+                                pos=[joint_state.angle * 0.9], vel=[0.0], time=[1.5]
+                            )
+
+                    gesture_task = GestureTask(
+                        logger=self.get_logger(),
+                        robot_hand=self._hand,
+                        target_pose_name=goal.target_pose_name,
+                        motion=gesture_motion,
+                    )
             else:
-                """"""
-                grasping_task.stop_grasping(
-                    TaskState.DONE
-                )  # 只有收到放開指令時, grasp task才會是以Done形式結束
-                self._set_sensor_mode("IDLE")
-
-                gesture_motion: dict[FingerID, dict[JointID, JointTrajectory]] = {}
-                for fid in grasping_task.fingers_list:
-                    finger = self._hand.get_finger_state(fid)
-                    gesture_motion[fid] = {}
-                    for joint_id, joint_state in finger.joint.items():
-                        # self.get_logger().info(
-                        #     f"finger {fid},joint {joint_id},angle {joint_state.angle}"
-                        # )
-                        gesture_motion[fid][joint_id] = JointTrajectory(
-                            pos=[joint_state.angle * 0.9], vel=[0.0], time=[1.5]
-                        )
-
                 gesture_task = GestureTask(
                     logger=self.get_logger(),
                     robot_hand=self._hand,
                     target_pose_name=goal.target_pose_name,
-                    motion=gesture_motion,
                 )
-        else:
-            gesture_task = GestureTask(
-                logger=self.get_logger(),
-                robot_hand=self._hand,
-                target_pose_name=goal.target_pose_name,
-            )
 
-        return self._execute_gesture_phase(goal_handle, gesture_task)
+            return self._execute_gesture_phase(goal_handle, gesture_task)
+
+        finally:
+            self._set_action_running(False)
 
     # ─────────────────────────────────────────
     #  Other func.
@@ -1120,6 +1160,13 @@ class HandControl(Node):
         for finger_id in FingerID:
             self._hand.set_finger_mode(finger_id, FingerMode.IDLE)
             self._hand.set_mode_trigger({finger_id: True})
+
+        self._hand.set_finger_state_resp_freq(
+            {fid: False for fid in FingerID}, self.FINGER_FDK_HZ
+        )
+        self._hand.set_joint_state_resp_freq(
+            {fid: False for fid in FingerID}, self.JOINT_FDK_HZ
+        )
 
         # 停止 Force Timer
         grasping_task = self._get_current_grasping_task()

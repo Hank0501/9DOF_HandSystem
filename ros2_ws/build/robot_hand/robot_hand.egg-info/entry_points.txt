@@ -1,4 +1,0 @@
-[console_scripts]
-hand_control = robot_hand.hand_ctrl_node:main
-sensor = robot_hand.sensor_node:main
-
