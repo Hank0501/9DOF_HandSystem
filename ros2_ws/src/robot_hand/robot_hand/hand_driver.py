@@ -35,26 +35,30 @@ class JointID(IntEnum):
 
 class CANID(IntEnum):
     # CAN Frame ID 定義
+    CANID_PING = 0
     CANID_FINGER_MODE = 1
     CANID_FINGER_MODE_TRIG = 2
     CANID_JOINT_POS_CMD = 3
     CANID_JOINT_POS_CMD_ENABLE = 4
-    CANID_FINGER_CONT_INFO = 5
-    CANID_FINGER_FORCE_CMD = 6
-    CANID_FINGER_TORQUE_CMD = 7
-    CANID_FINGER_WRENCH_CMD_TRIG = 8
-    CANID_GRAV_IN_PALM = 9
-    CANID_SETTING_STALLED_PARAM = 10
-    CANID_SETTING_RESP_FINGER_STATE = 11
-    CANID_SETTING_RESP_JOINT_STATE = 12
-    CANID_SETTING_RESP_TFPSENS = 13
-    CANID_CLEAR_WARNING = 14
+    CANID_FINGER_CONT_INFO_TRAN = 5
+    CANID_FINGER_CONT_INFO_ROT = 6
+    CANID_FINGER_FORCE_CMD = 7
+    CANID_FINGER_TORQUE_CMD = 8
+    CANID_FINGER_WRENCH_CMD_TRIG = 9
+    CANID_GRAV_IN_PALM = 10
+    CANID_SETTING_STALLED_PARAM = 11
+    CANID_SETTING_RESP_FINGER_STATE = 12
+    CANID_SETTING_RESP_JOINT_STATE = 13
+    CANID_SETTING_RESP_TFPSENS = 14
+    CANID_CLEAR_WARNING = 15
 
-    CAN_ID_RESP_BASE = 100
+    CANID_RESP_BASE = 100
 
-    CANID_FINGER_STATE_RESP = 101
-    CANID_JOINT_STATE_RESP = 102
-    CANID_TF_PSENS_RESP = 103
+    CANID_PING_RESP = 101
+    CANID_FINGER_STATE_RESP = 102
+    CANID_JOINT_STATE_RESP = 103
+    CANID_TF_PSENS_TRAN_RESP = 104
+    CANID_TF_PSENS_ROT_RESP = 105
 
 
 class CANDataResolution:
@@ -64,8 +68,8 @@ class CANDataResolution:
     CAN_POS_RESOLUTION = 0.001534
     CAN_VEL_RESOLUTION = 0.024
     CAN_TAUM_RESOLUTION = 4.0
-    CAN_TF_TRANS_RESOLUTION = 2.0
-    CAN_TF_ROT_RESOLUTION = 0.02464
+    CAN_TF_TRANS_RESOLUTION = 0.05
+    CAN_TF_ROT_RESOLUTION = 0.001
     CAN_GRAV_RESOLUTION = 0.001
     CAN_UNIT_BYTE_RESOLUTION = 1 / 255.0
     CAN_RESP_FREQ_RESOLUTION = 1.0
@@ -105,12 +109,12 @@ class FingerState:
 
     tf_PSens: np.ndarray = field(
         default_factory=lambda: np.array([0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0])
-    )  # [x, y, z, qw, qx, qy, qz], in mm and dimensionless
+    )  # [x, y, z, qw, qx, qy, qz], in m and dimensionless
     resp_switch: dict[CANID, bool] = field(
         default_factory=lambda: {
             CANID.CANID_FINGER_STATE_RESP: True,
             CANID.CANID_JOINT_STATE_RESP: False,
-            CANID.CANID_TF_PSENS_RESP: False,
+            CANID.CANID_TF_PSENS_TRAN_RESP: False,
         }
     )
 
@@ -156,6 +160,10 @@ class RobotHand:
 
         self._send_lock = threading.Lock()  # 專門保護CAN發送
 
+         # ── Ping 機制 ──────────────────────────
+        self._ping_event = threading.Event()
+        self._ping_lock = threading.Lock()  # 避免多執行緒同時呼叫 ping() 互相干擾
+
         # self._sock = socket.socket(socket.PF_CAN, socket.SOCK_RAW, socket.CAN_RAW)
         # self._sock.bind((can_channel,))
         # self._sock.settimeout(1.0)
@@ -177,7 +185,7 @@ class RobotHand:
 
             return None
 
-    def can_send_frame(self, can_id: int, data: list):
+    def can_send_frame(self, can_id: int, data: list)->bool:
         with self._send_lock:
             try:
                 msg = can.Message(
@@ -193,16 +201,29 @@ class RobotHand:
 
     # ── 狀態更新（由CAN read thread呼叫）──────
 
-    def update_from_can(self, can_id: int, data: bytearray):
+    def update_from_can(self, can_id: int, data: bytearray) -> bool:
         """解析STM回傳的CAN封包，更新對應手指狀態"""
-        if can_id <= CANID.CAN_ID_RESP_BASE:
-            return
+        if can_id <= CANID.CANID_RESP_BASE:
+            return False
+        
+        if can_id == CANID.CANID_PING_RESP:
+            # ping 只代表 CAN link 通了，不代表已完成初始化，
+            # 是否 set_hand_online 交給呼叫端(HandControl)決定
+            self._ping_event.set()
+            return True
+
         if can_id == CANID.CANID_FINGER_STATE_RESP:
             self._update_finger_state(data)
         elif can_id == CANID.CANID_JOINT_STATE_RESP:
             self._update_joint_state(data)
-        elif can_id == CANID.CANID_TF_PSENS_RESP:
-            self._update_tf_PSens(data)
+        elif can_id == CANID.CANID_TF_PSENS_TRAN_RESP:
+            self._update_tf_PSens_tran(data)
+        elif can_id == CANID.CANID_TF_PSENS_ROT_RESP:
+            self._update_tf_PSens_rot(data)
+
+        # 有收到這幾個state resp才算初始化成功的online, 所以運行中機器手按了reset後也會被視作斷線而觸發ping
+        self.set_hand_online(True)
+        return True
 
     def _update_finger_state(self, data: bytearray):
         """解析CAN封包,更新對應手指狀態"""
@@ -275,7 +296,7 @@ class RobotHand:
                     f"Received joint state for unknown finger ID: {finger_id}"
                 )
 
-    def _update_tf_PSens(self, data: bytearray):
+    def _update_tf_PSens_tran(self, data: bytearray):
         """解析CAN封包,更新tf_PSens"""
         if len(data) < 8:
             self.logger.warning("Invalid TF PSens response length")
@@ -286,38 +307,112 @@ class RobotHand:
             self.logger.warning(f"Unknown finger_id: {data[0]}")
             return
 
-        tf_x = self._one_byte_to_float(
-            data[1], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        tf_x = self._two_bytes_to_float(
+            data[1], data[2], CANDataResolution.CAN_TF_TRANS_RESOLUTION
         )
-        tf_y = self._one_byte_to_float(
-            data[2], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        tf_y = self._two_bytes_to_float(
+            data[3], data[4], CANDataResolution.CAN_TF_TRANS_RESOLUTION
         )
-        tf_z = self._one_byte_to_float(
-            data[3], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
-        )
-
-        tf_roll = self._one_byte_to_float(
-            data[4], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        tf_z = self._two_bytes_to_float(
+            data[5], data[6], CANDataResolution.CAN_TF_TRANS_RESOLUTION
         )
 
-        tf_pitch = self._one_byte_to_float(
-            data[5], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
-        )
+        # tf_x = self._one_byte_to_float(
+        #     data[1], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        # )
+        # tf_y = self._one_byte_to_float(
+        #     data[2], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        # )
+        # tf_z = self._one_byte_to_float(
+        #     data[3], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        # )
 
-        tf_yaw = self._one_byte_to_float(
-            data[6], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
-        )
+        # tf_roll = self._one_byte_to_float(
+        #     data[4], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        # )
 
-        poseular = np.array([tf_x, tf_y, tf_z, tf_yaw, tf_pitch, tf_roll])
-        # self.logger.debug(f"tf_PSens of finger {finger_id} :  {pose_eular}")
-        T = tr.poseuler_to_hmat(poseular, "ZYX")
+        # tf_pitch = self._one_byte_to_float(
+        #     data[5], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        # )
+
+        # tf_yaw = self._one_byte_to_float(
+        #     data[6], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        # )
+
+        # poseular = np.array([tf_x, tf_y, tf_z, tf_yaw, tf_pitch, tf_roll])
+        # # self.logger.debug(f"tf_PSens of finger {finger_id} :  {pose_eular}")
+        # T = tr.poseuler_to_hmat(poseular, "ZYX")
 
         with self._lock:
             if finger_id in self.fingers:
                 fs = self.fingers[finger_id]
-                pos, quat = tr.hmat_to_pos_quat(T)
-                fs.tf_PSens = np.concatenate([pos, quat])
-                fs.resp_switch[CANID.CANID_TF_PSENS_RESP] = True  # 收到就立起來
+                # pos, quat = tr.hmat_to_pos_quat(T)
+                # fs.tf_PSens = np.concatenate([pos, quat])
+                fs.tf_PSens[0] = tf_x/1000 # in m
+                fs.tf_PSens[1] = tf_y/1000 # in m
+                fs.tf_PSens[2] = tf_z/1000 # in m
+                fs.resp_switch[CANID.CANID_TF_PSENS_TRAN_RESP] = True  # 收到就立起來
+            else:
+                self.logger.warning(
+                    f"Received tf_PSens for unknown finger ID: {finger_id}"
+                )
+
+    def _update_tf_PSens_rot(self, data: bytearray):
+        """解析CAN封包,更新tf_PSens"""
+        if len(data) < 8:
+            self.logger.warning("Invalid TF PSens response length")
+            return
+        try:
+            finger_id = FingerID(data[0])
+        except ValueError:
+            self.logger.warning(f"Unknown finger_id: {data[0]}")
+            return
+
+        tf_roll = self._two_bytes_to_float(
+            data[1], data[2], CANDataResolution.CAN_TF_ROT_RESOLUTION
+        )
+        tf_pitch = self._two_bytes_to_float(
+            data[3], data[4], CANDataResolution.CAN_TF_ROT_RESOLUTION
+        )
+        tf_yaw = self._two_bytes_to_float(
+            data[5], data[6], CANDataResolution.CAN_TF_ROT_RESOLUTION
+        )
+
+        # tf_x = self._one_byte_to_float(
+        #     data[1], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        # )
+        # tf_y = self._one_byte_to_float(
+        #     data[2], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        # )
+        # tf_z = self._one_byte_to_float(
+        #     data[3], CANDataResolution.CAN_TF_TRANS_RESOLUTION, True
+        # )
+
+        # tf_roll = self._one_byte_to_float(
+        #     data[4], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        # )
+
+        # tf_pitch = self._one_byte_to_float(
+        #     data[5], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        # )
+
+        # tf_yaw = self._one_byte_to_float(
+        #     data[6], CANDataResolution.CAN_TF_ROT_RESOLUTION, True
+        # )
+
+        eular = np.array([tf_yaw, tf_pitch, tf_roll])
+        quat = tr.euler_to_quat(eular, "ZYX")
+
+        with self._lock:
+            if finger_id in self.fingers:
+                fs = self.fingers[finger_id]
+                # pos, quat = tr.hmat_to_pos_quat(T)
+                # fs.tf_PSens = np.concatenate([pos, quat])
+                fs.tf_PSens[3] = quat[0]  # qw
+                fs.tf_PSens[4] = quat[1]  # qx
+                fs.tf_PSens[5] = quat[2]  # qy
+                fs.tf_PSens[6] = quat[3]  # qz
+                fs.resp_switch[CANID.CANID_TF_PSENS_TRAN_RESP] = True  # 收到就立起來
             else:
                 self.logger.warning(
                     f"Received tf_PSens for unknown finger ID: {finger_id}"
@@ -348,6 +443,29 @@ class RobotHand:
         """"""
         with self._lock:
             return all(self.fingers[fid].traj_done for fid in finger_ids)
+
+    def reset_traj_done(self, finger_ids: list[FingerID]):
+        """在觸發新軌跡前呼叫，避免殘留上次動作的 traj_done=True"""
+        with self._lock:
+            for fid in finger_ids:
+                self.fingers[fid].traj_done = False
+
+
+    # ── Ping 指令 ─────────────────────────────
+    def ping(self, timeout: float = 0.5) -> bool:
+        """
+        主動送出 ping,並等待機器手回應 pong
+        thread-safe,可在任意執行緒呼叫(watchdog timer / 建構子)。
+        依賴 _can_read_loop 持續在背景讀取 CAN frame 並呼叫 update_from_can()。
+        """
+        with self._ping_lock:
+            self._ping_event.clear()
+            if not self.can_send_frame(
+                can_id=CANID.CANID_PING,
+                data=[0, 0, 0, 0, 0, 0, 0, 0],
+            ):
+                return False
+            return self._ping_event.wait(timeout)
 
     # ── 控制命令 ──────────────────────────────
 
@@ -424,30 +542,64 @@ class RobotHand:
         pitch: float,
         yaw: float,
     ):
-        """in rad"""
+        """in m, rad and ZYX order"""
         wrench_byte = 0
         for i, flag in enumerate(reversed(wrench_basis)):
             if flag:
                 wrench_byte |= 1 << i
 
-        x_byte = self._float_to_byte(x, CANDataResolution.CAN_TF_TRANS_RESOLUTION)
-        y_byte = self._float_to_byte(y, CANDataResolution.CAN_TF_TRANS_RESOLUTION)
-        z_byte = self._float_to_byte(z, CANDataResolution.CAN_TF_TRANS_RESOLUTION)
-        roll_byte = self._float_to_byte(roll, CANDataResolution.CAN_TF_ROT_RESOLUTION)
-        pitch_byte = self._float_to_byte(pitch, CANDataResolution.CAN_TF_ROT_RESOLUTION)
-        yaw_byte = self._float_to_byte(yaw, CANDataResolution.CAN_TF_ROT_RESOLUTION)
+        # x_byte = self._float_to_byte(x, CANDataResolution.CAN_TF_TRANS_RESOLUTION)
+        # y_byte = self._float_to_byte(y, CANDataResolution.CAN_TF_TRANS_RESOLUTION)
+        # z_byte = self._float_to_byte(z, CANDataResolution.CAN_TF_TRANS_RESOLUTION)
+        # roll_byte = self._float_to_byte(roll, CANDataResolution.CAN_TF_ROT_RESOLUTION)
+        # pitch_byte = self._float_to_byte(pitch, CANDataResolution.CAN_TF_ROT_RESOLUTION)
+        # yaw_byte = self._float_to_byte(yaw, CANDataResolution.CAN_TF_ROT_RESOLUTION)
+
+        # translation in mm
+        x_msb, x_lsb = self._float_to_2bytes(
+            x*1000.0, CANDataResolution.CAN_TF_TRANS_RESOLUTION
+        )
+        y_msb, y_lsb = self._float_to_2bytes(
+            y*1000.0, CANDataResolution.CAN_TF_TRANS_RESOLUTION
+        )
+        z_msb, z_lsb = self._float_to_2bytes(
+            z*1000.0, CANDataResolution.CAN_TF_TRANS_RESOLUTION
+        )
+        roll_msb, roll_lsb = self._float_to_2bytes(
+            roll, CANDataResolution.CAN_TF_ROT_RESOLUTION
+        )
+        pitch_msb, pitch_lsb = self._float_to_2bytes(
+            pitch, CANDataResolution.CAN_TF_ROT_RESOLUTION
+        )
+        yaw_msb, yaw_lsb = self._float_to_2bytes(
+            yaw, CANDataResolution.CAN_TF_ROT_RESOLUTION
+        )
 
         self.can_send_frame(
-            can_id=CANID.CANID_FINGER_CONT_INFO,
+            can_id=CANID.CANID_FINGER_CONT_INFO_TRAN,
             data=[
                 finger_id,
                 wrench_byte,
-                x_byte,
-                y_byte,
-                z_byte,
-                roll_byte,
-                pitch_byte,
-                yaw_byte,
+                x_lsb,
+                x_msb,
+                y_lsb,
+                y_msb,
+                z_lsb,
+                z_msb,
+            ],
+        )
+
+        self.can_send_frame(
+            can_id=CANID.CANID_FINGER_CONT_INFO_ROT,
+            data=[
+                finger_id,
+                wrench_byte,
+                roll_lsb,
+                roll_msb,
+                pitch_lsb,
+                pitch_msb,
+                yaw_lsb,
+                yaw_msb,
             ],
         )
 
@@ -605,19 +757,19 @@ class RobotHand:
         # 先取得原狀態
         with self._lock:
             for fid, finger_state in self.fingers.items():
-                if finger_state.resp_switch[CANID.CANID_TF_PSENS_RESP]:
+                if finger_state.resp_switch[CANID.CANID_TF_PSENS_TRAN_RESP]:
                     switch |= 1 << int(fid)
             # 更改為新狀態
             for fid, active in switch_dict.items():
                 if active:
                     switch |= 1 << int(fid)
                     self.fingers[fid].resp_switch[
-                        CANID.CANID_TF_PSENS_RESP
+                        CANID.CANID_TF_PSENS_TRAN_RESP
                     ] = True  # 直接更新狀態
                 else:
                     switch &= ~(1 << int(fid))  # 清除對應 bit
                     self.fingers[fid].resp_switch[
-                        CANID.CANID_TF_PSENS_RESP
+                        CANID.CANID_TF_PSENS_TRAN_RESP
                     ] = False  # 直接更新狀態
 
         frequency = self._float_to_byte(

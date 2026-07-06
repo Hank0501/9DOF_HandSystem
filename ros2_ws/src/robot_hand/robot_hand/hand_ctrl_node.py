@@ -62,7 +62,7 @@ class HandControl(Node):
     # )  # x, y, z, yaw, pitch, roll
 
     POSEULAR_FANUC_FLANGE_PALM = np.array(
-        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        [-0.0245, 0.09775, 0.066, 0.0, 0.0, 0.0]
     )  # x, y, z, yaw, pitch, roll
 
     def __init__(self):
@@ -91,12 +91,27 @@ class HandControl(Node):
         # ── RobotHand ────────────────────────
         # ─────────────────────────────────────────────
         self._hand = RobotHand(logger=self.get_logger())
-        self._hand.set_finger_state_resp_freq(
-            {fid: True for fid in FingerID}, self.FINGER_FDK_HZ
-        )
-        self._hand.set_joint_state_resp_freq(
-            {fid: True for fid in FingerID}, self.JOINT_FDK_HZ
-        )
+
+        # 保護 reinit 過程不被 watchdog 重入
+        self._reinit_lock = threading.Lock()
+
+        # ── CAN Read 執行緒 ───────────────────
+        # ─────────────────────────────────────────────
+        self._can_running = True
+        # daemon為true, python 要退出時不會等這條執行緒做完
+        self._can_thread = threading.Thread(target=self._can_read_loop, daemon=True)
+        self._can_thread.start()
+
+        # 開機當下嘗試一次同步 ping：
+        #   手已開（手開了才開RPi）→ ping 成功 → 直接初始化
+        #   手還沒開（RPi先開）    → ping 失敗 → 交給 watchdog timer 持續等待
+        if self._hand.ping(timeout=0.5):
+            self.robot_hand_init()
+            self._hand.set_hand_online(True)
+            self.get_logger().info("Robot hand detected, initialized at startup.")
+        else:
+            self._hand.set_hand_online(False)
+            self.get_logger().warn("Robot hand not detected at startup, waiting for link...")
 
         # ── Sensor Subsciber ──────────────────────
         # ─────────────────────────────────────────────
@@ -213,14 +228,14 @@ class HandControl(Node):
             callback_group=self._cb_group,
         )
 
-        # ── CAN Read 執行緒 ───────────────────
-        # ─────────────────────────────────────────────
-        self._can_running = True
-        # daemon為true, python 要退出時不會等這條執行緒做完
-        self._can_thread = threading.Thread(target=self._can_read_loop, daemon=True)
-        self._can_thread.start()
+        # 定期檢查機器手連線狀態；離線時主動 ping，偵測到上線就重新初始化
+        self._link_watchdog_timer = self.create_timer(
+            1.5,  # 1Hz 就夠，太快容易和CAN bus其他流量搶頻寬
+            self._link_watchdog_cb,
+            callback_group=self._cb_group,
+        )
 
-        self.get_logger().info("hand control node ready.")
+        # self.get_logger().info("hand control node ready.")
 
     # ─────────────────────────────────────────
     #  Function to Safely Acquire Shared-variables
@@ -264,6 +279,7 @@ class HandControl(Node):
     def _set_action_running(self, val):
         with self._action_lock:
             self._is_action_running = val
+        # time.sleep(1.0)
 
     # ─────────────────────────────────────────
     #  CAN Read Loop（獨立執行緒，blocking）
@@ -280,26 +296,18 @@ class HandControl(Node):
             result = self._hand.can_read_frame()
             if result is not None:
                 last_recv_time = time.time()
-                if not self._hand.get_hand_online():
-                    self._hand.set_hand_online(True)
-                    self.get_logger().info("Robot hand back to online.")
                 can_id, data = result
                 self._hand.update_from_can(can_id, data)
             else:
-                if time.time() - last_recv_time > self.OFFLINE_TIMEOUT:
-                    if self._hand.get_hand_online():
-                        self.get_logger().error(f"Robot hand offline.")
-                        grasping_task = self._get_current_grasping_task()
-                        if grasping_task is not None:
-                            grasping_task.stop_grasping(TaskState.FAILED)
-                        self._set_sensor_mode("IDLE")
-                    else:
-                        # 從未上線
-                        self.get_logger().error(
-                            "Robot hand never came online (CAN timeout)."
-                        )
+                if (self._hand.get_hand_online() and time.time() - last_recv_time > self.OFFLINE_TIMEOUT):
+                    self.get_logger().error("Robot hand offline (CAN timeout).")
+                    grasping_task = self._get_current_grasping_task()
+                    if grasping_task is not None:
+                        grasping_task.stop_grasping(TaskState.FAILED)
+                    self._set_sensor_mode("IDLE")
                     self._hand.set_hand_online(False)
-                    return
+                    # 注意：不 return，讓 loop 繼續跑，
+                    # 等 watchdog ping 成功後會呼叫 robot_hand_init() 重新初始化
 
     # ─────────────────────────────────────────
     #  Sensor Callback (OK)
@@ -320,15 +328,15 @@ class HandControl(Node):
         for fid in FingerID:
             finger = self._hand.get_finger_state(fid)
 
-            if finger.resp_switch[CANID.CANID_TF_PSENS_RESP]:
+            if finger.resp_switch[CANID.CANID_TF_PSENS_TRAN_RESP]:
                 # 只推送有開啟CANID_TF_PSENS_RESP功能的手指的 tf_PSens
                 t = TransformStamped()
                 t.header.stamp = self.get_clock().now().to_msg()
                 t.header.frame_id = "palm"
                 t.child_frame_id = SENSOR_FRAME_MAP.get(fid)
-                t.transform.translation.x = finger.tf_PSens[0] / 1000  # x in m
-                t.transform.translation.y = finger.tf_PSens[1] / 1000  # y in m
-                t.transform.translation.z = finger.tf_PSens[2] / 1000  # z in m
+                t.transform.translation.x = finger.tf_PSens[0]  # x in m
+                t.transform.translation.y = finger.tf_PSens[1]  # y in m
+                t.transform.translation.z = finger.tf_PSens[2]  # z in m
                 t.transform.rotation.w = finger.tf_PSens[3]  # qw
                 t.transform.rotation.x = finger.tf_PSens[4]  # qx
                 t.transform.rotation.y = finger.tf_PSens[5]  # qy
@@ -851,11 +859,12 @@ class HandControl(Node):
         time.sleep(2.0)  # 此等待是為了讓有效sensor資料先抓到(測試時用)
 
         # 同步觸發軌跡命令
+        self._hand.reset_traj_done(reaching_task.fingers_list)
         reaching_task.start_motion()
         reaching_task.set_state(TaskState.POS_MOVING)
 
         # 此等待是為了避免馬上進入下面的判斷, 因為這時回傳的軌跡進度可能是舊的
-        time.sleep(0.5)
+        # time.sleep(0.5)
 
         period = 1.0 / self.TASK_UPDATE_HZ
 
@@ -1032,6 +1041,7 @@ class HandControl(Node):
             return result
 
         # 觸發軌跡
+        self._hand.reset_traj_done(gesture_task.fingers_list)
         gesture_task.start_motion()
         gesture_task.set_state(TaskState.POS_MOVING)
 
@@ -1068,6 +1078,7 @@ class HandControl(Node):
             ]
             is_stalled = any(s > self.STALL_THRESHOLD for s in stall_levels)
             traj_done = self._hand.is_all_traj_done(gesture_task.fingers_list)
+            # print(f"traj_done: {traj_done}")
 
             if traj_done:
                 self.get_logger().info("Gesture task successful")
@@ -1151,28 +1162,83 @@ class HandControl(Node):
         t.transform.rotation.z = quat[3]
         self._static_broadcaster.sendTransform(t)
 
-    # ─────────────────────────────────────────
-    #  shutdown func.
-    # ─────────────────────────────────────────
-    def shutdown(self):
-        print("Shutting down HandControl node...")
-        # 對機器手發出 idle 指示
+    def robot_hand_init(self):
         for finger_id in FingerID:
             self._hand.set_finger_mode(finger_id, FingerMode.IDLE)
             self._hand.set_mode_trigger({finger_id: True})
 
         self._hand.set_finger_state_resp_freq(
-            {fid: False for fid in FingerID}, self.FINGER_FDK_HZ
+            {fid: True for fid in FingerID}, self.FINGER_FDK_HZ
         )
         self._hand.set_joint_state_resp_freq(
-            {fid: False for fid in FingerID}, self.JOINT_FDK_HZ
+            {fid: True for fid in FingerID}, self.JOINT_FDK_HZ
         )
+        self._hand.set_tf_PSens_resp_freq(
+            {fid: False for fid in FingerID}, 0.0
+        )
+
+    def robot_hand_deinit(self):
+        for finger_id in FingerID:
+            self._hand.set_finger_mode(finger_id, FingerMode.IDLE)
+            self._hand.set_mode_trigger({finger_id: True})
+
+        self._hand.set_finger_state_resp_freq(
+            {fid: False for fid in FingerID}, 0.0
+        )
+        self._hand.set_joint_state_resp_freq(
+            {fid: False for fid in FingerID}, 0.0
+        )
+        self._hand.set_tf_PSens_resp_freq(
+            {fid: False for fid in FingerID}, 0.0
+        )
+
+    def _link_watchdog_cb(self):
+        """
+        離線時持續 ping,一旦 ping 成功就重新初始化機器手。
+        涵蓋兩種情境：
+        1. RPi 先開機，等手上線
+        2. 運行中手斷線後又重新上電
+        兩者共用同一套 reinit 邏輯，_reinit_lock 避免 watchdog 重入時重複 init。
+        """
+        if self._hand.get_hand_online():
+            return  # 在線時的斷線判斷交給 _can_read_loop 的 timeout 機制
+
+        if not self._reinit_lock.acquire(blocking=False):
+            return  # 上一輪 reinit 還沒跑完，這輪先跳過
+
+        try:
+            if self._hand.ping(timeout=0.5):
+                self.get_logger().info("Hand ping succeeded, reinitializing...")
+                self.robot_hand_init()
+                self._hand.set_hand_online(True)
+                self.get_logger().info("Robot hand back online after reinit.")
+        finally:
+            self._reinit_lock.release()
+
+    # ─────────────────────────────────────────
+    #  shutdown func.
+    # ─────────────────────────────────────────
+    def shutdown(self):
+        print("Shutting down HandControl node...")
+        # # 對機器手發出 idle 指示
+        # for finger_id in FingerID:
+        #     self._hand.set_finger_mode(finger_id, FingerMode.IDLE)
+        #     self._hand.set_mode_trigger({finger_id: True})
+
+        # self._hand.set_finger_state_resp_freq(
+        #     {fid: False for fid in FingerID}, self.FINGER_FDK_HZ
+        # )
+        # self._hand.set_joint_state_resp_freq(
+        #     {fid: False for fid in FingerID}, self.JOINT_FDK_HZ
+        # )
 
         # 停止 Force Timer
         grasping_task = self._get_current_grasping_task()
         if grasping_task is not None:
             #     grasping_task.set_force_ctrl_active(False)
             grasping_task.stop_grasping(TaskState.FAILED)
+        
+        self.robot_hand_deinit()
 
         # 關閉 CAN read 執行緒（daemon=True 所以主程式結束會自動死，但明確 join 比較乾淨）
         self._can_running = False
@@ -1194,20 +1260,20 @@ def main(args=None):
     executor = MultiThreadedExecutor()
     executor.add_node(hand_control)
 
-    # 等待機器手上線，最多等 OFFLINE_TIMEOUT 秒
-    hand_control.get_logger().info("Waiting for robot hand to come online...")
-    t_start = time.time()
-    while not hand_control._hand.get_hand_online():
-        if time.time() - t_start > HandControl.OFFLINE_TIMEOUT:
-            hand_control.get_logger().error(
-                "Robot hand did not come online, shutting down."
-            )
-            hand_control.shutdown()
-            hand_control.destroy_node()
-            rclpy.shutdown()
-            return
-        time.sleep(0.1)
-    hand_control.get_logger().info("Robot hand online, starting node.")
+    # # 等待機器手上線，最多等 OFFLINE_TIMEOUT 秒
+    # hand_control.get_logger().info("Waiting for robot hand to come online...")
+    # t_start = time.time()
+    # while not hand_control._hand.get_hand_online():
+    #     if time.time() - t_start > HandControl.OFFLINE_TIMEOUT:
+    #         hand_control.get_logger().error(
+    #             "Robot hand did not come online, shutting down."
+    #         )
+    #         hand_control.shutdown()
+    #         hand_control.destroy_node()
+    #         rclpy.shutdown()
+    #         return
+    #     time.sleep(0.1)
+    # hand_control.get_logger().info("Robot hand online, starting node.")
 
     try:
         executor.spin()

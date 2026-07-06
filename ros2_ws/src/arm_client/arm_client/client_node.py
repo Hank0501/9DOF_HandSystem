@@ -26,7 +26,7 @@ from dm_robotics.transformations import transformations as tr
 
 # 指令對應表：輸入字串 → (command_code, max_effort)
 GRASPOBJ_COMMAND_MAP = {
-    "a1": ("CONNECTOR_A", 8.0),
+    "a1": ("CONNECTOR_A", 2.0),
     "a2": ("FAN", 4.0),
 }
 
@@ -102,13 +102,13 @@ class ArmInteractiveClient(Node):
             try:
                 user_input = input(">> ").strip().lower()
                 print(repr(user_input))
+                # print(f"busy : {self._getbusy()}")
             except EOFError:
                 break
 
-            with self._busy_lock:
-                if self._busy:
-                    print("[忙碌中] 等待上一個 goal 完成，請稍後再試")
-                    continue
+            if self._getbusy():
+                print("[忙碌中] 等待上一個 goal 完成，請稍後再試")
+                continue
 
             if (
                 user_input not in GRASPOBJ_COMMAND_MAP
@@ -137,6 +137,11 @@ class ArmInteractiveClient(Node):
     def _set_busy(self, value: bool):
         with self._busy_lock:
             self._busy = value
+        # time.sleep(1.0)
+
+    def _getbusy(self):
+        with self._busy_lock:
+            return self._busy
 
     # ------------------------------------------------------------------ #
     #  GraspObject Action 發送流程
@@ -155,6 +160,7 @@ class ArmInteractiveClient(Node):
 
     def _grasp_obj_goalResp_cb(self, future):
         goal_handle = future.result()
+        print(f"goal_handle accept : {goal_handle.accepted}")
         if not goal_handle.accepted:
             self.get_logger().warn(" Goal of'grasp_object' rejected by server")
             self._set_busy(False)  # 釋放，讓使用者可以再試
@@ -205,6 +211,7 @@ class ArmInteractiveClient(Node):
     def _hand_gest_goalResp_cb(self, future):
         """"""
         goal_handle = future.result()
+        print(f"goal_handle accept : {goal_handle.accepted}")
         if not goal_handle.accepted:
             self.get_logger().warn(" Goal of'execute_hand_gesture' rejected by server")
             self._set_busy(False)  # 釋放，讓使用者可以再試
@@ -286,7 +293,7 @@ class ArmInteractiveClient(Node):
         except Exception as e:
             self.get_logger().warn(f"lookup_transform 失敗: {e}")
 
-    def _wait_and_print_check_hand(self, wait_sec: float = 3.0):
+    def _wait_and_print_check_hand(self, wait_sec: float = 0.0):
         time.sleep(wait_sec)
         STATE_MAP = {
             CheckHand.NONE: "NONE",

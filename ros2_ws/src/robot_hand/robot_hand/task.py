@@ -446,9 +446,9 @@ class GraspingTask(BaseTask):
                 return  # 整個這次力控 cycle 跳過，等下次 timer 重試
 
             # ── 平移 ──
-            tx = transform.transform.translation.x
-            ty = transform.transform.translation.y
-            tz = transform.transform.translation.z
+            tx = transform.transform.translation.x # in m
+            ty = transform.transform.translation.y # in m
+            tz = transform.transform.translation.z # in m 
             # ── 旋轉（四元數）──
             qx = transform.transform.rotation.x
             qy = transform.transform.rotation.y
