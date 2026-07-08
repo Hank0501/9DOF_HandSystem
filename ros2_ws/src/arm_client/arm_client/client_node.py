@@ -26,7 +26,7 @@ from dm_robotics.transformations import transformations as tr
 
 # 指令對應表：輸入字串 → (command_code, max_effort)
 GRASPOBJ_COMMAND_MAP = {
-    "a1": ("CONNECTOR_A", 2.0),
+    "a1": ("CONNECTOR_A", 6.0),
     "a2": ("FAN", 4.0),
 }
 

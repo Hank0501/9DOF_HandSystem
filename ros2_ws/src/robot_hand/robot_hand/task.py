@@ -140,36 +140,36 @@ REACHING_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]]
     "CONNECTOR_A": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(88.0)],
+                pos=[math.radians(88.5)],
                 vel=[0.0],
-                time=[1.5],
+                time=[2.0],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[0.0, math.radians(51 + 3.0)],  # 41.826
-                vel=[0.0, 0.0],
-                time=[1.5, 3.0],
+                pos=[math.radians(64.69 + 6 + 5)],  # 41.826
+                vel=[0.0],
+                time=[2.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[0.0, math.radians(1.28 + 4.0)],  # 14.667
-                vel=[0.0, 0.0],
-                time=[1.5, 3.30],
+                pos=[math.radians(-18.9 - 1)],  # 14.667
+                vel=[0.0],
+                time=[2.0],
             ),
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(30)],
+                pos=[math.radians(30.8)],
                 vel=[0.0],
-                time=[1.5],
+                time=[2.0],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[0.0, math.radians(65 + 2.0)],  # 78.266
-                vel=[0.0, 0.0],
-                time=[1.5, 3.0],
+                pos=[math.radians(58.3 + 0.5 + 5)],  # 78.266
+                vel=[0.0],
+                time=[2.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[0.0, math.radians(13.01 + 1.5)],  # -4
-                vel=[0.0, 0.0],
-                time=[1.5, 3.0],
+                pos=[math.radians(27.6 - 1)],  # -4
+                vel=[0.0],
+                time=[2.0],
             ),
         },
     }
@@ -391,6 +391,9 @@ class GestureTask(MotionTask):
 
 
 class GraspingTask(BaseTask):
+
+    JOINT_DEVIATION_LIMIT = math.radians(8.0)  # 容許偏差角度, 可依實際測試調整
+
     def __init__(
         self,
         logger,
@@ -407,7 +410,47 @@ class GraspingTask(BaseTask):
         self.hold_effort = hold_effort
         self.force_ctrl_active = False
         self.tf_buffer = tf_buffer
+
+        # ── 關節角度安全網 ──
+        # 記錄 grasping task 建立當下(即 reaching 結束時)的各關節角度,
+        # 作為之後 force control 過程中判斷是否「跑飛」的基準
+        self.reference_angles: dict[FingerID, dict[JointID, float]] = {}
+        self._snapshot_reference_angles()
+
         self.logger.debug("GraspingTask initialized")
+
+    def _snapshot_reference_angles(self):
+        """記錄目前各關節角度作為後續偏差判斷基準"""
+        for fid in self.fingers_list:
+            finger = self.hand.get_finger_state(fid)
+            self.reference_angles[fid] = {
+                jid: joint_state.angle for jid, joint_state in finger.joint.items()
+            }
+        self.logger.debug(
+            f"Grasping reference angles snapshot: {self.reference_angles}"
+        )
+
+    def check_joint_deviation(self) -> bool:
+        """
+        檢查目前關節角度是否偏離 reaching 結束時的角度過多。
+        回傳 True 代表正常,False 代表已超出安全範圍。
+        """
+        for fid in self.fingers_list:
+            finger = self.hand.get_finger_state(fid)
+            ref = self.reference_angles.get(fid, {})
+            for jid, joint_state in finger.joint.items():
+                ref_angle = ref.get(jid)
+                if ref_angle is None:
+                    continue
+                deviation = abs(joint_state.angle - ref_angle)
+                if deviation > self.JOINT_DEVIATION_LIMIT:
+                    self.logger.warn(
+                        f"Joint deviation exceeded: finger={fid}, joint={jid}, "
+                        f"deviation={math.degrees(deviation):.2f} deg "
+                        f"(limit={math.degrees(self.JOINT_DEVIATION_LIMIT):.2f} deg)"
+                    )
+                    return False
+        return True
 
     def set_force_ctrl_active(self, value: bool):
         with self._lock:
@@ -446,9 +489,9 @@ class GraspingTask(BaseTask):
                 return  # 整個這次力控 cycle 跳過，等下次 timer 重試
 
             # ── 平移 ──
-            tx = transform.transform.translation.x # in m
-            ty = transform.transform.translation.y # in m
-            tz = transform.transform.translation.z # in m 
+            tx = transform.transform.translation.x  # in m
+            ty = transform.transform.translation.y  # in m
+            tz = transform.transform.translation.z  # in m
             # ── 旋轉（四元數）──
             qx = transform.transform.rotation.x
             qy = transform.transform.rotation.y
@@ -596,6 +639,16 @@ class GraspingTask(BaseTask):
         if self.is_terminal():
             return
         else:
+            self.set_force_ctrl_active(False)  # 關閉力量命令輸出
+            time.sleep(0.01)
+
+            # 0 力量命令
+            for fid in self.fingers_list:
+                self.hand.set_wrench_f(fid, 0, 0, 0)
+                self.hand.set_wrench_tau(fid, 0, 0, 0)
+            self.hand.set_wrench_trigger({fid: True for fid in self.fingers_list})
+            time.sleep(1.0)
+
             # 切換手指為位控
             for finger_id in self.fingers_list:
                 self.hand.set_finger_mode(finger_id, FingerMode.POS)
@@ -608,7 +661,6 @@ class GraspingTask(BaseTask):
                 {fid: False for fid in self.fingers_list}, 0.0
             )
             time.sleep(0.01)
-            self.set_force_ctrl_active(False)  # 關閉力量命令輸出
             self.set_state(state)
         self.logger.debug("Stop grasping")
 

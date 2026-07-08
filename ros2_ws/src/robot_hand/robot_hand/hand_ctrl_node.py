@@ -47,7 +47,7 @@ class HandControl(Node):
     FORCE_CTRL_HZ = 10.0  # 力量命令計算與發送頻率
     FINGERTIP_FDK_HZ = 10.0  # 末端回傳頻率, 計算力量命令用
     FINGER_FDK_HZ = 2.0  # 手指狀態回傳頻率, 監控用
-    JOINT_FDK_HZ = 1.0  # 關節狀態回傳頻率, 監控用
+    JOINT_FDK_HZ = 4.0  # 關節狀態回傳頻率, 監控用
     GRAVITY_PARAM_HZ = 3.0  # 重力向量傳送頻率
     STALL_THRESHOLD = 0.8
     OFFLINE_TIMEOUT = 3.0  # 機器手斷線最大時間, 超過此時間皆無收到CAN封包視為斷線
@@ -88,6 +88,10 @@ class HandControl(Node):
         self._grav_vec = [0.0, -9.81, 0.0]  # m/s^2, in palm frame, default value
         self._grav_lock = threading.Lock()
 
+        # ── 手臂連線狀態（palm -> wbase tf 是否可查得）──
+        self._arm_online: Optional[bool] = None  # None = 尚未確認過連線狀態
+        self._arm_lock = threading.Lock()
+
         # ── RobotHand ────────────────────────
         # ─────────────────────────────────────────────
         self._hand = RobotHand(logger=self.get_logger())
@@ -111,7 +115,9 @@ class HandControl(Node):
             self.get_logger().info("Robot hand detected, initialized at startup.")
         else:
             self._hand.set_hand_online(False)
-            self.get_logger().warn("Robot hand not detected at startup, waiting for link...")
+            self.get_logger().warn(
+                "Robot hand not detected at startup, waiting for link..."
+            )
 
         # ── Sensor Subsciber ──────────────────────
         # ─────────────────────────────────────────────
@@ -299,7 +305,10 @@ class HandControl(Node):
                 can_id, data = result
                 self._hand.update_from_can(can_id, data)
             else:
-                if (self._hand.get_hand_online() and time.time() - last_recv_time > self.OFFLINE_TIMEOUT):
+                if (
+                    self._hand.get_hand_online()
+                    and time.time() - last_recv_time > self.OFFLINE_TIMEOUT
+                ):
                     self.get_logger().error("Robot hand offline (CAN timeout).")
                     grasping_task = self._get_current_grasping_task()
                     if grasping_task is not None:
@@ -391,6 +400,7 @@ class HandControl(Node):
     # ─────────────────────────────────────────
     def _gravity_cb(self):
         """計算並直接對機器手寫入新的gravity"""
+        self.get_logger().debug("gravity_cb called")
         if not self._hand.get_hand_online():
             return
 
@@ -399,8 +409,21 @@ class HandControl(Node):
                 "palm", "wbase", rclpy.time.Time()
             )
         except Exception as e:
-            self.get_logger().warn(f"gravity tf lookup failed: {e}")
+            with self._arm_lock:
+                # None(從未確認過) 或 True(原本在線) → 都要記一次「現在是離線」
+                if self._arm_online is not False:
+                    self.get_logger().warn(
+                        f"Arm tf (palm->wbase) unavailable, keep last known gravity. Error msg : {e}"
+                    )
+                    self._arm_online = False
             return
+
+        with self._arm_lock:
+            if self._arm_online is not True:
+                self.get_logger().info(
+                    "Arm tf (palm->wbase) available, gravity tracking resumed."
+                )
+                self._arm_online = True
 
         # ── 旋轉（四元數）──
         qx = transform.transform.rotation.x
@@ -427,6 +450,17 @@ class HandControl(Node):
             or grasping_task.get_state() != TaskState.FORCE_CTRLING
             or grasping_task.get_force_ctrl_active() is False
         ):
+            return
+
+        # ── 關節角度安全網檢查 ──
+        # 放在 sensor 檢查與 compute_and_send_force 之前,
+        # 一旦偵測到跑飛就不再送出這輪可能讓情況惡化的力量命令
+        if not grasping_task.check_joint_deviation():
+            self.get_logger().error(
+                "Joint deviation exceeded safety limit, stopping force control."
+            )
+            grasping_task.stop_grasping(TaskState.FAILED)
+            self._set_sensor_mode("IDLE")
             return
 
         sensor = self._get_sensor_data()
@@ -859,9 +893,10 @@ class HandControl(Node):
         time.sleep(2.0)  # 此等待是為了讓有效sensor資料先抓到(測試時用)
 
         # 同步觸發軌跡命令
-        self._hand.reset_traj_done(reaching_task.fingers_list)
         reaching_task.start_motion()
         reaching_task.set_state(TaskState.POS_MOVING)
+        time.sleep(0.5)
+        self._hand.reset_traj_done(reaching_task.fingers_list)
 
         # 此等待是為了避免馬上進入下面的判斷, 因為這時回傳的軌跡進度可能是舊的
         # time.sleep(0.5)
@@ -980,6 +1015,20 @@ class HandControl(Node):
         period = 1.0 / self.TASK_UPDATE_HZ
         t_start = time.time()
         while time.time() - t_start < timeout:
+            # ── 檢查是否已被 force timer 判定為異常（例如 joint deviation）並外部終止 ──
+            # 這個檢查必須放在最前面：一旦 task 已進入 terminal state，
+            # 後面的 hand_online / cancel / sensor 判斷都不再有意義
+            if grasping_task.is_terminal():
+                self.get_logger().warn(
+                    f"Grasping task terminated externally during action execution "
+                    f"(state={grasping_task.get_state()}), aborting action."
+                )
+                result = GraspObject.Result()
+                result.error_code = GraspObject.Result.GRASPING_INVALID
+                if goal_handle.is_active:
+                    goal_handle.abort()
+                return result
+
             if not self._hand.get_hand_online():
                 result = GraspObject.Result()
                 result.error_code = GraspObject.Result.UNKNOWN
@@ -1041,9 +1090,10 @@ class HandControl(Node):
             return result
 
         # 觸發軌跡
-        self._hand.reset_traj_done(gesture_task.fingers_list)
         gesture_task.start_motion()
         gesture_task.set_state(TaskState.POS_MOVING)
+        time.sleep(0.5)
+        self._hand.reset_traj_done(gesture_task.fingers_list)
 
         # 等待軌跡完成
         period = 1.0 / self.TASK_UPDATE_HZ
@@ -1173,24 +1223,16 @@ class HandControl(Node):
         self._hand.set_joint_state_resp_freq(
             {fid: True for fid in FingerID}, self.JOINT_FDK_HZ
         )
-        self._hand.set_tf_PSens_resp_freq(
-            {fid: False for fid in FingerID}, 0.0
-        )
+        self._hand.set_tf_PSens_resp_freq({fid: False for fid in FingerID}, 0.0)
 
     def robot_hand_deinit(self):
         for finger_id in FingerID:
             self._hand.set_finger_mode(finger_id, FingerMode.IDLE)
             self._hand.set_mode_trigger({finger_id: True})
 
-        self._hand.set_finger_state_resp_freq(
-            {fid: False for fid in FingerID}, 0.0
-        )
-        self._hand.set_joint_state_resp_freq(
-            {fid: False for fid in FingerID}, 0.0
-        )
-        self._hand.set_tf_PSens_resp_freq(
-            {fid: False for fid in FingerID}, 0.0
-        )
+        self._hand.set_finger_state_resp_freq({fid: False for fid in FingerID}, 0.0)
+        self._hand.set_joint_state_resp_freq({fid: False for fid in FingerID}, 0.0)
+        self._hand.set_tf_PSens_resp_freq({fid: False for fid in FingerID}, 0.0)
 
     def _link_watchdog_cb(self):
         """
@@ -1237,7 +1279,7 @@ class HandControl(Node):
         if grasping_task is not None:
             #     grasping_task.set_force_ctrl_active(False)
             grasping_task.stop_grasping(TaskState.FAILED)
-        
+
         self.robot_hand_deinit()
 
         # 關閉 CAN read 執行緒（daemon=True 所以主程式結束會自動死，但明確 join 比較乾淨）

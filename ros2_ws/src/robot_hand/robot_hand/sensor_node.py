@@ -231,7 +231,7 @@ class SensorNode(Node):
                     sensor_data.wrench_basis = [True, True, True, True, True, True]
                     tf_SensC_eular = [
                         0.0,
-                        50.0,
+                        54.0,
                         3.0,
                         0.0,
                         0.0,
@@ -244,7 +244,7 @@ class SensorNode(Node):
                     tf_BC_eular = [
                         0.0,
                         -3.0,
-                        -1.35,
+                        -1.25,
                         0.0,
                         0.0,
                         0.0,
