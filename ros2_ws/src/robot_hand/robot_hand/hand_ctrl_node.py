@@ -400,7 +400,7 @@ class HandControl(Node):
     # ─────────────────────────────────────────
     def _gravity_cb(self):
         """計算並直接對機器手寫入新的gravity"""
-        self.get_logger().debug("gravity_cb called")
+        # self.get_logger().debug("gravity_cb called")
         if not self._hand.get_hand_online():
             return
 

@@ -140,34 +140,34 @@ REACHING_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]]
     "CONNECTOR_A": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(88.5)],
+                pos=[math.radians(90)],
                 vel=[0.0],
                 time=[2.0],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[math.radians(64.69 + 6 + 5)],  # 41.826
+                pos=[math.radians(58.098 +8)],  # 6+5是為了reaching可以預接觸
                 vel=[0.0],
                 time=[2.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[math.radians(-18.9 - 1)],  # 14.667
+                pos=[math.radians(-11.9519)],  # -1是為了reaching可以預接觸
                 vel=[0.0],
                 time=[2.0],
             ),
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(30.8)],
+                pos=[math.radians(31.68)],
                 vel=[0.0],
                 time=[2.0],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[math.radians(58.3 + 0.5 + 5)],  # 78.266
+                pos=[math.radians(61.87+8)],  # 78.266
                 vel=[0.0],
                 time=[2.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[math.radians(27.6 - 1)],  # -4
+                pos=[math.radians(18.8)],  # -4
                 vel=[0.0],
                 time=[2.0],
             ),
@@ -310,17 +310,17 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
     "CONNECTOR_PREGRASP": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(88.0)],
+                pos=[math.radians(89.2)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[math.radians(37)],
+                pos=[math.radians(53.858)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[math.radians(5)],
+                pos=[math.radians(-13.1)],
                 vel=[0.0],
                 time=[1.5],
             ),
@@ -344,17 +344,17 @@ GESTURE_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]] 
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(30)],
+                pos=[math.radians(30.36)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[math.radians(50)],
+                pos=[math.radians(52.082)],
                 vel=[0.0],
                 time=[1.5],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[math.radians(15)],
+                pos=[math.radians(17.5)],
                 vel=[0.0],
                 time=[1.5],
             ),

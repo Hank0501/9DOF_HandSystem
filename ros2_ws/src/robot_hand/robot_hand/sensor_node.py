@@ -85,7 +85,8 @@ class SensorNode(Node):
         # 依據使用者選擇使用真實感測器或測試用假感測資料
         if use_real_sensor:
             self._thumb_sensor = ThumbSensor(
-                driver=ThumbSensorDriver(sensor_mode_host="192.168.137.245")  # 感測器IP
+                # driver=ThumbSensorDriver(sensor_mode_host="192.168.137.245")  # 感測器IP(實驗室)
+                driver=ThumbSensorDriver(sensor_mode_host="192.168.0.185")  # 感測器IP(手臂室)
             )  # ThumbSensorDriver內部用 TCP/IP 與感測器溝通
             self._thumb_sensor.driver.start()
         else:

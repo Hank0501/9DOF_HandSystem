@@ -73,7 +73,7 @@ class ArmInteractiveClient(Node):
         # ── tf2 ────────────────────────
         # ─────────────────────────────────────────────
         self._static_broadcaster = StaticTransformBroadcaster(self)
-        self._publish_static_transforms()
+        # self._publish_static_transforms()
 
         self._tf_buffer = Buffer()
         self._tf_listener = TransformListener(self._tf_buffer, self)
