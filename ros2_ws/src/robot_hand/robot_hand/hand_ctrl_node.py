@@ -937,6 +937,7 @@ class HandControl(Node):
             ]
             is_stalled = any(s > self.STALL_THRESHOLD for s in stall_levels)
             traj_done = self._hand.is_all_traj_done(reaching_task.fingers_list)
+            timed_out = time.time() - t_start > timeout
 
             if sensor is not None and sensor.is_object_deteced and traj_done:
                 """軌跡完成且偵測到物體"""
@@ -952,14 +953,23 @@ class HandControl(Node):
                 result.error_code = GraspObject.Result.STALLED
                 goal_handle.abort()
                 return result
-            elif traj_done and time.time() - t_start > timeout:
-                """沒偵測到物體,軌跡完成而且時間也到了"""
-                self.get_logger().info("Reaching task end while grasp is empty")
-                reaching_task.set_state(TaskState.FAILED)
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.EMPTY_GRASP
-                goal_handle.abort()
-                return result
+            elif timed_out:
+                if traj_done:
+                    """沒偵測到物體,軌跡完成而且時間也到了"""
+                    self.get_logger().info("Reaching task end while grasp is empty")
+                    reaching_task.set_state(TaskState.FAILED)
+                    result = GraspObject.Result()
+                    result.error_code = GraspObject.Result.EMPTY_GRASP
+                    goal_handle.abort()
+                    return result
+                else:
+                    """軌跡還沒完成但已經逾時"""
+                    self.get_logger().error("Unexpected hand motion timeout.")
+                    reaching_task.set_state(TaskState.FAILED)
+                    result = GraspObject.Result()
+                    result.error_code = GraspObject.Result.UNKNOWN
+                    goal_handle.abort()
+                    return result
             else:
                 """正常移動中，持續等待"""
                 # # 回報 feedback
@@ -967,15 +977,7 @@ class HandControl(Node):
                 # feedback.stalled = False  # 可根據實際狀態調整
                 # goal_handle.publish_feedback(feedback)
             time.sleep(period)
-
-            # 逾時保護, 理論上不會發生
-            if time.time() - t_start > timeout:
-                self.get_logger().error("Unexpected hand motion timeout.")
-                reaching_task.set_state(TaskState.FAILED)
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.UNKNOWN
-                goal_handle.abort()
-                return result
+                
 
     def _execute_grasping_phase(
         self, goal_handle, grasping_task: GraspingTask, timeout=3.0

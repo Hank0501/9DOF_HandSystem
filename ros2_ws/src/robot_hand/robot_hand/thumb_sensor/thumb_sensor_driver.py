@@ -51,8 +51,13 @@ class ThumbSensorDriver:
         except Exception:
             return False
 
-    def get_sensor_data(self) -> Optional[TransparentData]:
+    def get_sensor_data_raw(self) -> Optional[TransparentData]:
+        # return self._receiver.get_latest_transparent_filtered()
+        return self._receiver.get_latest_transparent_raw()
+
+    def get_sensor_data_filter(self) -> Optional[TransparentData]:
         return self._receiver.get_latest_transparent_filtered()
+        # return self._receiver.get_latest_transparent_raw()
 
     def clear_data(self):
         self._receiver.clear_latest_data()

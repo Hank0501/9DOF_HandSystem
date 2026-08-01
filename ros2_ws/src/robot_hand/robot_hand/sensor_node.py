@@ -169,7 +169,12 @@ class SensorNode(Node):
                 sensor_data = SensorData()
                 if self._use_real_sensor and self._thumb_sensor.driver is not None:
 
-                    data = self._thumb_sensor.driver.get_sensor_data()
+                    # data_filter = self._thumb_sensor.driver.get_sensor_data_filter()
+                    data_raw = self._thumb_sensor.driver.get_sensor_data_raw()
+                    # self.get_logger().debug(f"sensor_data_filter : {data_filter}")
+                    # self.get_logger().debug(f"sensor_data_raw : {data_raw}")
+                    data = data_raw
+
                     if (
                         data is not None
                         and data.tracking_status
@@ -183,19 +188,19 @@ class SensorNode(Node):
 
                         object_x = (
                             data.bottom_edge_center[0]
-                            + CONNECTOR_LENGTH * math.cos(yaw_rad) / 2
+                            - CONNECTOR_LENGTH * math.sin(yaw_rad) / 2
                         )
                         object_y = (
                             data.bottom_edge_center[1]
-                            + CONNECTOR_LENGTH * math.sin(yaw_rad) / 2
+                            + CONNECTOR_LENGTH * math.cos(yaw_rad) / 2
                         )
                         contact_x = data.contact_centroid[0]
                         contact_y = data.contact_centroid[1]
 
                         R_obj_sens = np.array(
                             [
-                                [np.cos(yaw_rad), -np.sin(yaw_rad)],
-                                [np.sin(yaw_rad), np.cos(yaw_rad)],
+                                [np.cos(-yaw_rad), -np.sin(-yaw_rad)],
+                                [np.sin(-yaw_rad), np.cos(-yaw_rad)],
                             ]
                         )
                         p_BC_in_sens = np.array(
@@ -203,8 +208,9 @@ class SensorNode(Node):
                         )
                         p_BC_in_obj = R_obj_sens @ p_BC_in_sens
                         T_BC = tr.poseuler_to_hmat(
-                            [p_BC_in_obj[0], p_BC_in_obj[1], 1.25, 0, 0, 0], "ZYX"
+                            [p_BC_in_obj[0], p_BC_in_obj[1], -1.25, 0, 0, 0], "ZYX"
                         )  # 假設拇指都是接觸到接頭背面, 接頭一半厚度為1.25mm
+
                         pos_BC, quat_BC = tr.hmat_to_pos_quat(T_BC)
                         sensor_data.tf_BC = np.concatenate([pos_BC, quat_BC])
 
