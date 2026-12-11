@@ -153,9 +153,11 @@ class RobotHand:
         self.is_hand_online = False
 
         # CAN socket（linux socketcan）
+        # 可用 canbusload can0@100000 -r -t -b -c 查看can使用情形
         os.system("sudo ip link set can0 down")
-        os.system("sudo ip link set can0 type can bitrate 1000000")
-        os.system("sudo ifconfig can0 up")
+        os.system("sudo ip link set can0 type can bitrate 100000 sample-point 0.75")
+        os.system("sudo ip link set can0 up")
+        os.system("sudo ip link set can0 txqueuelen 1000")
         self.ch = can.interface.Bus(channel="can0", interface="socketcan")
 
         self._send_lock = threading.Lock()  # 專門保護CAN發送
