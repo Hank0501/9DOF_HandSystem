@@ -56,14 +56,95 @@ class HandControl(Node):
 
     # 固定座標轉換
     # palm to fanuc_flange
-    # for testing
+
+    # Nomial transformation
     # POSEULAR_FANUC_FLANGE_PALM = np.array(
-    #     [0.0, 0.0, 0.0, 0.0, 0.0, math.pi / 2]
+    #     [-0.0245, 0.09775, 0.066, math.radians(-2.092), 0.0, 0.0]
     # )  # x, y, z, yaw, pitch, roll
 
+    # Nomial transformation
+    # POSEULAR_ADAPTER_PALM = np.array(
+    #     [-0.0245, 0.09775, 0.066, 0.0, 0.0, 0.0] # CAD
+    # )
+
     POSEULAR_FANUC_FLANGE_PALM = np.array(
-        [-0.0245, 0.09775, 0.066, 0.0, 0.0, 0.0]
-    )  # x, y, z, yaw, pitch, roll
+        [
+            -0.0205879,
+            0.0980529,
+            0.0680019,
+            math.radians(-2.03775),
+            math.radians(0.077232),
+            math.radians(0.300246),
+        ]  # from calibration
+    )
+
+    POSEULAR_ADAPTER_ADAPTEREND = np.array(
+        [
+            -0.05,
+            0.0,
+            0.09 + 0.01,
+            0.0,
+            0.0,
+            0.0,
+        ]  # measured, old one : [-0.05, 0.0, 0.1077, 0.0, 0.0, 0.0]
+    )
+
+    POSEULAR_FANUC_FLANGE_ADAPTER = np.array(
+        [0.0, 0.0, 0.0, math.radians(-2.092), 0.0, 0.0]  # measured
+    )
+
+    # Palm end for palm-fanuc_flange calibration
+    # --------------------------------------------------#
+    POSEULAR_PALM_PALMEND1 = np.array(
+        [-0.015, 0.04325, 0.120, 0.0, 0.0, 0.0]  # measured
+    )
+
+    POSEULAR_PALM_PALMEND2 = np.array(
+        [0.040, 0.04325, 0.100, 0.0, 0.0, 0.0]  # measured
+    )
+
+    POSEULAR_PALM_PALMEND3 = np.array([0.015, 0.0, 0.080, 0.0, 0.0, 0.0])  # measured
+
+    POSEULAR_PALM_PALMEND4 = np.array(
+        [-0.015, -0.02375, 0.040, 0.0, 0.0, 0.0]  # measured
+    )
+
+    POSEULAR_PALM_PALMEND5 = np.array(
+        [-0.045, 0.00975, 0.060, 0.0, 0.0, 0.0]  # measured
+    )
+
+    # thumb end for validation
+    # --------------------------------------------------#
+    POSEULAR_THUMBLINK3_THUMB_VALEND1 = np.array(
+        [0.011, 0.016, 0, 0.0, 0.0, 0.0]  # measured
+    )
+
+    # thumb end for thumb DH calibration
+    # --------------------------------------------------#
+    POSEULAR_THUMBLINK2_THUMB_CALEND1 = np.array(
+        [0.08125, 0.015, -0.005, 0.0, 0.0, 0.0]  # measured
+    )
+
+    POSEULAR_THUMBLINK2_THUMB_CALEND2 = np.array(
+        [0.05575, 0.050, -0.020, 0.0, 0.0, 0.0]  # measured
+    )
+
+    POSEULAR_THUMBLINK2_THUMB_CALEND3 = np.array(
+        [0.0, 0.082225, 0.020, 0.0, 0.0, 0.0]  # measured
+    )
+
+    POSEULAR_THUMBLINK2_THUMB_CALEND4 = np.array(
+        [0.07105, -0.040, 0.01, 0.0, 0.0, 0.0]  # measured
+    )
+
+    # Real thumb static tf
+    # --------------------------------------------------#
+    POSEULAR_PALM_THUMBBASE = np.array(
+        [0.03475, -0.0175, -0.02325, 0.0, 0.0, 1.5707963]  # measured
+    )
+    POSEULAR_THUMBLINK3_THUMBSENSOR = np.array(
+        [-0.058, 0.012, 0.0, -1.5707963, -1.5707963, 0.0]  # measured
+    )
 
     def __init__(self):
         super().__init__("hand_control")
@@ -198,7 +279,51 @@ class HandControl(Node):
 
         # TF2 Static Broadcaster（發布固定安裝變換，如感測器到手掌）
         self._static_broadcaster = StaticTransformBroadcaster(self)
-        self._publish_static_transforms()  # 只呼叫一次
+
+        static_list = [
+            ("fanuc_flange", "palm", self.POSEULAR_FANUC_FLANGE_PALM),
+            ("fanuc_flange", "adapter", self.POSEULAR_FANUC_FLANGE_ADAPTER),
+            ("adapter", "adapter_end", self.POSEULAR_ADAPTER_ADAPTEREND),
+            ("palm", "palm_end1", self.POSEULAR_PALM_PALMEND1),
+            ("palm", "palm_end2", self.POSEULAR_PALM_PALMEND2),
+            ("palm", "palm_end3", self.POSEULAR_PALM_PALMEND3),
+            ("palm", "palm_end4", self.POSEULAR_PALM_PALMEND4),
+            ("palm", "palm_end5", self.POSEULAR_PALM_PALMEND5),
+            (
+                "real_thumb_link2",
+                "thumb_cal_end1",
+                self.POSEULAR_THUMBLINK2_THUMB_CALEND1,
+            ),
+            (
+                "real_thumb_link2",
+                "thumb_cal_end2",
+                self.POSEULAR_THUMBLINK2_THUMB_CALEND2,
+            ),
+            (
+                "real_thumb_link2",
+                "thumb_cal_end3",
+                self.POSEULAR_THUMBLINK2_THUMB_CALEND3,
+            ),
+            (
+                "real_thumb_link2",
+                "thumb_cal_end4",
+                self.POSEULAR_THUMBLINK2_THUMB_CALEND4,
+            ),
+            (
+                "real_thumb_link3",
+                "thumb_val_end1",
+                self.POSEULAR_THUMBLINK3_THUMB_VALEND1,
+            ),
+            ("palm", "real_thumb_base", self.POSEULAR_PALM_THUMBBASE),
+            (
+                "real_thumb_link3",
+                "real_thumb_sensor",
+                self.POSEULAR_THUMBLINK3_THUMBSENSOR,
+            ),
+        ]
+        self._static_broadcaster.sendTransform(
+            [self._make_tf(h, c, p) for h, c, p in static_list]
+        )
 
         # TF2 Buffer + Listener（查詢座標）
         self._tf_buffer = Buffer()
@@ -351,6 +476,56 @@ class HandControl(Node):
                 t.transform.rotation.y = finger.tf_PSens[5]  # qy
                 t.transform.rotation.z = finger.tf_PSens[6]  # qz
                 self._tf_broadcaster.sendTransform(t)
+                # if(fid == FingerID.THUMB):
+                # self.get_logger().debug(f"Translation of T_PSens from STM32: {finger.tf_PSens[0]}, {finger.tf_PSens[1]}, {finger.tf_PSens[2]}")
+                # self.get_logger().debug(f"===============================")
+
+            # for Thumb Calibration
+            if fid == FingerID.THUMB:
+
+                def dh_transform(theta, d, a, alpha):
+                    ct, st = np.cos(theta), np.sin(theta)
+                    ca, sa = np.cos(alpha), np.sin(alpha)
+
+                    return np.array(
+                        [
+                            [ct, -st * ca, st * sa, a * ct],
+                            [st, ct * ca, -ct * sa, a * st],
+                            [0.0, sa, ca, d],
+                            [0.0, 0.0, 0.0, 1.0],
+                        ]
+                    )
+
+                # The angle received from the STM32 already includes the offset.
+                theta1 = finger.joint[JointID.JOINT1].angle
+                theta2 = finger.joint[JointID.JOINT2].angle
+                theta3 = finger.joint[JointID.JOINT3].angle
+                d1 = 0.0 + 0.001050705
+                d2 = 0.0 - 0.000931316
+                d3 = 0.0
+                a1 = 52.0 / 1000.0 - 0.000043
+                a2 = 80.0 / 1000.0 + 0.000831597
+                a3 = 80.0 / 1000.0
+                alpha1 = -1.0472 + 0.000848649
+                alpha2 = 0.0 - 0.00736498
+                alpha3 = 0.0
+
+                T01 = dh_transform(theta1, d1, a1, alpha1)
+                T12 = dh_transform(theta2, d2, a2, alpha2)
+                T23 = dh_transform(theta3, d3, a3, alpha3)
+
+                poseular_01 = tr.hmat_to_poseuler(T01, "ZYX")
+                poseular_12 = tr.hmat_to_poseuler(T12, "ZYX")
+                poseular_23 = tr.hmat_to_poseuler(T23, "ZYX")
+                self._publish_transforms(
+                    "real_thumb_base", "real_thumb_link1", poseular_01
+                )
+                self._publish_transforms(
+                    "real_thumb_link1", "real_thumb_link2", poseular_12
+                )
+                self._publish_transforms(
+                    "real_thumb_link2", "real_thumb_link3", poseular_23
+                )
 
     # ─────────────────────────────────────────
     #  Hand State Pub Timer Callback
@@ -1195,24 +1370,31 @@ class HandControl(Node):
             self.get_logger().warn("SensorSetting service call failed.")
             return False
 
-    def _publish_static_transforms(self):
-        """發布固定不動的變換，初始化時只呼叫一次"""
-
-        # tf_J6Palm
-        tf_J6Palm = tr.poseuler_to_hmat(self.POSEULAR_FANUC_FLANGE_PALM, "ZYX")
-        pos, quat = tr.hmat_to_pos_quat(tf_J6Palm)
+    def _make_tf(
+        self, header_frame: str, child_frame: str, poseular: np.ndarray
+    ) -> TransformStamped:
+        tf = tr.poseuler_to_hmat(poseular, "ZYX")
+        pos, quat = tr.hmat_to_pos_quat(tf)  # 確認 quat 順序是 (w, x, y, z)
         t = TransformStamped()
         t.header.stamp = self.get_clock().now().to_msg()
-        t.header.frame_id = "fanuc_flange"
-        t.child_frame_id = "palm"
-        t.transform.translation.x = pos[0]
-        t.transform.translation.y = pos[1]
-        t.transform.translation.z = pos[2]
-        t.transform.rotation.w = quat[0]
-        t.transform.rotation.x = quat[1]
-        t.transform.rotation.y = quat[2]
-        t.transform.rotation.z = quat[3]
-        self._static_broadcaster.sendTransform(t)
+        t.header.frame_id = header_frame
+        t.child_frame_id = child_frame
+        t.transform.translation.x = float(pos[0])
+        t.transform.translation.y = float(pos[1])
+        t.transform.translation.z = float(pos[2])
+        t.transform.rotation.w = float(quat[0])
+        t.transform.rotation.x = float(quat[1])
+        t.transform.rotation.y = float(quat[2])
+        t.transform.rotation.z = float(quat[3])
+        return t
+
+    def _publish_transforms(
+        self, header_frame: str, child_frame: str, poseular: np.ndarray
+    ):
+        """發布固定不動的變換，初始化時只呼叫一次"""
+
+        t = self._make_tf(header_frame, child_frame, poseular)
+        self._tf_broadcaster.sendTransform(t)
 
     def robot_hand_init(self):
         for finger_id in FingerID:
