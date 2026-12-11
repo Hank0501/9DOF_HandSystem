@@ -48,7 +48,7 @@ class HandControl(Node):
     FINGERTIP_FDK_HZ = 10.0  # 末端回傳頻率, 計算力量命令用
     FINGER_FDK_HZ = 2.0  # 手指狀態回傳頻率, 監控用
     JOINT_FDK_HZ = 4.0  # 關節狀態回傳頻率, 監控用
-    GRAVITY_PARAM_HZ = 3.0  # 重力向量傳送頻率
+    GRAVITY_PARAM_HZ = 5.0  # 重力向量傳送頻率
     STALL_THRESHOLD = 0.8
     OFFLINE_TIMEOUT = 3.0  # 機器手斷線最大時間, 超過此時間皆無收到CAN封包視為斷線
     FINGER_FRAME_PUB_HZ = 5.0  # 發布手指末端座標與手掌座標轉換至tf2的頻率
@@ -170,7 +170,7 @@ class HandControl(Node):
         self._grav_lock = threading.Lock()
 
         # ── 手臂連線狀態（palm -> wbase tf 是否可查得）──
-        self._arm_online: Optional[bool] = None  # None = 尚未確認過連線狀態
+        self._is_arm_online: Optional[bool] = None  # None = 尚未確認過連線狀態
         self._arm_lock = threading.Lock()
 
         # ── RobotHand ────────────────────────
@@ -412,6 +412,14 @@ class HandControl(Node):
             self._is_action_running = val
         # time.sleep(1.0)
 
+    def _get_arm_online(self):
+        with self._arm_lock:
+            return self._is_arm_online
+
+    def _set_arm_online(self, val):
+        with self._arm_lock:
+            self._is_arm_online = val
+
     # ─────────────────────────────────────────
     #  CAN Read Loop（獨立執行緒，blocking）
     # ─────────────────────────────────────────
@@ -579,26 +587,40 @@ class HandControl(Node):
         if not self._hand.get_hand_online():
             return
 
+        # 自訂容忍時間：略大於手臂那端joint state/tf的發布週期，避免正常抖動誤判
+        ARM_TF_STALE_THRESHOLD = 1.0  # 秒，依你手臂tf實際發布頻率調整
+
         try:
             transform = self._tf_buffer.lookup_transform(
-                "palm", "wbase", rclpy.time.Time()
+                "palm", "sys_ref", rclpy.time.Time()
             )
         except Exception as e:
-            with self._arm_lock:
-                # None(從未確認過) 或 True(原本在線) → 都要記一次「現在是離線」
-                if self._arm_online is not False:
-                    self.get_logger().warn(
-                        f"Arm tf (palm->wbase) unavailable, keep last known gravity. Error msg : {e}"
-                    )
-                    self._arm_online = False
+            # None(從未確認過) 或 True(原本在線) → 都要記一次「現在是離線」
+            if self._get_arm_online() is not False:
+                self.get_logger().warn(
+                    f"Arm tf (palm->sys_ref) unavailable, keep last known gravity. Error msg : {e}"
+                )
+                self._set_arm_online(False)
             return
 
-        with self._arm_lock:
-            if self._arm_online is not True:
-                self.get_logger().info(
-                    "Arm tf (palm->wbase) available, gravity tracking resumed."
+        # ── 新增：檢查資料新鮮度 ──
+        now = self.get_clock().now()
+        data_time = rclpy.time.Time.from_msg(transform.header.stamp)
+        age = (now - data_time).nanoseconds / 1e9
+
+        if age > ARM_TF_STALE_THRESHOLD:
+            if self._get_arm_online() is not False:
+                self.get_logger().warn(
+                    f"Arm tf (palm->wbase) stale (age={age:.2f}s), keep last known gravity."
                 )
-                self._arm_online = True
+                self._set_arm_online(False)
+            return
+
+        if self._is_arm_online is not True:
+            self.get_logger().info(
+                "Arm tf (palm->wbase) available, gravity tracking resumed."
+            )
+            self._set_arm_online(True)
 
         # ── 旋轉（四元數）──
         qx = transform.transform.rotation.x
