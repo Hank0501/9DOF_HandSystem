@@ -178,6 +178,13 @@ class GraspForceSolver:
         for i, pose in enumerate(pose_list):
             self.set_pose(i, pose)
 
+    def set_min_normal_force(self, value: float):
+        """Update only the normal lower bounds, including for hot starts."""
+        if not np.isfinite(value) or value < 0:
+            raise ValueError("Minimum normal force must be finite and nonnegative")
+        self.b[self._normal_rows] = value
+        self.f_min = float(value)
+
     def reset_warm_start(self):
         """強制下一次求解使用冷啟動"""
         self._need_cold = True
@@ -336,8 +343,11 @@ class GraspForceSolver:
         opts.printLevel = PrintLevel.NONE
         self._qp.setOptions(opts)
         nwsr = np.array([self.max_wsr])
+        # qpOASES keeps a shallow reference to A across hot starts.
+        # Retain its NumPy storage until this QProblem is replaced.
+        self._qp_matrix = A_qp
         ret = self._qp.init(
-            self._H, self._g, A_qp, self._lb, self._ub, lbA, self._ubA, nwsr
+            self._H, self._g, self._qp_matrix, self._lb, self._ub, lbA, self._ubA, nwsr
         )
         if ret == 0:
             self._qp.getPrimalSolution(x)
@@ -413,8 +423,11 @@ class GraspForceSolver:
 
         n_rows = sum(blk.shape[0] for blk in blocks)
         A = np.zeros((n_rows, self.n))
+        # The first row of each contact block is its normal force bound.
+        self._normal_rows = []
         r0 = 0
         for blk, k in zip(blocks, self.idx):
+            self._normal_rows.append(r0)
             A[r0 : r0 + blk.shape[0], k] = blk
             r0 += blk.shape[0]
         return A, np.concatenate(rhs_all), labels

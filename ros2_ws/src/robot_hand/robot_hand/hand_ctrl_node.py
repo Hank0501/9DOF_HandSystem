@@ -615,6 +615,12 @@ class HandControl(Node):
             f"GraspObj action goal received: {goal_request.command_code},  max_effort : {goal_request.max_effort}"
         )
 
+        if goal_request.command_code == "GRASPING" and (
+            not math.isfinite(goal_request.max_effort) or goal_request.max_effort < 0
+        ):
+            self.get_logger().warn("GRASPING requires a finite, nonnegative effort.")
+            return GoalResponse.REJECT
+
         if self._get_action_running():
             self.get_logger().warn(
                 f"An action execute callback is running, GraspObj action rejected."
@@ -684,10 +690,7 @@ class HandControl(Node):
             # ──────────────────────────────────────────
             if goal.command_code == "GRASPING":
                 task = self._get_current_grasping_task()
-                task.hold_effort = goal.max_effort
-                self._set_current_grasping_task(task)
-
-                if task is None or task.get_state() != TaskState.FORCE_CTRLING:
+                if task is None or not task.update_hold_effort(goal.max_effort):
                     self.get_logger().error(
                         "Non-expected non-grasping state , GraspObj action goal 'GRASPING' rejected"
                     )
@@ -695,11 +698,11 @@ class HandControl(Node):
                     result.error_code = GraspObject.Result.UNKNOWN
                     goal_handle.abort()
                     return result
-                elif task.get_state() == TaskState.FORCE_CTRLING:
-                    result = self._execute_grasping_phase(goal_handle, task)
-                    if result.error_code != GraspObject.Result.SUCCESS:
-                        self._set_sensor_mode("IDLE")
-                    return result
+
+                result = self._execute_grasping_phase(goal_handle, task)
+                if result.error_code != GraspObject.Result.SUCCESS:
+                    self._set_sensor_mode("IDLE")
+                return result
 
             # ── Reaching Phase ────────────────────────
             # ──────────────────────────────────────────

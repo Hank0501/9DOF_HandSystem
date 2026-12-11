@@ -250,6 +250,15 @@ class GraspingTask(BaseTask):
         with self._lock:
             self.force_ctrl_active = value
 
+    def update_hold_effort(self, effort: float) -> bool:
+        """Apply a continued grasp goal only while force control is active."""
+        with self._lock:
+            if self.state != TaskState.FORCE_CTRLING or not self.force_ctrl_active:
+                return False
+            self.gf_solver.set_min_normal_force(effort)
+            self.hold_effort = effort
+            return True
+
     def get_force_ctrl_active(self) -> bool:
         with self._lock:
             return self.force_ctrl_active
@@ -327,7 +336,9 @@ class GraspingTask(BaseTask):
         # 根據手指清單計算計算最佳力量
         w_obj_des = np.zeros(6)
 
-        qp_res = self.gf_solver.solve(w_obj_des, pose_list=posquat_ObjC)
+        # Keep the QP bounds stable for the entire solve, excluding TF and CAN I/O.
+        with self._lock:
+            qp_res = self.gf_solver.solve(w_obj_des, pose_list=posquat_ObjC)
         if not qp_res.success:
             raise RuntimeError(f"Contact force QP failed: {qp_res.status}")
 
