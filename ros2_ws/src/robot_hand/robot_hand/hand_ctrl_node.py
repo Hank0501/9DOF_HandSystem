@@ -1,3 +1,5 @@
+from robot_hand.control.gravity import gravity_in_palm
+from robot_hand.control.hand_tf import thumb_link_poses
 from robot_hand.calibration import hand_geometry
 import rclpy
 from rclpy.node import Node
@@ -399,30 +401,13 @@ class HandControl(Node):
             # for Thumb Calibration
             if fid == FingerID.THUMB:
 
-                def dh_transform(theta, d, a, alpha):
-                    ct, st = np.cos(theta), np.sin(theta)
-                    ca, sa = np.cos(alpha), np.sin(alpha)
-
-                    return np.array(
-                        [
-                            [ct, -st * ca, st * sa, a * ct],
-                            [st, ct * ca, -ct * sa, a * st],
-                            [0.0, sa, ca, d],
-                            [0.0, 0.0, 0.0, 1.0],
-                        ]
-                    )
-
                 # The angle received from the STM32 already includes the offset.
                 theta1 = finger.joint[JointID.JOINT1].angle
                 theta2 = finger.joint[JointID.JOINT2].angle
                 theta3 = finger.joint[JointID.JOINT3].angle
-                T01 = dh_transform(theta1, hand_geometry.d1, hand_geometry.a1, hand_geometry.alpha1)
-                T12 = dh_transform(theta2, hand_geometry.d2, hand_geometry.a2, hand_geometry.alpha2)
-                T23 = dh_transform(theta3, hand_geometry.d3, hand_geometry.a3, hand_geometry.alpha3)
-
-                poseular_01 = tr.hmat_to_poseuler(T01, "ZYX")
-                poseular_12 = tr.hmat_to_poseuler(T12, "ZYX")
-                poseular_23 = tr.hmat_to_poseuler(T23, "ZYX")
+                poseular_01, poseular_12, poseular_23 = thumb_link_poses(
+                    theta1, theta2, theta3
+                )
                 self._publish_transforms(
                     "real_thumb_base", "real_thumb_link1", poseular_01
                 )
@@ -520,13 +505,7 @@ class HandControl(Node):
             )
             self._set_arm_online(True)
 
-        # ── 旋轉（四元數）──
-        qx = transform.transform.rotation.x
-        qy = transform.transform.rotation.y
-        qz = transform.transform.rotation.z
-        qw = transform.transform.rotation.w
-        # ── 四元數轉歐拉角 ──
-        v_rot = tr.quat_rotate(np.array([qw, qx, qy, qz]), np.array([0.0, 0.0, -9.81]))
+        v_rot = gravity_in_palm(transform.transform.rotation)
         with self._grav_lock:
             self._grav_vec = [v_rot[0], v_rot[1], v_rot[2]]
             self._hand.set_grav_in_palm(self._grav_vec)
