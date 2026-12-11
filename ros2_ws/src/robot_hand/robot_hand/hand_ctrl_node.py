@@ -1,3 +1,5 @@
+from robot_hand.control.grasp_execution import execute_reaching_phase, execute_grasping_phase
+from robot_hand.control.gesture_execution import execute_gesture_phase
 from robot_hand.control.gravity import gravity_in_palm
 from robot_hand.control.hand_tf import thumb_link_poses
 from robot_hand.calibration import hand_geometry
@@ -942,308 +944,45 @@ class HandControl(Node):
     def _execute_reaching_phase(
         self, goal_handle, reaching_task: ReachingTask, timeout=7.0
     ) -> Optional[GraspObject.Result]:
-        """"""
-        # ── Phase 1: 位置模式移動 ─────────────
-
-        # 注意這時 self._current_grasp_task 仍指向舊的 ReachingTask 物件
-        # 這邊打算重新將 self._current_grasp_task 指向新的 ReachingTask 物件
-        # 為了避免 force_timer 正好在使用 self._current_grasp_task 時改動, 將其 lock 住
         self._set_current_reaching_task(reaching_task)
-
-        # 檢查各手指模式
-        reaching_task.check_and_set_pos_mode()
-        # for finger_id in reaching_task.fingers_list:
-        #     finger = self._hand.get_finger_state(finger_id)
-        #     if finger.mode != FingerMode.POS:
-        #         self._hand.set_finger_mode(finger_id, FingerMode.POS)
-        #         time.sleep(0.01)
-        #         self._hand.set_mode_trigger({finger_id: True})
-        #         time.sleep(0.01)
-        # self.get_logger().debug("Finger modes set to POS, starting trajectory")
-
-        # 清除軌跡命令
-
-        # 發送軌跡命令
-        if not reaching_task.send_motion_traj():
-            result = GraspObject.Result()
-            result.error_code = GraspObject.Result.UNKNOWN
-            goal_handle.abort()
-            return result
-
-        # sensor_data 清空並啟用感測器
-        # 啟用感測器
-        self._set_sensor_data(None)
-        self._set_sensor_mode(reaching_task.command_code)
-
-        time.sleep(2.0)  # 此等待是為了讓有效sensor資料先抓到(測試時用)
-
-        # 同步觸發軌跡命令
-        reaching_task.start_motion()
-        reaching_task.set_state(TaskState.POS_MOVING)
-        self._hand.reset_traj_done(reaching_task.fingers_list)
-        time.sleep(0.5)
-        # 此等待是為了避免馬上進入下面的判斷, 因為這時回傳的軌跡進度可能是舊的
-
-        period = 1.0 / self.TASK_UPDATE_HZ
-
-        # 等待軌跡完成或取消
-        t_start = time.time()
-        while reaching_task.get_state() == TaskState.POS_MOVING:
-            # 機器手斷線的話提早返回
-            if not self._hand.get_hand_online():
-                reaching_task.stop_motion(TaskState.FAILED)
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.UNKNOWN
-                goal_handle.abort()
-                self.get_logger().warn(
-                    "Robot hand is offline. Robotic hand traj tracking disabled."
-                )
-                return result
-
-            # 檢查上層是否要求取消 action
-            if goal_handle.is_cancel_requested:
-                # reaching_task.request_cancel()
-                reaching_task.stop_motion(TaskState.CANCELLED)  # 設定機器手停止軌跡
-                goal_handle.canceled()
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.CANCELLED
-                self.get_logger().info(
-                    "Reaching phase canceled. Robotic hand traj tracking disabled."
-                )
-                return result
-
-            sensor = self._get_sensor_data()
-            # self.get_logger().info(f"current sensor data :{sensor}")
-
-            stall_levels = [
-                self._hand.get_max_stall(fid) for fid in reaching_task.fingers_list
-            ]
-            is_stalled = any(s > self.STALL_THRESHOLD for s in stall_levels)
-            traj_done = self._hand.is_all_traj_done(reaching_task.fingers_list)
-            timed_out = time.time() - t_start > timeout
-
-            if sensor is not None and sensor.is_object_deteced and traj_done:
-                """軌跡完成且偵測到物體"""
-                self.get_logger().info("Reaching task successful")
-                reaching_task.set_state(TaskState.DONE)
-                return None  # 成功，繼續往 grasping phase
-            elif is_stalled:
-                """堵轉"""
-                self.get_logger().info("Reaching task stalled")
-                reaching_task.stop_motion(TaskState.FAILED)  # 設定機器手停止軌跡
-                # reaching_task.set_state(TaskState.FAILED)
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.STALLED
-                goal_handle.abort()
-                return result
-            elif timed_out:
-                if traj_done:
-                    """沒偵測到物體,軌跡完成而且時間也到了"""
-                    self.get_logger().info("Reaching task end while grasp is empty")
-                    reaching_task.set_state(TaskState.FAILED)
-                    result = GraspObject.Result()
-                    result.error_code = GraspObject.Result.EMPTY_GRASP
-                    goal_handle.abort()
-                    return result
-                else:
-                    """軌跡還沒完成但已經逾時"""
-                    self.get_logger().error("Unexpected hand motion timeout.")
-                    reaching_task.set_state(TaskState.FAILED)
-                    result = GraspObject.Result()
-                    result.error_code = GraspObject.Result.UNKNOWN
-                    goal_handle.abort()
-                    return result
-            else:
-                """正常移動中，持續等待"""
-                # # 回報 feedback
-                # feedback = GraspObject.Feedback()
-                # feedback.stalled = False  # 可根據實際狀態調整
-                # goal_handle.publish_feedback(feedback)
-            time.sleep(period)
+        return execute_reaching_phase(
+            goal_handle, reaching_task,
+            hand=self._hand,
+            logger=self.get_logger(),
+            task_update_hz=self.TASK_UPDATE_HZ,
+            stall_threshold=self.STALL_THRESHOLD,
+            get_sensor_data=self._get_sensor_data,
+            set_sensor_data=self._set_sensor_data,
+            set_sensor_mode=self._set_sensor_mode,
+            timeout=timeout,
+        )
 
     def _execute_grasping_phase(
         self, goal_handle, grasping_task: GraspingTask, timeout=3.0
     ) -> GraspObject.Result:
-        """"""
-        # ── Phase 2: 力量控制 + 夾取判斷 ──────
-
         self._set_current_grasping_task(grasping_task)
-
-        # 啟用timer計算
-        sensor = self._get_sensor_data()
-        if sensor is None or not sensor.is_object_deteced:
-            self.get_logger().info("Sensor data unavailable, GraspObj action aborted.")
-            grasping_task.stop_grasping(TaskState.FAILED)
-            result = GraspObject.Result()
-            result.error_code = GraspObject.Result.GRASPING_INVALID
-            goal_handle.abort()
-            return result
-        self.get_logger().debug("Sensor data available, starting force timer")
-        grasping_task.set_force_ctrl_active(True)
-        grasping_task.set_state(TaskState.FORCE_CTRLING)
-
-        # 等待 tf2 ready
-        time.sleep(2.0 * 1 / self.FORCE_CTRL_HZ)
-
-        # 檢查各手指模式並切換為force
-        grasping_task.check_and_set_force_mode()
-        # for finger_id in grasping_task.fingers_list:
-        #     finger = self._hand.get_finger_state(finger_id)
-        #     if finger.mode != FingerMode.FORCE:
-        #         self._hand.set_finger_mode(finger_id, FingerMode.FORCE)
-        #         time.sleep(0.01)
-        # self._hand.set_mode_trigger({fid: True for fid in grasping_task.fingers_list})
-        # time.sleep(0.01)
-
-        # 檢查5秒內感測器資料是否穩定, 抓取是否持續
-        period = 1.0 / self.TASK_UPDATE_HZ
-        t_start = time.time()
-        while time.time() - t_start < timeout:
-            # ── 檢查是否已被 force timer 判定為異常（例如 joint deviation）並外部終止 ──
-            # 這個檢查必須放在最前面：一旦 task 已進入 terminal state，
-            # 後面的 hand_online / cancel / sensor 判斷都不再有意義
-            if grasping_task.is_terminal():
-                self.get_logger().warn(
-                    f"Grasping task terminated externally during action execution "
-                    f"(state={grasping_task.get_state()}), aborting action."
-                )
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.GRASPING_INVALID
-                if goal_handle.is_active:
-                    goal_handle.abort()
-                return result
-
-            if not self._hand.get_hand_online():
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.UNKNOWN
-                goal_handle.abort()
-                return result
-
-            # 檢查上層是否要求取消 action
-            if goal_handle.is_cancel_requested:
-                grasping_task.stop_grasping(TaskState.CANCELLED)  # 先取消抓取
-                # grasping_task.request_cancel()
-                goal_handle.canceled()
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.CANCELLED
-                self.get_logger().info(
-                    "Grasping phase canceled. Robotic hand switch to pos mode."
-                )
-                return result
-
-            # 檢查這次抓取成不成功
-            # 譬如, 3秒內 sensor要一直顯示成功
-            sensor = self._get_sensor_data()
-            if sensor is None:
-                self.get_logger().info(
-                    "Sensor data lost during grasping phase, aborting grasp."
-                )
-                grasping_task.stop_grasping(TaskState.FAILED)  # 停止抓取
-                result = GraspObject.Result()
-                result.error_code = GraspObject.Result.GRASPING_INVALID
-                goal_handle.abort()
-                return result
-
-            time.sleep(period)
-
-        # ── 返回結果（force_ctrl_active 繼續為 True）
-        self.get_logger().info("Grasping task successful")
-        grasping_task.set_state(TaskState.FORCE_CTRLING)
-        result = GraspObject.Result()
-        result.error_code = GraspObject.Result.SUCCESS
-        if goal_handle.is_active:
-            goal_handle.succeed()
-        else:
-            self.get_logger().warn("Goal is not active")
-        return result
+        return execute_grasping_phase(
+            goal_handle, grasping_task,
+            hand=self._hand,
+            logger=self.get_logger(),
+            task_update_hz=self.TASK_UPDATE_HZ,
+            force_ctrl_hz=self.FORCE_CTRL_HZ,
+            get_sensor_data=self._get_sensor_data,
+            timeout=timeout,
+        )
 
     def _execute_gesture_phase(
         self, goal_handle, gesture_task: GestureTask, timeout=15.0
     ) -> Optional[ExecuteHandGesture.Result]:
-        """"""
         self._set_current_gesture_task(gesture_task)
-        gesture_task.check_and_set_pos_mode()
-
-        # 清除軌跡命令
-
-        # 發送軌跡命令
-        if not gesture_task.send_motion_traj():
-            result = ExecuteHandGesture.Result()
-            result.error_code = ExecuteHandGesture.Result.UNKNOWN
-            goal_handle.abort()
-            return result
-
-        # 觸發軌跡
-        gesture_task.start_motion()
-        gesture_task.set_state(TaskState.POS_MOVING)
-        time.sleep(0.5)
-        self._hand.reset_traj_done(gesture_task.fingers_list)
-
-        # 等待軌跡完成
-        period = 1.0 / self.TASK_UPDATE_HZ
-
-        t_start = time.time()
-        while gesture_task.get_state() == TaskState.POS_MOVING:
-
-            if not self._hand.get_hand_online():
-                gesture_task.stop_motion(TaskState.FAILED)
-                self.get_logger().warn(
-                    f"Robot_hand is offline, HandGesture action aborted."
-                )
-                result = ExecuteHandGesture.Result()
-                result.error_code = ExecuteHandGesture.Result.UNKNOWN
-                goal_handle.abort()
-                return result
-
-            # 檢查上層是否要求取消 action
-            if goal_handle.is_cancel_requested:
-                # gesture_task.request_cancel()
-                gesture_task.stop_motion(TaskState.CANCELLED)  # 設定機器手停止軌跡
-                goal_handle.canceled()
-                result = ExecuteHandGesture.Result()
-                result.error_code = ExecuteHandGesture.Result.CANCELLED
-                self.get_logger().info(
-                    "Gesture canceled. Robotic hand traj tracking disabled."
-                )
-                return result
-
-            stall_levels = [
-                self._hand.get_max_stall(fid) for fid in gesture_task.fingers_list
-            ]
-            is_stalled = any(s > self.STALL_THRESHOLD for s in stall_levels)
-            traj_done = self._hand.is_all_traj_done(gesture_task.fingers_list)
-            # print(f"traj_done: {traj_done}")
-
-            if traj_done:
-                self.get_logger().info("Gesture task successful")
-                gesture_task.set_state(TaskState.DONE)
-                result = ExecuteHandGesture.Result()
-                result.error_code = ExecuteHandGesture.Result.SUCCESS
-                if goal_handle.is_active:
-                    goal_handle.succeed()
-                else:
-                    self.get_logger().warn("Goal is not active")
-                return result
-            elif is_stalled:
-                self.get_logger().info("Gesture task stalled")
-                gesture_task.stop_motion(TaskState.FAILED)  # 設定機器手停止軌跡
-                gesture_task.set_state(TaskState.FAILED)
-                result = ExecuteHandGesture.Result()
-                result.error_code = ExecuteHandGesture.Result.STALLED
-                goal_handle.abort()
-                return result
-            else:
-                """正常移動中，持續等待"""
-
-            time.sleep(period)
-            # 逾時保護, 理論上不會發生
-            if time.time() - t_start > timeout:
-                self.get_logger().error("Unexpected hand motion timeout.")
-                gesture_task.set_state(TaskState.FAILED)
-                result = ExecuteHandGesture.Result()
-                result.error_code = ExecuteHandGesture.Result.UNKNOWN
-                goal_handle.abort()
-                return result
+        return execute_gesture_phase(
+            goal_handle, gesture_task,
+            hand=self._hand,
+            logger=self.get_logger(),
+            task_update_hz=self.TASK_UPDATE_HZ,
+            stall_threshold=self.STALL_THRESHOLD,
+            timeout=timeout,
+        )
 
     def _set_sensor_mode(self, mode: str) -> bool:
 
