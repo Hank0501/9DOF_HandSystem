@@ -16,13 +16,12 @@ from typing import Optional
 from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode, CANID
 from robot_hand.task import (
     TaskState,
-    JointTrajectory,
     GestureTask,
     ReachingTask,
     GraspingTask,
-    GESTURE_MOTION_TABLE,
-    REACHING_MOTION_TABLE,
 )
+from robot_hand.control.trajectory import JointTrajectory
+from robot_hand.control.motion_profiles import GESTURE_MOTION_TABLE, REACHING_MOTION_TABLE
 from robot_hand.constant import SENSOR_FRAME_MAP, CONTACT_FRAME_MAP
 import tf2_ros
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
