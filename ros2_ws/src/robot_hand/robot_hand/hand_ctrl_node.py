@@ -807,6 +807,9 @@ class HandControl(Node):
             # ──────────────────────────────────────────
             if goal.command_code == "GRASPING":
                 task = self._get_current_grasping_task()
+                task.hold_effort = goal.max_effort
+                self._set_current_grasping_task(task)
+
                 if task is None or task.get_state() != TaskState.FORCE_CTRLING:
                     self.get_logger().error(
                         "Non-expected non-grasping state , GraspObj action goal 'GRASPING' rejected"
@@ -839,6 +842,11 @@ class HandControl(Node):
 
             # ── Grasping Phase ────────────────────────
             # ──────────────────────────────────────────
+            # 根據 command_code 決定抓取的基本資訊
+            contacts = []
+            for fid in reaching_task.fingers_list:
+                contacts.append(dict(type="surface", mu=0.5, gamma=0.1))
+
             grasping_task = GraspingTask(
                 logger=self.get_logger(),
                 tf_buffer=self._tf_buffer,
@@ -846,6 +854,7 @@ class HandControl(Node):
                 robot_hand=self._hand,
                 fingers_list=reaching_task.fingers_list,
                 hold_effort=goal.max_effort,
+                contacts=contacts,
             )
 
             # 啟用機器手回傳末端座標
@@ -878,7 +887,7 @@ class HandControl(Node):
                         )
                     except Exception as e:
                         self.get_logger().warn(
-                            f"tf not ready for {finger_id}, retrying: {e}"
+                            f"tf not ready for finger {finger_id}, retrying: {e}"
                         )
                         all_ready = False
                         break  # 有一個失敗就不用再查其他 finger，直接重試整輪
@@ -897,6 +906,8 @@ class HandControl(Node):
                 if goal_handle.is_active:
                     goal_handle.abort()
                 return result
+
+            time.sleep(1.0) # 讓tf2 buffer建立多一點連續資料
 
             # reaching_task 是 local 的, 不會被改變指向, 沒有保護問題
             if reaching_task.get_state() == TaskState.DONE:
@@ -1092,11 +1103,9 @@ class HandControl(Node):
         # 同步觸發軌跡命令
         reaching_task.start_motion()
         reaching_task.set_state(TaskState.POS_MOVING)
-        time.sleep(0.5)
         self._hand.reset_traj_done(reaching_task.fingers_list)
-
+        time.sleep(0.5)
         # 此等待是為了避免馬上進入下面的判斷, 因為這時回傳的軌跡進度可能是舊的
-        # time.sleep(0.5)
 
         period = 1.0 / self.TASK_UPDATE_HZ
 
@@ -1174,7 +1183,6 @@ class HandControl(Node):
                 # feedback.stalled = False  # 可根據實際狀態調整
                 # goal_handle.publish_feedback(feedback)
             time.sleep(period)
-                
 
     def _execute_grasping_phase(
         self, goal_handle, grasping_task: GraspingTask, timeout=3.0

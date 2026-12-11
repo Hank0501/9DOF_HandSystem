@@ -12,6 +12,7 @@ from robot_hand_interfaces.msg import SensorInfo
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from tf2_ros.buffer import Buffer
 import rclpy
+from robot_hand.grasp_force_solver import GraspForceSolver
 
 
 # ─────────────────────────────────────────────
@@ -140,34 +141,98 @@ REACHING_MOTION_TABLE: dict[str, dict[FingerID, dict[JointID, JointTrajectory]]]
     "CONNECTOR_A": {
         FingerID.THUMB: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(90)],
+                pos=[math.radians(91.0)],
                 vel=[0.0],
                 time=[2.0],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[math.radians(58.098 +8)],  # 6+5是為了reaching可以預接觸
+                # pos=[math.radians(58.098-2 +8)],  # 6+5是為了reaching可以預接觸
+                pos=[1.027 + math.radians(3), 1.027 + math.radians(8)],
+                vel=[0.0, 0.0],
+                time=[2.0, 2.5],
+            ),
+            JointID.JOINT3: JointTrajectory(
+                # pos=[math.radians(-11.9519-1.0)],  # -1是為了reaching可以預接觸
+                pos=[-0.225, -0.225],
+                vel=[0.0, 0.0],
+                time=[2.0, 3.0],
+            ),
+        },
+        FingerID.MIDDLE: {
+            JointID.JOINT1: JointTrajectory(
+                pos=[math.radians(30)],
+                vel=[0.0],
+                time=[2.0],
+            ),
+            JointID.JOINT2: JointTrajectory(
+                # pos=[math.radians(61.87+2+8)],  # 78.266
+                pos=[1.098, 1.098],
+                vel=[0.0, 0.0],
+                time=[2.0, 3.0],
+            ),
+            JointID.JOINT3: JointTrajectory(
+                # pos=[math.radians(18.8+1.0)],  # -4
+                pos=[0.293, 0.293],
+                vel=[0.0, 0.0],
+                time=[2.0, 3.0],
+            ),
+        },
+    },
+    "FAN": {
+        FingerID.THUMB: {
+            JointID.JOINT1: JointTrajectory(
+                pos=[0.85378],
+                vel=[0.0],
+                time=[2.0],
+            ),
+            JointID.JOINT2: JointTrajectory(
+                # pos=[math.radians(58.098-2 +8)],  # 6+5是為了reaching可以預接觸
+                pos=[1.10667, 1.10667+math.radians(1)],
+                vel=[0.0, 0.0],
+                time=[2.0, 3.0],
+            ),
+            JointID.JOINT3: JointTrajectory(
+                # pos=[math.radians(-11.9519-1.0)],  # -1是為了reaching可以預接觸
+                pos=[-0.1733],
+                vel=[0.0],
+                time=[2.0],
+            ),
+        },
+        FingerID.INDEX: {
+            JointID.JOINT1: JointTrajectory(
+                pos=[-0.16567],
+                vel=[0.0],
+                time=[2.0],
+            ),
+            JointID.JOINT2: JointTrajectory(
+                # pos=[math.radians(61.87+2+8)],  # 78.266
+                pos=[0.63507+math.radians(1)],
                 vel=[0.0],
                 time=[2.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[math.radians(-11.9519)],  # -1是為了reaching可以預接觸
+                # pos=[math.radians(18.8+1.0)],  # -4
+                pos=[0.82835-math.radians(1)],
                 vel=[0.0],
                 time=[2.0],
             ),
         },
         FingerID.MIDDLE: {
             JointID.JOINT1: JointTrajectory(
-                pos=[math.radians(31.68)],
-                vel=[0.0],
-                time=[2.0],
+                # pos=[0.07976, 0.07976-math.radians(5)],
+                pos=[0.16414-math.radians(2), 0.16414-math.radians(3)],
+                vel=[0.0, 0.0],
+                time=[2.0, 3.0],
             ),
             JointID.JOINT2: JointTrajectory(
-                pos=[math.radians(61.87+8)],  # 78.266
-                vel=[0.0],
-                time=[2.0],
+                # pos=[math.radians(61.87+2+8)],  # 78.266
+                pos=[0.50161, 0.50161+math.radians(1)],
+                vel=[0.0, 0.0],
+                time=[2.0, 3.0],
             ),
             JointID.JOINT3: JointTrajectory(
-                pos=[math.radians(18.8)],  # -4
+                # pos=[math.radians(18.8+1.0)],  # -4
+                pos=[0.86823],
                 vel=[0.0],
                 time=[2.0],
             ),
@@ -392,7 +457,7 @@ class GestureTask(MotionTask):
 
 class GraspingTask(BaseTask):
 
-    JOINT_DEVIATION_LIMIT = math.radians(8.0)  # 容許偏差角度, 可依實際測試調整
+    JOINT_DEVIATION_LIMIT = math.radians(20.0)  # 容許偏差角度, 可依實際測試調整
 
     def __init__(
         self,
@@ -402,14 +467,18 @@ class GraspingTask(BaseTask):
         robot_hand: RobotHand,
         fingers_list: list[FingerID],
         hold_effort: float,
+        contacts: list[dict],
     ):
         super().__init__(robot_hand)
         self.logger = logger
         self.command_code = command_code
         self.fingers_list = fingers_list
-        self.hold_effort = hold_effort
+        self.hold_effort = hold_effort # in N
         self.force_ctrl_active = False
         self.tf_buffer = tf_buffer
+        self.gf_solver = GraspForceSolver(
+            contacts, n_edge=8, f_min=hold_effort, verbose=False
+        )
 
         # ── 關節角度安全網 ──
         # 記錄 grasping task 建立當下(即 reaching 結束時)的各關節角度,
@@ -471,49 +540,91 @@ class GraspingTask(BaseTask):
         if sensor_data is None:
             return
 
-        # 根據手指清單提取 poseular_SensC
+        # 根據手指清單提取 poseular_SensC 和 posquat_SensC
         poseular_SensC: dict[FingerID, np.ndarray] = {}
+        posquat_ObjC: list[list] = []
         for finger_id in self.fingers_list:
             """"""
-            try:
-                # 從 frame tree 中提取 tf_SensC
-                transform = self.tf_buffer.lookup_transform(
-                    SENSOR_FRAME_MAP[finger_id],
-                    CONTACT_FRAME_MAP[finger_id],
-                    rclpy.time.Time(),
-                )
-            except Exception as e:
-                self.logger.warn(
-                    f"lookup_transform tf_SensC failed for {finger_id}: {e}, skipping this cycle"
-                )
-                return  # 整個這次力控 cycle 跳過，等下次 timer 重試
+            tf_SensC = self.tf_buffer.lookup_transform(
+                SENSOR_FRAME_MAP[finger_id],
+                CONTACT_FRAME_MAP[finger_id],
+                rclpy.time.Time(),
+                timeout=rclpy.duration.Duration(seconds=0.1) # 願意等待的時間
+            )
+            tf_ObjC = self.tf_buffer.lookup_transform(
+                "grasped_object",
+                CONTACT_FRAME_MAP[finger_id],
+                rclpy.time.Time(),
+                timeout=rclpy.duration.Duration(seconds=0.1) # 願意等待的時間
+            )
+            # try:
+            #     # 從 frame tree 中提取 tf_SensC
+            #     tf_SensC = self.tf_buffer.lookup_transform(
+            #         SENSOR_FRAME_MAP[finger_id],
+            #         CONTACT_FRAME_MAP[finger_id],
+            #         rclpy.time.Time(),
+            #     )
+            #     tf_ObjC = self.tf_buffer.lookup_transform(
+            #         "grasped_object",
+            #         CONTACT_FRAME_MAP[finger_id],
+            #         rclpy.time.Time(),
+            #     )
+            # except Exception as e:
+            #     self.logger.warn(
+            #         f"lookup_transform tf_SensC failed for {finger_id}: {e}, skipping this cycle"
+            #     )
+            #     return  # 整個這次力控 cycle 跳過，等下次 timer 重試
 
             # ── 平移 ──
-            tx = transform.transform.translation.x  # in m
-            ty = transform.transform.translation.y  # in m
-            tz = transform.transform.translation.z  # in m
+            tx = tf_SensC.transform.translation.x  # in m
+            ty = tf_SensC.transform.translation.y  # in m
+            tz = tf_SensC.transform.translation.z  # in m
             # ── 旋轉（四元數）──
-            qx = transform.transform.rotation.x
-            qy = transform.transform.rotation.y
-            qz = transform.transform.rotation.z
-            qw = transform.transform.rotation.w
+            qx = tf_SensC.transform.rotation.x
+            qy = tf_SensC.transform.rotation.y
+            qz = tf_SensC.transform.rotation.z
+            qw = tf_SensC.transform.rotation.w
             # ── 四元數轉歐拉角 ──
             T = tr.pos_quat_to_hmat(np.array([tx, ty, tz]), np.array([qw, qx, qy, qz]))
             poseular_SensC[finger_id] = tr.hmat_to_poseuler(T, "ZYX")
 
+            # ── 平移 ──
+            tx = tf_ObjC.transform.translation.x * 1000.0  # convert to mm
+            ty = tf_ObjC.transform.translation.y * 1000.0  # convert to mm
+            tz = tf_ObjC.transform.translation.z * 1000.0  # convert to mm
+            # ── 旋轉（四元數）──
+            qx = tf_ObjC.transform.rotation.x
+            qy = tf_ObjC.transform.rotation.y
+            qz = tf_ObjC.transform.rotation.z
+            qw = tf_ObjC.transform.rotation.w
+            posquat_ObjC.append([tx, ty, tz, qx, qy, qz, qw])
+
         # 根據手指清單計算計算最佳力量
-        # 尚未做
+        w_obj_des = np.zeros(6)
+
+        qp_res = self.gf_solver.solve(w_obj_des, pose_list=posquat_ObjC)
+        if not qp_res.success:
+            raise RuntimeError(f"Contact force QP failed: {qp_res.status}")
+
         wrench_des: dict[FingerID, np.ndarray] = {}
-        obj = None
-        with self._lock:
-            obj = self.command_code
-        if obj == "CONNECTOR_A":
-            wrench_des[FingerID.THUMB] = np.array(
-                [0.0, 0.0, self.hold_effort, 0.0, 0.0, 0.0]
-            )
-            wrench_des[FingerID.MIDDLE] = np.array(
-                [0.0, 0.0, self.hold_effort, 0.0, 0.0, 0.0]
-            )
+        for finger_id, B, h_i in zip(
+            self.fingers_list, self.gf_solver.B_list, qp_res.h_des_list
+        ):
+            wrench_des[finger_id] = B @ h_i  # (6,) [fx fy fz taux tauy tauz]
+            # self.logger.debug(f"Finger {finger_id} wrench_des: {wrench_des[finger_id]}")
+            # self.logger.debug(f"QP problem solving time: {qp_res.solve_time}")
+
+        # wrench_des: dict[FingerID, np.ndarray] = {}
+        # obj = None
+        # with self._lock:
+        #     obj = self.command_code
+        # if obj == "CONNECTOR_A":
+        #     wrench_des[FingerID.THUMB] = np.array(
+        #         [0.0, 0.0, self.hold_effort, 0.0, 0.0, 0.0]
+        #     )
+        #     wrench_des[FingerID.MIDDLE] = np.array(
+        #         [0.0, 0.0, self.hold_effort, 0.0, 0.0, 0.0]
+        #     )
 
         WRENCH_BASIS_MAP: dict[FingerID, list[bool]] = {
             FingerID.THUMB: sensor_data.thumb_wrench_basis,
@@ -546,85 +657,6 @@ class GraspingTask(BaseTask):
 
         self.hand.set_wrench_trigger({fid: True for fid in self.fingers_list})
 
-        # thumb_fs = self.hand.get_finger_state(FingerID.THUMB)
-        # middle_fs = self.hand.get_finger_state(FingerID.MIDDLE)
-
-        # # from sensor
-        # # note the order
-        # pose_eular_ThumbSensC = np.array(
-        #     [
-        #         sensor_data.tf_sensc_x,
-        #         sensor_data.tf_sensc_y,
-        #         sensor_data.tf_sensc_z,
-        #         sensor_data.tf_sensc_yaw,
-        #         sensor_data.tf_sensc_pitch,
-        #         sensor_data.tf_sensc_roll,
-        #     ]
-        # )
-
-        # thumb_tf_SensC = tr.poseuler_to_hmat(pose_eular_ThumbSensC, "ZYX")
-
-        # thumb_tf_PSens = tr.pos_quat_to_hmat(
-        #     thumb_fs.tf_PSens[0:3], thumb_fs.tf_PSens[3:7]
-        # )
-
-        # middle_tf_PSens = tr.pos_quat_to_hmat(
-        #     middle_fs.tf_PSens[0:3], middle_fs.tf_PSens[3:7]
-        # )
-
-        # middle_tf_SensP = tr.hmat_inv(middle_tf_PSens)
-
-        # pose_eular_CthuCmid = np.array([0.0, 0.0, 2.5, 0.0, math.pi, 0.0])
-        # tf_CthuCmid = tr.poseuler_to_hmat(pose_eular_CthuCmid, "ZYX")
-
-        # middle_tf_SensC = (
-        #     middle_tf_SensP @ thumb_tf_PSens @ thumb_tf_SensC @ tf_CthuCmid
-        # )
-
-        # pose_eular_MiddleSensC = tr.hmat_to_poseuler(middle_tf_SensC, "ZYX")
-
-        # # self.logger.debug(f"pose_eular_ThumbSensC : {pose_eular_ThumbSensC}")
-        # # self.logger.debug(f"pose_eular_MiddleSensC : {pose_eular_MiddleSensC}")
-
-        # self.hand.set_contact_info(
-        #     FingerID.THUMB,
-        #     [True, True, True, True, True, True],
-        #     pose_eular_ThumbSensC[0],
-        #     pose_eular_ThumbSensC[1],
-        #     pose_eular_ThumbSensC[2],
-        #     pose_eular_ThumbSensC[5],
-        #     pose_eular_ThumbSensC[4],
-        #     pose_eular_ThumbSensC[3],
-        # )
-
-        # self.hand.set_contact_info(
-        #     FingerID.MIDDLE,
-        #     [True, True, True, True, True, True],
-        #     pose_eular_MiddleSensC[0],
-        #     pose_eular_MiddleSensC[1],
-        #     pose_eular_MiddleSensC[2],
-        #     pose_eular_MiddleSensC[5],
-        #     pose_eular_MiddleSensC[4],
-        #     pose_eular_MiddleSensC[3],
-        # )
-
-        # self.hand.set_wrench_f(FingerID.THUMB, 0.0, 0.0, 3.0)
-        # self.hand.set_wrench_f(FingerID.MIDDLE, 0.0, 0.0, 3.0)
-        # self.hand.set_wrench_tau(FingerID.THUMB, 0.0, 0.0, 0.0)
-        # self.hand.set_wrench_tau(FingerID.MIDDLE, 0.0, 0.0, 0.0)
-        # self.hand.set_wrench_trigger({FingerID.THUMB: True, FingerID.MIDDLE: True})
-
-        # self.logger.debug("force cmd sent")
-
-        # for fid in self.fingers_list:
-        #     fs = self.hand.get_finger_state(fid)
-        #     # TODO: 依據 fs.force_feedback 與 sensor_data 計算最佳力量
-        #     # 這裡簡單維持 hold_effort
-        #     target_force = self._calc_target_force(fid, fs, sensor_data)
-        #     self.hand.set_wrench_f(fid, target_force, 0.0, 0.0)
-        #     if self.logger:
-        #         self.logger.debug(f"Set force for {fid}: {target_force}")
-
     def check_and_set_force_mode(self):
         for finger_id in self.fingers_list:
             finger = self.hand.get_finger_state(finger_id)
@@ -644,10 +676,11 @@ class GraspingTask(BaseTask):
 
             # 0 力量命令
             for fid in self.fingers_list:
-                self.hand.set_wrench_f(fid, 0, 0, 0)
+                self.hand.set_wrench_f(fid, 0, 0, 1.0)
                 self.hand.set_wrench_tau(fid, 0, 0, 0)
             self.hand.set_wrench_trigger({fid: True for fid in self.fingers_list})
-            time.sleep(1.0)
+            # time.sleep(1.02)# 接頭
+            time.sleep(0.5)
 
             # 切換手指為位控
             for finger_id in self.fingers_list:
