@@ -31,10 +31,22 @@ GRASPOBJ_COMMAND_MAP = {
 }
 
 GESTURE_COMMAND_MAP = {
+    "b0": ("RELEASE"),
     "b1": ("HOME"),
     "b2": ("FULLY_OPEN"),
     "b3": ("CONNECTOR_PREGRASP"),
-    "b4": ("RELEASE"),
+    "b4": ("FAN_PREGRASP_ALL"),
+    "b5": ("FAN_PREGRASP_T_I"),
+    "b6": ("FAN_PREGRASP_I_M"),
+
+    "b_t_cmc0":("THUMB_CMC_0"),
+    "b_t_cmc30":("THUMB_CMC_30"),
+    "b_t_cmc60":("THUMB_CMC_60"),
+    "b_t_cmc90":("THUMB_CMC_90"),
+    "b_t_mcp0":("THUMB_MCP_0"),
+    "b_t_mcp25":("THUMB_MCP_25"),
+    "b_t_mcp50":("THUMB_MCP_50"),
+    "b_t_mcp75":("THUMB_MCP_75"),
 }
 
 

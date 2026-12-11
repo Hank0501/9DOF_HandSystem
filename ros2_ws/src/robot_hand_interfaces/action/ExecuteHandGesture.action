@@ -1,6 +1,7 @@
 # Goal
-string target_pose_name   # "HOME", "FULLY_OPEN", "CONNECTOR_PREGRASP", "RELEASE"
-
+string target_pose_name   # "HOME", "FULLY_OPEN", "CONNECTOR_PREGRASP", "RELEASE", 
+                          # "FAN_PREGRASP_ALL", "FAN_PREGRASP_T_I",  "FAN_PREGRASP_I_M", 
+                          # "THUMB_CMC_0", "THUMB_CMC_30", "THUMB_CMC_30", "THUMB_CMC_60", "THUMB_CMC_90", "THUMB_MCP_0", "THUMB_MCP_25", "THUMB_MCP_50", "THUMB_MCP_75"
 
 ---
 # Result
