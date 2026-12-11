@@ -43,11 +43,11 @@ SENSOR_MODE_MAP = {
 # ─────────────────────────────────────────────
 class HandControl(Node):
 
-    TASK_UPDATE_HZ = 20.0  # task狀態檢查頻率
+    TASK_UPDATE_HZ = 10.0  # task狀態檢查頻率
     FORCE_CTRL_HZ = 10.0  # 力量命令計算與發送頻率
     FINGERTIP_FDK_HZ = 10.0  # 末端回傳頻率, 計算力量命令用
     FINGER_FDK_HZ = 2.0  # 手指狀態回傳頻率, 監控用
-    JOINT_FDK_HZ = 4.0  # 關節狀態回傳頻率, 監控用
+    JOINT_FDK_HZ = 5.0  # 關節狀態回傳頻率, 監控用
     GRAVITY_PARAM_HZ = 5.0  # 重力向量傳送頻率
     STALL_THRESHOLD = 0.8
     OFFLINE_TIMEOUT = 3.0  # 機器手斷線最大時間, 超過此時間皆無收到CAN封包視為斷線
@@ -735,7 +735,7 @@ class HandControl(Node):
         判斷系統狀態是否允許(例如手正在動、busy)
         譬如只有在沒抓東西時才能接受GraspObj Action"""
         self.get_logger().info(
-            f"GraspObj action goal received: {goal_request.command_code}"
+            f"GraspObj action goal received: {goal_request.command_code},  max_effort : {goal_request.max_effort}"
         )
 
         if self._get_action_running():
