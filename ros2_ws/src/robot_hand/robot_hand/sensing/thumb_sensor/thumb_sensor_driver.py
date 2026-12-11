@@ -1,5 +1,5 @@
-from robot_hand.thumb_sensor.sensor_mode_client import SensorModeClient
-from robot_hand.thumb_sensor.sensor_output_receiver import (
+from robot_hand.sensing.thumb_sensor.sensor_mode_client import SensorModeClient
+from robot_hand.sensing.thumb_sensor.sensor_output_receiver import (
     SensorOutputReceiver,
     TransparentData,
 )

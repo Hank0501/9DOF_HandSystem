@@ -7,13 +7,13 @@ from robot_hand.control.motion_profiles import GESTURE_MOTION_TABLE, REACHING_MO
 import numpy as np
 from dm_robotics.transformations import transformations as tr
 from typing import Optional
-from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode
+from robot_hand.hardware.hand_driver import RobotHand, FingerID, JointID, FingerMode
 from robot_hand.frames import SENSOR_FRAME_MAP, CONTACT_FRAME_MAP
 from robot_hand_interfaces.msg import SensorInfo
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from tf2_ros.buffer import Buffer
 import rclpy
-from robot_hand.grasp_force_solver import GraspForceSolver
+from robot_hand.control.grasp_force_solver import GraspForceSolver
 
 
 # ─────────────────────────────────────────────

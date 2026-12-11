@@ -14,8 +14,8 @@ from rclpy.executors import MultiThreadedExecutor
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from rclpy.callback_groups import ReentrantCallbackGroup
 from typing import Optional
-from robot_hand.hand_driver import RobotHand, FingerID, JointID, FingerMode, CANID
-from robot_hand.task import (
+from robot_hand.hardware.hand_driver import RobotHand, FingerID, JointID, FingerMode, CANID
+from robot_hand.control.tasks import (
     TaskState,
     GestureTask,
     ReachingTask,

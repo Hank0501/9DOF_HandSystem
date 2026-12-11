@@ -1,4 +1,4 @@
-from robot_hand.hand_driver import FingerID
+from robot_hand.hardware.hand_driver import FingerID
 
 SENSOR_FRAME_MAP: dict[FingerID, str] = {
     FingerID.THUMB: "thumb_sensor",

@@ -18,7 +18,7 @@ from geometry_msgs.msg import TransformStamped
 from dm_robotics.transformations import transformations as tr
 from robot_hand_interfaces.msg import SensorInfo
 from robot_hand_interfaces.srv import SensorSetting
-from robot_hand.thumb_sensor.thumb_sensor_driver import ThumbSensorDriver
+from robot_hand.sensing.thumb_sensor.thumb_sensor_driver import ThumbSensorDriver
 
 import numpy
 

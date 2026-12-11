@@ -1,6 +1,6 @@
 import math
 
-from robot_hand.hand_driver import FingerID, JointID
+from robot_hand.hardware.hand_driver import FingerID, JointID
 from robot_hand.control.trajectory import JointTrajectory
 
 # 夾取動作對應的目標角度表（依實際填入）

@@ -20,9 +20,8 @@ setup(
     entry_points={
         "console_scripts": [
             "hand_control  = robot_hand.hand_ctrl_node:main",
-            # "thumb_sensor = robot_hand.thumb_sensor_node:main",
-            "sensor = robot_hand.sensor_node:main",
-            "tf2_listener = robot_hand.tf2_frame_listener:main",
+            "sensor = robot_hand.sensing.sensor_node:main",
+            "tf2_listener = robot_hand.diagnostics.tf2_frame_listener:main",
         ],
     },
 )
