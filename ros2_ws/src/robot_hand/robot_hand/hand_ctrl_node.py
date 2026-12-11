@@ -4,8 +4,6 @@ from robot_hand.control.gravity import gravity_in_palm
 from robot_hand.control.hand_tf import thumb_link_poses
 from robot_hand.calibration import hand_geometry
 import rclpy
-from rclpy.node import Node
-from rclpy.action import ActionServer
 from robot_hand_interfaces.action import GraspObject, ExecuteHandGesture
 from robot_hand_interfaces.msg import SensorInfo, CheckHand
 from robot_hand_interfaces.srv import SensorSetting

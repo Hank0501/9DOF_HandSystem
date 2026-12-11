@@ -18,13 +18,6 @@ def execute_reaching_phase(
 ) -> Optional[GraspObject.Result]:
     # 檢查各手指模式
     reaching_task.check_and_set_pos_mode()
-    # for finger_id in reaching_task.fingers_list:
-    #     if finger.mode != FingerMode.POS:
-    #         time.sleep(0.01)
-    #         time.sleep(0.01)
-
-    # 清除軌跡命令
-
     # 發送軌跡命令
     if not reaching_task.send_motion_traj():
         result = GraspObject.Result()
@@ -64,7 +57,6 @@ def execute_reaching_phase(
 
         # 檢查上層是否要求取消 action
         if goal_handle.is_cancel_requested:
-            # reaching_task.request_cancel()
             reaching_task.stop_motion(TaskState.CANCELLED)  # 設定機器手停止軌跡
             goal_handle.canceled()
             result = GraspObject.Result()
@@ -92,7 +84,6 @@ def execute_reaching_phase(
             """堵轉"""
             logger.info("Reaching task stalled")
             reaching_task.stop_motion(TaskState.FAILED)  # 設定機器手停止軌跡
-            # reaching_task.set_state(TaskState.FAILED)
             result = GraspObject.Result()
             result.error_code = GraspObject.Result.STALLED
             goal_handle.abort()
@@ -116,10 +107,6 @@ def execute_reaching_phase(
                 return result
         else:
             """正常移動中，持續等待"""
-            # # 回報 feedback
-            # feedback = GraspObject.Feedback()
-            # feedback.stalled = False  # 可根據實際狀態調整
-            # goal_handle.publish_feedback(feedback)
         time.sleep(period)
 
 
@@ -150,12 +137,7 @@ def execute_grasping_phase(
 
     # 檢查各手指模式並切換為force
     grasping_task.check_and_set_force_mode()
-    # for finger_id in grasping_task.fingers_list:
-    #     if finger.mode != FingerMode.FORCE:
-    #         time.sleep(0.01)
-    # time.sleep(0.01)
 
-    # 檢查5秒內感測器資料是否穩定, 抓取是否持續
     period = 1.0 / task_update_hz
     t_start = time.time()
     while time.time() - t_start < timeout:
@@ -182,7 +164,6 @@ def execute_grasping_phase(
         # 檢查上層是否要求取消 action
         if goal_handle.is_cancel_requested:
             grasping_task.stop_grasping(TaskState.CANCELLED)  # 先取消抓取
-            # grasping_task.request_cancel()
             goal_handle.canceled()
             result = GraspObject.Result()
             result.error_code = GraspObject.Result.CANCELLED

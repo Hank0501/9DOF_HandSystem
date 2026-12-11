@@ -48,7 +48,6 @@ def execute_gesture_phase(
 
         # 檢查上層是否要求取消 action
         if goal_handle.is_cancel_requested:
-            # gesture_task.request_cancel()
             gesture_task.stop_motion(TaskState.CANCELLED)  # 設定機器手停止軌跡
             goal_handle.canceled()
             result = ExecuteHandGesture.Result()
@@ -63,7 +62,6 @@ def execute_gesture_phase(
         ]
         is_stalled = any(s > stall_threshold for s in stall_levels)
         traj_done = hand.is_all_traj_done(gesture_task.fingers_list)
-        # print(f"traj_done: {traj_done}")
 
         if traj_done:
             logger.info("Gesture task successful")
