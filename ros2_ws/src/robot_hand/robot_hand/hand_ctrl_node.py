@@ -1,3 +1,4 @@
+from robot_hand.calibration import hand_geometry
 import rclpy
 from rclpy.node import Node
 from rclpy.action import ActionServer
@@ -22,7 +23,7 @@ from robot_hand.task import (
 )
 from robot_hand.control.trajectory import JointTrajectory
 from robot_hand.control.motion_profiles import GESTURE_MOTION_TABLE, REACHING_MOTION_TABLE
-from robot_hand.constant import SENSOR_FRAME_MAP, CONTACT_FRAME_MAP
+from robot_hand.frames import SENSOR_FRAME_MAP, CONTACT_FRAME_MAP
 import tf2_ros
 from tf2_ros import TransformBroadcaster, StaticTransformBroadcaster
 from tf2_ros.buffer import Buffer
@@ -52,98 +53,6 @@ class HandControl(Node):
     OFFLINE_TIMEOUT = 3.0  # 機器手斷線最大時間, 超過此時間皆無收到CAN封包視為斷線
     FINGER_FRAME_PUB_HZ = 5.0  # 發布手指末端座標與手掌座標轉換至tf2的頻率
     HAND_STATE_PUB_HZ = 2.0  # 發布機器手是否在線與task狀態的頻率
-
-    # 固定座標轉換
-    # palm to fanuc_flange
-
-    # Nomial transformation
-    # POSEULAR_FANUC_FLANGE_PALM = np.array(
-    #     [-0.0245, 0.09775, 0.066, math.radians(-2.092), 0.0, 0.0]
-    # )  # x, y, z, yaw, pitch, roll
-
-    # Nomial transformation
-    # POSEULAR_ADAPTER_PALM = np.array(
-    #     [-0.0245, 0.09775, 0.066, 0.0, 0.0, 0.0] # CAD
-    # )
-
-    POSEULAR_FANUC_FLANGE_PALM = np.array(
-        [
-            -0.0205879,
-            0.0980529,
-            0.0680019,
-            math.radians(-2.03775),
-            math.radians(0.077232),
-            math.radians(0.300246),
-        ]  # from calibration
-    )
-
-    POSEULAR_ADAPTER_ADAPTEREND = np.array(
-        [
-            -0.05,
-            0.0,
-            0.09 + 0.01,
-            0.0,
-            0.0,
-            0.0,
-        ]  # measured, old one : [-0.05, 0.0, 0.1077, 0.0, 0.0, 0.0]
-    )
-
-    POSEULAR_FANUC_FLANGE_ADAPTER = np.array(
-        [0.0, 0.0, 0.0, math.radians(-2.092), 0.0, 0.0]  # measured
-    )
-
-    # Palm end for palm-fanuc_flange calibration
-    # --------------------------------------------------#
-    POSEULAR_PALM_PALMEND1 = np.array(
-        [-0.015, 0.04325, 0.120, 0.0, 0.0, 0.0]  # measured
-    )
-
-    POSEULAR_PALM_PALMEND2 = np.array(
-        [0.040, 0.04325, 0.100, 0.0, 0.0, 0.0]  # measured
-    )
-
-    POSEULAR_PALM_PALMEND3 = np.array([0.015, 0.0, 0.080, 0.0, 0.0, 0.0])  # measured
-
-    POSEULAR_PALM_PALMEND4 = np.array(
-        [-0.015, -0.02375, 0.040, 0.0, 0.0, 0.0]  # measured
-    )
-
-    POSEULAR_PALM_PALMEND5 = np.array(
-        [-0.045, 0.00975, 0.060, 0.0, 0.0, 0.0]  # measured
-    )
-
-    # thumb end for validation
-    # --------------------------------------------------#
-    POSEULAR_THUMBLINK3_THUMB_VALEND1 = np.array(
-        [0.011, 0.016, 0, 0.0, 0.0, 0.0]  # measured
-    )
-
-    # thumb end for thumb DH calibration
-    # --------------------------------------------------#
-    POSEULAR_THUMBLINK2_THUMB_CALEND1 = np.array(
-        [0.08125, 0.015, -0.005, 0.0, 0.0, 0.0]  # measured
-    )
-
-    POSEULAR_THUMBLINK2_THUMB_CALEND2 = np.array(
-        [0.05575, 0.050, -0.020, 0.0, 0.0, 0.0]  # measured
-    )
-
-    POSEULAR_THUMBLINK2_THUMB_CALEND3 = np.array(
-        [0.0, 0.082225, 0.020, 0.0, 0.0, 0.0]  # measured
-    )
-
-    POSEULAR_THUMBLINK2_THUMB_CALEND4 = np.array(
-        [0.07105, -0.040, 0.01, 0.0, 0.0, 0.0]  # measured
-    )
-
-    # Real thumb static tf
-    # --------------------------------------------------#
-    POSEULAR_PALM_THUMBBASE = np.array(
-        [0.03475, -0.0175, -0.02325, 0.0, 0.0, 1.5707963]  # measured
-    )
-    POSEULAR_THUMBLINK3_THUMBSENSOR = np.array(
-        [-0.058, 0.012, 0.0, -1.5707963, -1.5707963, 0.0]  # measured
-    )
 
     def __init__(self):
         super().__init__("hand_control")
@@ -280,44 +189,44 @@ class HandControl(Node):
         self._static_broadcaster = StaticTransformBroadcaster(self)
 
         static_list = [
-            ("fanuc_flange", "palm", self.POSEULAR_FANUC_FLANGE_PALM),
-            ("fanuc_flange", "adapter", self.POSEULAR_FANUC_FLANGE_ADAPTER),
-            ("adapter", "adapter_end", self.POSEULAR_ADAPTER_ADAPTEREND),
-            ("palm", "palm_end1", self.POSEULAR_PALM_PALMEND1),
-            ("palm", "palm_end2", self.POSEULAR_PALM_PALMEND2),
-            ("palm", "palm_end3", self.POSEULAR_PALM_PALMEND3),
-            ("palm", "palm_end4", self.POSEULAR_PALM_PALMEND4),
-            ("palm", "palm_end5", self.POSEULAR_PALM_PALMEND5),
+            ("fanuc_flange", "palm", hand_geometry.POSEULAR_FANUC_FLANGE_PALM),
+            ("fanuc_flange", "adapter", hand_geometry.POSEULAR_FANUC_FLANGE_ADAPTER),
+            ("adapter", "adapter_end", hand_geometry.POSEULAR_ADAPTER_ADAPTEREND),
+            ("palm", "palm_end1", hand_geometry.POSEULAR_PALM_PALMEND1),
+            ("palm", "palm_end2", hand_geometry.POSEULAR_PALM_PALMEND2),
+            ("palm", "palm_end3", hand_geometry.POSEULAR_PALM_PALMEND3),
+            ("palm", "palm_end4", hand_geometry.POSEULAR_PALM_PALMEND4),
+            ("palm", "palm_end5", hand_geometry.POSEULAR_PALM_PALMEND5),
             (
                 "real_thumb_link2",
                 "thumb_cal_end1",
-                self.POSEULAR_THUMBLINK2_THUMB_CALEND1,
+                hand_geometry.POSEULAR_THUMBLINK2_THUMB_CALEND1,
             ),
             (
                 "real_thumb_link2",
                 "thumb_cal_end2",
-                self.POSEULAR_THUMBLINK2_THUMB_CALEND2,
+                hand_geometry.POSEULAR_THUMBLINK2_THUMB_CALEND2,
             ),
             (
                 "real_thumb_link2",
                 "thumb_cal_end3",
-                self.POSEULAR_THUMBLINK2_THUMB_CALEND3,
+                hand_geometry.POSEULAR_THUMBLINK2_THUMB_CALEND3,
             ),
             (
                 "real_thumb_link2",
                 "thumb_cal_end4",
-                self.POSEULAR_THUMBLINK2_THUMB_CALEND4,
+                hand_geometry.POSEULAR_THUMBLINK2_THUMB_CALEND4,
             ),
             (
                 "real_thumb_link3",
                 "thumb_val_end1",
-                self.POSEULAR_THUMBLINK3_THUMB_VALEND1,
+                hand_geometry.POSEULAR_THUMBLINK3_THUMB_VALEND1,
             ),
-            ("palm", "real_thumb_base", self.POSEULAR_PALM_THUMBBASE),
+            ("palm", "real_thumb_base", hand_geometry.POSEULAR_PALM_THUMBBASE),
             (
                 "real_thumb_link3",
                 "real_thumb_sensor",
-                self.POSEULAR_THUMBLINK3_THUMBSENSOR,
+                hand_geometry.POSEULAR_THUMBLINK3_THUMBSENSOR,
             ),
         ]
         self._static_broadcaster.sendTransform(
@@ -507,19 +416,9 @@ class HandControl(Node):
                 theta1 = finger.joint[JointID.JOINT1].angle
                 theta2 = finger.joint[JointID.JOINT2].angle
                 theta3 = finger.joint[JointID.JOINT3].angle
-                d1 = 0.0 + 0.001050705
-                d2 = 0.0 - 0.000931316
-                d3 = 0.0
-                a1 = 52.0 / 1000.0 - 0.000043
-                a2 = 80.0 / 1000.0 + 0.000831597
-                a3 = 80.0 / 1000.0
-                alpha1 = -1.0472 + 0.000848649
-                alpha2 = 0.0 - 0.00736498
-                alpha3 = 0.0
-
-                T01 = dh_transform(theta1, d1, a1, alpha1)
-                T12 = dh_transform(theta2, d2, a2, alpha2)
-                T23 = dh_transform(theta3, d3, a3, alpha3)
+                T01 = dh_transform(theta1, hand_geometry.d1, hand_geometry.a1, hand_geometry.alpha1)
+                T12 = dh_transform(theta2, hand_geometry.d2, hand_geometry.a2, hand_geometry.alpha2)
+                T23 = dh_transform(theta3, hand_geometry.d3, hand_geometry.a3, hand_geometry.alpha3)
 
                 poseular_01 = tr.hmat_to_poseuler(T01, "ZYX")
                 poseular_12 = tr.hmat_to_poseuler(T12, "ZYX")

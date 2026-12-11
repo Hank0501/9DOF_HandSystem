@@ -1,3 +1,4 @@
+from robot_hand.calibration import contact_geometry
 import rclpy
 from rclpy.node import Node
 from rclpy.callback_groups import ReentrantCallbackGroup
@@ -72,16 +73,6 @@ class SensorNode(Node):
 
     PUBLISH_HZ = 2.0
     READ_HZ = 4.0  # 略高於 publish  即可，保證每次 publish 都有新資料
-
-    # 用於無感測器時的理論轉換, poseuler = [x, y, z, yaw, pitch, roll] in ZYX order, in mm and rad
-    POSEULER_CONNECTOR_SRthu_Cthu = np.array([0.0, 54.0, 3.0, 0.0, 0.0, 0.0]) 
-    POSEULER_CONNECTOR_OBJ_Cthu = np.array([0.0, -3.0, -1.25, 0.0, math.pi, 0.0])
-    POSEULER_CONNECTOR_Cthu_Cmid = np.array([0.0, 0.0, 2.5, 0.0, math.pi, 0.0])
-
-    POSEULER_FAN_SRthu_Cthu = np.array([0.0, 56.0, 3.0, 0.0, 0.0, 0.0])
-    POSEULER_FAN_OBJ_Cthu = np.array([-25.0 - 17.0, -25.0 + 38.0, 0.0, math.radians(-95.0), 0.0, math.radians(-90.0)])
-    POSEULER_FAN_OBJ_Cind = np.array([-25.0 + 15.0, 25.0 + 12.0, 0.0, math.radians(180.0), 0.0, math.radians(-90.0)])
-    POSEULER_FAN_OBJ_Cmid = np.array([25.0 + 11.5, 25.0 - 19.0, 0.0, math.radians(90.0), 0.0, math.radians(-90.0)])
 
     def __init__(self, use_real_sensor: bool = False):
         super().__init__("sensor")
@@ -197,16 +188,15 @@ class SensorNode(Node):
                     ):
                         # 把 TransparentData 轉成 SensorData 格式
 
-                        CONNECTOR_LENGTH = 14  # mm
                         yaw_rad = math.radians(data.rotation_angle)
 
                         object_x = (
                             data.bottom_edge_center[0]
-                            - CONNECTOR_LENGTH * math.sin(yaw_rad) / 2
+                            - contact_geometry.CONNECTOR_LENGTH * math.sin(yaw_rad) / 2
                         )
                         object_y = (
                             data.bottom_edge_center[1]
-                            + CONNECTOR_LENGTH * math.cos(yaw_rad) / 2
+                            + contact_geometry.CONNECTOR_LENGTH * math.cos(yaw_rad) / 2
                         )
                         contact_x = data.contact_centroid[0]
                         contact_y = data.contact_centroid[1]
@@ -254,11 +244,11 @@ class SensorNode(Node):
                     # 理論寫死的接觸
                     sensor_data.wrench_basis = [True, True, True, True, True, True]
 
-                    T = tr.poseuler_to_hmat(self.POSEULER_CONNECTOR_SRthu_Cthu, "ZYX")
+                    T = tr.poseuler_to_hmat(contact_geometry.POSEULER_CONNECTOR_SRthu_Cthu, "ZYX")
                     pos, quat = tr.hmat_to_pos_quat(T)
                     sensor_data.posquat_SensC = np.concatenate([pos, quat])
 
-                    T = tr.poseuler_to_hmat(self.POSEULER_CONNECTOR_OBJ_Cthu, "ZYX")
+                    T = tr.poseuler_to_hmat(contact_geometry.POSEULER_CONNECTOR_OBJ_Cthu, "ZYX")
                     pos, quat = tr.hmat_to_pos_quat(T)
                     sensor_data.posquat_ObjC = np.concatenate([pos, quat])
 
@@ -268,11 +258,11 @@ class SensorNode(Node):
                 sensor_data = SensorData()
                 sensor_data.wrench_basis = [True, True, True, True, True, True]
 
-                T = tr.poseuler_to_hmat(self.POSEULER_FAN_SRthu_Cthu, "ZYX")
+                T = tr.poseuler_to_hmat(contact_geometry.POSEULER_FAN_SRthu_Cthu, "ZYX")
                 pos, quat = tr.hmat_to_pos_quat(T)
                 sensor_data.posquat_SensC = np.concatenate([pos, quat])
 
-                T = tr.poseuler_to_hmat(self.POSEULER_FAN_OBJ_Cthu, "ZYX")
+                T = tr.poseuler_to_hmat(contact_geometry.POSEULER_FAN_OBJ_Cthu, "ZYX")
                 pos, quat = tr.hmat_to_pos_quat(T)
                 sensor_data.posquat_ObjC = np.concatenate([pos, quat])
 
@@ -364,7 +354,7 @@ class SensorNode(Node):
 
                 # 推送 tf_CthuCmid
                 # pose_eular_CthuCmid = np.array([0.0, 0.0, 2.5, 0.0, math.pi, 0.0])
-                tf_CthuCmid = tr.poseuler_to_hmat(self.POSEULER_CONNECTOR_Cthu_Cmid, "ZYX")
+                tf_CthuCmid = tr.poseuler_to_hmat(contact_geometry.POSEULER_CONNECTOR_Cthu_Cmid, "ZYX")
                 pos_CthuCmid, quat_CthuCmid = tr.hmat_to_pos_quat(tf_CthuCmid)
                 t = self._make_tf("thumb_contact", "middle_contact", np.concatenate([pos_CthuCmid, quat_CthuCmid]))
                 self._tf_broadcaster.sendTransform(t)
@@ -414,13 +404,13 @@ class SensorNode(Node):
                 self._tf_broadcaster.sendTransform(t)
 
                 # 發布食指接觸對物體轉換
-                tf_ObjCind = tr.poseuler_to_hmat(self.POSEULER_FAN_OBJ_Cind, "ZYX")
+                tf_ObjCind = tr.poseuler_to_hmat(contact_geometry.POSEULER_FAN_OBJ_Cind, "ZYX")
                 pos_ObjCind, quat_ObjCind = tr.hmat_to_pos_quat(tf_ObjCind)
                 t = self._make_tf("grasped_object", "index_contact", np.concatenate([pos_ObjCind, quat_ObjCind]))
                 self._tf_broadcaster.sendTransform(t)
 
                 # 發布中指接觸對物體轉換
-                tf_ObjCmid = tr.poseuler_to_hmat(self.POSEULER_FAN_OBJ_Cmid, "ZYX")
+                tf_ObjCmid = tr.poseuler_to_hmat(contact_geometry.POSEULER_FAN_OBJ_Cmid, "ZYX")
                 pos_ObjCmid, quat_ObjCmid = tr.hmat_to_pos_quat(tf_ObjCmid)
                 t = self._make_tf("grasped_object", "middle_contact", np.concatenate([pos_ObjCmid, quat_ObjCmid]))
                 self._tf_broadcaster.sendTransform(t)
